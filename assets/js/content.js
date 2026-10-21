@@ -47,7 +47,7 @@ window.SITE = {
       about_lede: "Ingeniero de software colombiano en París: backend, ingeniería de datos e IA aplicada, con una segunda mirada desde la economía digital.",
       work_eyebrow: "Casos de estudio",
       work_title: "Aplicaciones y plataformas que he construido",
-      work_lede: "Seis aplicaciones, cada una con el estilo que pedía el problema: monolitos modulares cuando un equipo pequeño mantiene un solo producto, microservicios detrás de gateways GraphQL y REST cuando los dominios escalan por separado, y pipelines por eventos para los datos. Cada caso muestra los lenguajes, cómo escalan las bases de datos, la entrega con CI/CD y los atributos de calidad: escalabilidad, disponibilidad, operabilidad y mantenibilidad.",
+      work_lede: "Nueve casos, cada uno con el estilo que pedía el problema: monolitos modulares cuando un equipo pequeño mantiene un solo producto, microservicios detrás de gateways GraphQL y REST cuando los dominios escalan por separado, pipelines por eventos para los datos, una plataforma de entrega guiada por catálogo, un motor documental Word de ida y vuelta y un gobierno de la IA basado en políticas. Cada caso muestra los lenguajes, los datos, la entrega con CI/CD y los atributos de calidad que más pesaban en él.",
       work_kind_professional: "Profesional",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
@@ -68,9 +68,9 @@ window.SITE = {
       exp_eyebrow: "Trayectoria profesional",
       exp_title: "Experiencia",
       exp_lede: "Roles en desarrollo de software, ingeniería de datos e IA aplicada, en Colombia y Francia.",
-      proj_eyebrow: "Trabajo académico",
+      proj_eyebrow: "Proyectos personales y académicos",
       proj_title: "Proyectos",
-      proj_lede: "Trabajo académico agrupado por institución y curso. Filtra por área para ir directo al software.",
+      proj_lede: "Proyectos personales y trabajo académico agrupado por institución y curso. Filtra por área para ir directo al software.",
       filter_label: "Filtrar proyectos por área",
       filter_all: "Todo",
       filter_software: "Software",
@@ -83,7 +83,7 @@ window.SITE = {
       lang_title: "Idiomas",
       certs_eyebrow: "Aprendizaje continuo",
       certs_title: "Certificaciones",
-      certs_lede: "{total} credenciales organizadas por nivel y proveedor: {cert} certificación, {micro} microcertificaciones y {knowledge} knowledge badges.",
+      certs_lede: "{total} credenciales organizadas por nivel y proveedor: {cert} certificaciones, {micro} microcertificaciones y {knowledge} knowledge badges.",
       certs_issued: "Emitido",
       certs_expires: "Expira",
       certs_credential: "ID de credencial",
@@ -165,7 +165,7 @@ window.SITE = {
       about_lede: "A Colombian software engineer in Paris: backend, data engineering and applied AI, with a second lens from digital economics.",
       work_eyebrow: "Case studies",
       work_title: "Applications and platforms I've built",
-      work_lede: "Six applications, each with the style the problem called for: modular monoliths where a small team owns one product, microservices behind GraphQL and REST gateways where domains scale on their own, and event-driven pipelines for data. Every case shows the languages, how the databases scale, CI/CD delivery and the quality attributes: scalability, availability, operability and maintainability.",
+      work_lede: "Nine cases, each with the style the problem called for: modular monoliths where a small team owns one product, microservices behind GraphQL and REST gateways where domains scale on their own, event-driven pipelines for data, a catalogue-driven delivery platform, a Word round-trip document engine and policy-driven AI governance. Every case shows the languages, the data, CI/CD delivery and the quality attributes that mattered most for it.",
       work_kind_professional: "Professional",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
@@ -186,9 +186,9 @@ window.SITE = {
       exp_eyebrow: "Career path",
       exp_title: "Experience",
       exp_lede: "Roles in software development, data engineering and applied AI, across Colombia and France.",
-      proj_eyebrow: "Academic work",
+      proj_eyebrow: "Personal and academic work",
       proj_title: "Projects",
-      proj_lede: "Academic work grouped by institution and course. Filter by area to go straight to the software.",
+      proj_lede: "Personal projects, and academic work grouped by institution and course. Filter by area to go straight to the software.",
       filter_label: "Filter projects by area",
       filter_all: "All",
       filter_software: "Software",
@@ -201,7 +201,7 @@ window.SITE = {
       lang_title: "Languages",
       certs_eyebrow: "Continuous learning",
       certs_title: "Certifications",
-      certs_lede: "{total} credentials organized by level and provider: {cert} certification, {micro} microcredentials, and {knowledge} knowledge badges.",
+      certs_lede: "{total} credentials organized by level and provider: {cert} certifications, {micro} microcredentials, and {knowledge} knowledge badges.",
       certs_issued: "Issued",
       certs_expires: "Expires",
       certs_credential: "Credential ID",
@@ -283,7 +283,7 @@ window.SITE = {
       about_lede: "Ingénieur logiciel colombien à Paris : backend, data engineering et IA appliquée, avec un second regard venu de l'économie numérique.",
       work_eyebrow: "Études de cas",
       work_title: "Applications et plateformes que j'ai construites",
-      work_lede: "Six applications, chacune avec le style que le problème demandait : monolithes modulaires quand une petite équipe porte un seul produit, microservices derrière des gateways GraphQL et REST quand les domaines évoluent séparément, et pipelines événementiels pour les données. Chaque cas présente les langages, la montée en charge des bases de données, la livraison en CI/CD et les attributs de qualité : scalabilité, disponibilité, exploitabilité et maintenabilité.",
+      work_lede: "Neuf cas, chacun avec le style que le problème demandait : monolithes modulaires quand une petite équipe porte un seul produit, microservices derrière des gateways GraphQL et REST quand les domaines évoluent séparément, pipelines événementiels pour les données, une plateforme de livraison pilotée par catalogue, un moteur documentaire Word aller-retour et une gouvernance de l'IA par politiques. Chaque cas présente les langages, les données, la livraison en CI/CD et les attributs de qualité qui comptaient le plus.",
       work_kind_professional: "Professionnel",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
@@ -304,9 +304,9 @@ window.SITE = {
       exp_eyebrow: "Parcours professionnel",
       exp_title: "Expérience",
       exp_lede: "Des missions en développement logiciel, ingénierie des données et IA appliquée, entre la Colombie et la France.",
-      proj_eyebrow: "Travaux académiques",
+      proj_eyebrow: "Projets personnels et académiques",
       proj_title: "Projets",
-      proj_lede: "Travaux académiques regroupés par établissement et par cours. Filtrez par domaine pour aller droit au logiciel.",
+      proj_lede: "Projets personnels, et travaux académiques regroupés par établissement et par cours. Filtrez par domaine pour aller droit au logiciel.",
       filter_label: "Filtrer les projets par domaine",
       filter_all: "Tout",
       filter_software: "Logiciel",
@@ -319,7 +319,7 @@ window.SITE = {
       lang_title: "Langues",
       certs_eyebrow: "Formation continue",
       certs_title: "Certifications",
-      certs_lede: "{total} certifications organisées par niveau et fournisseur : {cert} certification, {micro} microcertifications et {knowledge} knowledge badges.",
+      certs_lede: "{total} certifications organisées par niveau et fournisseur : {cert} certifications professionnelles, {micro} microcertifications et {knowledge} knowledge badges.",
       certs_issued: "Délivré",
       certs_expires: "Expire",
       certs_credential: "ID de certification",
@@ -397,7 +397,7 @@ window.SITE = {
     },
     {
       label: { es: "Enfoque", en: "Focus", fr: "Axes" },
-      value: { es: "Arquitectura de software · plataformas de datos · IA aplicada", en: "Software architecture · data platforms · applied AI", fr: "Architecture logicielle · plateformes de données · IA appliquée" }
+      value: { es: "Arquitectura de software · ingeniería de plataforma · datos e IA aplicada", en: "Software architecture · platform engineering · data & applied AI", fr: "Architecture logicielle · ingénierie de plateforme · data et IA appliquée" }
     }
   ],
 
@@ -405,18 +405,18 @@ window.SITE = {
     paragraphs: {
       es: [
         "Me gusta hacerme cargo de un sistema de punta a punta: la API, la base de datos que hay detrás, el pipeline que la alimenta y el despliegue que la mantiene en marcha. Estudié Ingeniería de Sistemas y Computación en la Universidad Nacional de Colombia para construir una base sólida en infraestructura, desarrollo web, bases de datos y trabajo en equipos ágiles; allí también tuve mis primeros acercamientos a la ciencia de datos y al procesamiento del lenguaje natural.",
-        "En Télécom Paris profundicé en Data Science y MODS. Después elegí el doble diploma M2 IREN con Dauphine–PSL para complementar la ingeniería con economía digital, industrias de red, competencia y regulación. Llegué a MODUO Ingénierie como AI Data Engineer Intern: desarrollé el portal interno de gestión de proyectos (Django, PostgreSQL), diseñé y desplegué un servicio central de identidad OIDC para seis aplicaciones internas y construí pipelines de datos BIM y asistentes RAG.",
-        "Desde septiembre de 2026 soy AI Software Architect en MODUO Ingénierie. Me ocupo de la arquitectura de las aplicaciones internas y de la plataforma de datos e IA: qué se mantiene como monolito modular y qué se divide en servicios, cómo escalan las bases de datos, y los estándares comunes de entrega (CI/CD), operación y observabilidad."
+        "En Télécom Paris profundicé en Data Science y MODS. Después elegí el doble diploma M2 IREN con Dauphine–PSL para complementar la ingeniería con economía digital, industrias de red, competencia y regulación. Llegué a MODUO Ingénierie como AI Data Engineer Intern: hice evolucionar el portal interno de gestión de proyectos (Django, PostgreSQL), diseñé y desplegué un servicio central de identidad OIDC que hoy da acceso a doce aplicaciones internas y construí pipelines de datos BIM y asistentes RAG.",
+        "Desde septiembre de 2026 soy AI Software Architect en MODUO Ingénierie. Me ocupo de la arquitectura de las aplicaciones internas y de la plataforma de datos e IA, registrada en decisiones de arquitectura (ADR): qué se mantiene como monolito modular y qué se divide en servicios, APIs contract-first entre aplicaciones, cómo escalan las bases de datos, y los estándares comunes de entrega (CI/CD), copias de seguridad, operación y observabilidad. También gobierno el uso de la IA: administro la organización Claude de MODUO, los conectores MCP del equipo y nuestros propios servidores MCP, y dirijo los agentes de IA de desarrollo para que la información de la empresa siga siendo privada y segura."
       ],
       en: [
         "I like owning a system end to end: the API, the database behind it, the pipeline that feeds it and the deployment that keeps it running. I studied Systems and Computer Engineering at Universidad Nacional de Colombia to build solid foundations in infrastructure, web development, databases, and agile teamwork; it was also where I first explored data science and natural language processing.",
-        "At Télécom Paris, I deepened my training in Data Science and MODS. I then chose the M2 IREN double-degree track with Dauphine–PSL to complement engineering with digital economics, network industries, competition, and regulation. I joined MODUO Ingénierie as an AI Data Engineer Intern: I built the internal project-management portal (Django, PostgreSQL), designed and deployed a central OIDC identity service for six internal applications, and built BIM data pipelines and RAG assistants.",
-        "Since September 2026 I am the AI Software Architect at MODUO Ingénierie. I own the architecture of the internal applications and of the data and AI platform: what stays a modular monolith and what is split into services, how the databases scale, and the shared standards for delivery (CI/CD), operations and observability."
+        "At Télécom Paris, I deepened my training in Data Science and MODS. I then chose the M2 IREN double-degree track with Dauphine–PSL to complement engineering with digital economics, network industries, competition, and regulation. I joined MODUO Ingénierie as an AI Data Engineer Intern: I evolved the internal project-management portal (Django, PostgreSQL), designed and deployed a central OIDC identity service that now serves twelve internal applications, and built BIM data pipelines and RAG assistants.",
+        "Since September 2026 I am the AI Software Architect at MODUO Ingénierie. I own the architecture of the internal applications and of the data and AI platform, recorded in architecture decision records: what stays a modular monolith and what is split into services, contract-first APIs between applications, how the databases scale, and the shared standards for delivery (CI/CD), backups, operations and observability. I also govern how AI is used: I administer MODUO's Claude organisation, the team's MCP connectors and our own MCP servers, and I direct the AI coding agents so that company information stays private and secure."
       ],
       fr: [
         "J'aime prendre en charge un système de bout en bout : l'API, la base de données derrière, le pipeline qui l'alimente et le déploiement qui le fait tourner. J'ai étudié l'ingénierie des systèmes et de l'informatique à l'Universidad Nacional de Colombia afin d'acquérir des bases solides en infrastructure, développement web, bases de données et travail agile ; j'y ai également découvert la data science et le traitement automatique du langage.",
-        "À Télécom Paris, j'ai approfondi la Data Science et le parcours MODS. J'ai ensuite choisi le double diplôme M2 IREN avec Dauphine–PSL afin de compléter l'ingénierie par l'économie numérique, les industries de réseau, la concurrence et la régulation. J'ai rejoint MODUO Ingénierie comme stagiaire ingénieur Data & IA : j'ai développé le portail interne de gestion de projets (Django, PostgreSQL), conçu et déployé un service d'identité OIDC central pour six applications internes, et construit des pipelines de données BIM et des assistants RAG.",
-        "Depuis septembre 2026, je suis AI Software Architect chez MODUO Ingénierie. Je suis responsable de l'architecture des applications internes et de la plateforme data et IA : ce qui reste un monolithe modulaire et ce qui est découpé en services, la montée en charge des bases de données, et les standards communs de livraison (CI/CD), d'exploitation et d'observabilité."
+        "À Télécom Paris, j'ai approfondi la Data Science et le parcours MODS. J'ai ensuite choisi le double diplôme M2 IREN avec Dauphine–PSL afin de compléter l'ingénierie par l'économie numérique, les industries de réseau, la concurrence et la régulation. J'ai rejoint MODUO Ingénierie comme stagiaire ingénieur Data & IA : j'ai fait évoluer le portail interne de gestion de projets (Django, PostgreSQL), conçu et déployé un service d'identité OIDC central qui sert aujourd'hui douze applications internes, et construit des pipelines de données BIM et des assistants RAG.",
+        "Depuis septembre 2026, je suis AI Software Architect chez MODUO Ingénierie. Je suis responsable de l'architecture des applications internes et de la plateforme data et IA, consignée dans des registres de décisions d'architecture : ce qui reste un monolithe modulaire et ce qui est découpé en services, des API contract-first entre applications, la montée en charge des bases de données, et les standards communs de livraison (CI/CD), de sauvegarde, d'exploitation et d'observabilité. Je gouverne aussi l'usage de l'IA : j'administre l'organisation Claude de MODUO, les connecteurs MCP de l'équipe et nos propres serveurs MCP, et je dirige les agents d'IA de développement afin que l'information de l'entreprise reste privée et sécurisée."
       ]
     },
     highlights: [
@@ -424,18 +424,18 @@ window.SITE = {
         icon: "code",
         title: { es: "Backend y plataformas", en: "Backend & platforms", fr: "Backend et plateformes" },
         text: {
-          es: "Servicios en Django, FastAPI y Node.js/TypeScript sobre PostgreSQL y MongoDB; SSO con OIDC para seis aplicaciones internas.",
-          en: "Django, FastAPI and Node.js/TypeScript services on PostgreSQL and MongoDB; OIDC single sign-on for six internal apps.",
-          fr: "Services Django, FastAPI et Node.js/TypeScript sur PostgreSQL et MongoDB ; SSO OIDC pour six applications internes."
+          es: "Servicios en Django, FastAPI, Go y Node.js/TypeScript sobre PostgreSQL y MongoDB; SSO con OIDC para doce aplicaciones internas.",
+          en: "Django, FastAPI, Go and Node.js/TypeScript services on PostgreSQL and MongoDB; OIDC single sign-on for twelve internal apps.",
+          fr: "Services Django, FastAPI, Go et Node.js/TypeScript sur PostgreSQL et MongoDB ; SSO OIDC pour douze applications internes."
         }
       },
       {
         icon: "database",
         title: { es: "Ingeniería de datos e IA", en: "Data engineering & AI", fr: "Data engineering et IA" },
         text: {
-          es: "Pipelines de datos, capas bronze/silver/gold, Databricks y asistentes RAG con evaluación por lotes.",
-          en: "Data pipelines, bronze/silver/gold layers, Databricks, and RAG assistants with batch evaluation.",
-          fr: "Pipelines de données, couches bronze/silver/gold, Databricks et assistants RAG avec évaluation par lots."
+          es: "Pipelines de datos, capas bronze/silver/gold, Databricks, asistentes RAG con evaluación por lotes y agentes de IA gobernados con MCP.",
+          en: "Data pipelines, bronze/silver/gold layers, Databricks, RAG assistants with batch evaluation, and governed AI agents with MCP.",
+          fr: "Pipelines de données, couches bronze/silver/gold, Databricks, assistants RAG avec évaluation par lots et agents IA gouvernés avec MCP."
         }
       },
       {
@@ -470,30 +470,30 @@ window.SITE = {
       year: "2026",
       kind: "professional",
       summary: {
-        es: "Un asistente conversacional que responde con fuentes sobre la documentación BIM y técnica de cada proyecto de ingeniería. Lo diseñé como un conjunto de servicios pequeños detrás de un gateway GraphQL: la ingesta es asíncrona y se escala con la cola, la ruta de consulta es sin estado y se replica, y los modelos se sirven dentro de la empresa para que ningún documento salga de ella.",
-        en: "A conversational assistant that answers with sources over the BIM and technical documentation of each engineering project. I designed it as a set of small services behind a GraphQL gateway: ingestion is asynchronous and scales with the queue, the query path is stateless and replicated, and the models are served in-house so no document ever leaves the company.",
-        fr: "Un assistant conversationnel qui répond avec ses sources sur la documentation BIM et technique de chaque projet d'ingénierie. Je l'ai conçu comme un ensemble de petits services derrière une gateway GraphQL : l'ingestion est asynchrone et suit la file d'attente, le chemin de requête est sans état et répliqué, et les modèles sont servis en interne pour qu'aucun document ne quitte l'entreprise."
+        es: "Un asistente conversacional que responde con fuentes sobre la documentación BIM y técnica de cada proyecto de ingeniería. Lo diseñé como un conjunto de servicios pequeños detrás de un gateway GraphQL: la ingesta es asíncrona y se escala con la cola, la ruta de consulta es sin estado y se replica, y la recuperación se apoya en embeddings y reranking locales, bajo la política de uso de IA de la empresa.",
+        en: "A conversational assistant that answers with sources over the BIM and technical documentation of each engineering project. I designed it as a set of small services behind a GraphQL gateway: ingestion is asynchronous and scales with the queue, the query path is stateless and replicated, and retrieval runs on local embeddings and reranking, under the company's AI usage policy.",
+        fr: "Un assistant conversationnel qui répond avec ses sources sur la documentation BIM et technique de chaque projet d'ingénierie. Je l'ai conçu comme un ensemble de petits services derrière une gateway GraphQL : l'ingestion est asynchrone et suit la file d'attente, le chemin de requête est sans état et répliqué, et la recherche s'appuie sur des embeddings et un reranking locaux, sous la politique d'usage de l'IA de l'entreprise."
       },
       points: {
         es: [
           "Gateway GraphQL en TypeScript como único punto de entrada: esquema tipado para el cliente web, autenticación con los tokens de Moduo Connect, límites de uso y streaming de las respuestas.",
           "Servicios en Python con una responsabilidad cada uno: chat (orquestación y citas), recuperación (búsqueda híbrida y reordenación por proyecto) e ingesta (Apache Tika, chunking, embeddings), desacoplada mediante RabbitMQ y escalada según la profundidad de la cola.",
           "Datos aislados por proyecto: una colección de ChromaDB por proyecto y filtros obligatorios en la recuperación; conversaciones y feedback en PostgreSQL.",
-          "Generación con modelos servidos por Ollama en GPU propia; cada respuesta llega con el documento y la página de origen.",
+          "Generación con el proveedor de modelos que la política de IA autoriza para cada clase de datos, con embeddings y reranker locales; cada respuesta llega con el documento y la página de origen.",
           "Evaluación automática en CI sobre un conjunto de preguntas de referencia (groundedness, relevancia, latencia) como puerta de entrada a cada despliegue; trazas por petición para depurar recuperación y generación."
         ],
         en: [
           "GraphQL gateway in TypeScript as the single entry point: a typed schema for the web client, authentication with Moduo Connect tokens, rate limits and streamed answers.",
           "Python services with one responsibility each: chat (orchestration and citations), retrieval (hybrid search and per-project reranking) and ingestion (Apache Tika, chunking, embeddings), decoupled through RabbitMQ and scaled with queue depth.",
           "Data isolated per project: one ChromaDB collection per project and mandatory filters at retrieval time; conversations and feedback in PostgreSQL.",
-          "Generation with models served by Ollama on company GPUs; every answer carries its source document and page.",
+          "Generation through the model provider the AI usage policy allows for each data class, with a local embedding model and reranker; every answer carries its source document and page.",
           "Automated evaluation in CI over a golden question set (groundedness, relevance, latency) as the gate before each deployment; per-request traces to debug retrieval and generation."
         ],
         fr: [
           "Gateway GraphQL en TypeScript comme point d'entrée unique : schéma typé pour le client web, authentification avec les jetons Moduo Connect, limitation de débit et réponses en streaming.",
           "Services Python à responsabilité unique : chat (orchestration et citations), recherche (recherche hybride et reclassement par projet) et ingestion (Apache Tika, découpage, embeddings), découplés via RabbitMQ et dimensionnés selon la profondeur de la file.",
           "Données isolées par projet : une collection ChromaDB par projet et des filtres obligatoires à la recherche ; conversations et retours dans PostgreSQL.",
-          "Génération avec des modèles servis par Ollama sur les GPU de l'entreprise ; chaque réponse indique le document et la page d'origine.",
+          "Génération via le fournisseur de modèles que la politique IA autorise pour chaque classe de données, avec embeddings et reranker locaux ; chaque réponse indique le document et la page d'origine.",
           "Évaluation automatique en CI sur un jeu de questions de référence (groundedness, pertinence, latence) comme condition de chaque déploiement ; traces par requête pour déboguer recherche et génération."
         ]
       },
@@ -501,7 +501,7 @@ window.SITE = {
       qualities: [
         { key: "scalability", text: { es: "Servicios sin estado con réplicas independientes; los workers de ingesta escalan con la cola; una colección por proyecto.", en: "Stateless services replicated independently; ingestion workers scale with the queue; one collection per project.", fr: "Services sans état répliqués indépendamment ; les workers d'ingestion suivent la file ; une collection par projet." } },
         { key: "availability", text: { es: "Dos réplicas por servicio, cola con reintentos que absorbe picos de ingesta y despliegues progresivos sin corte.", en: "Two replicas per service, a retrying queue that absorbs ingestion bursts, and rolling deployments with no downtime.", fr: "Deux réplicas par service, file avec reprises qui absorbe les pics d'ingestion et déploiements progressifs sans coupure." } },
-        { key: "security", text: { es: "SSO con Moduo Connect, aislamiento por proyecto aplicado en la recuperación y modelos en casa: ningún documento sale de la empresa.", en: "SSO through Moduo Connect, per-project isolation enforced at retrieval, and in-house models: no document leaves the company.", fr: "SSO via Moduo Connect, isolation par projet appliquée à la recherche et modèles en interne : aucun document ne quitte l'entreprise." } },
+        { key: "security", text: { es: "SSO con Moduo Connect, aislamiento por proyecto en la recuperación, embeddings y reranking locales, y generación solo con el proveedor que la política de IA autoriza para cada clase de datos.", en: "SSO through Moduo Connect, per-project isolation enforced at retrieval, local embeddings and reranking, and answer generation only through the provider the AI usage policy allows for each data class.", fr: "SSO via Moduo Connect, isolation par projet à la recherche, embeddings et reranking locaux, et génération des réponses uniquement via le fournisseur que la politique IA autorise pour chaque classe de données." } },
         { key: "operability", text: { es: "Trazas por petición, métricas de latencia y calidad, evaluación en CI y entornos dev/prod idénticos.", en: "Per-request traces, latency and quality metrics, evaluation in CI and identical dev/prod environments.", fr: "Traces par requête, métriques de latence et de qualité, évaluation en CI et environnements dev/prod identiques." } },
         { key: "maintainability", text: { es: "Contratos explícitos (esquema GraphQL, REST tipado), un servicio por responsabilidad y pruebas de contrato entre ellos.", en: "Explicit contracts (GraphQL schema, typed REST), one service per responsibility and contract tests between them.", fr: "Contrats explicites (schéma GraphQL, REST typé), un service par responsabilité et tests de contrat entre eux." } }
       ],
@@ -518,7 +518,7 @@ window.SITE = {
         groups: [
           { col: 1, row: 0, colSpan: 3, rowSpan: 1, tone: "accent", icon: "arrowLeftRight", label: { es: "Ingesta · asíncrona, escala con la cola", en: "Ingestion · asynchronous, scales with the queue", fr: "Ingestion · asynchrone, suit la file d'attente" } },
           { col: 1, row: 1, colSpan: 3, rowSpan: 1, tone: "primary", icon: "container", label: { es: "Ruta de consulta · servicios sin estado · Docker", en: "Query path · stateless services · Docker", fr: "Chemin de requête · services sans état · Docker" } },
-          { col: 3, row: 2, colSpan: 1, rowSpan: 1, tone: "violet", icon: "cpu", label: { es: "Servidor GPU", en: "GPU host", fr: "Serveur GPU" } }
+          { col: 3, row: 2, colSpan: 1, rowSpan: 1, tone: "violet", icon: "cpu", label: { es: "Modelos bajo política", en: "Models under policy", fr: "Modèles sous politique" } }
         ],
         nodes: [
           { id: "docs", col: 0, row: 0, kind: "source", label: { es: "Documentos del proyecto", en: "Project documents", fr: "Documents du projet" }, sub: "PDF · DOCX · IFC" },
@@ -532,7 +532,7 @@ window.SITE = {
           { id: "retrieval", col: 3, row: 1, kind: "service", replicas: 2, tech: "Python", label: { es: "Servicio de recuperación", en: "Retrieval service", fr: "Service de recherche" }, sub: { es: "búsqueda híbrida · rerank", en: "hybrid search · rerank", fr: "recherche hybride · rerank" } },
           { id: "sso", col: 0, row: 2, kind: "external", icon: "keyRound", label: "Moduo Connect", sub: "OIDC · SSO" },
           { id: "pg", col: 1, row: 2, kind: "store", label: "PostgreSQL", sub: { es: "conversaciones · feedback", en: "conversations · feedback", fr: "conversations · retours" } },
-          { id: "llm", col: 3, row: 2, kind: "llm", label: "Ollama", sub: { es: "modelos en casa", en: "in-house models", fr: "modèles en interne" } },
+          { id: "llm", col: 3, row: 2, kind: "llm", label: "LLM", sub: { es: "proveedor según la política", en: "provider per policy", fr: "fournisseur selon la politique" } },
           { id: "ops", col: 4, row: 2, kind: "ops", label: { es: "Observabilidad", en: "Observability", fr: "Observabilité" }, sub: { es: "trazas · métricas · logs", en: "traces · metrics · logs", fr: "traces · métriques · logs" } }
         ],
         edges: [
@@ -570,31 +570,31 @@ window.SITE = {
       year: "2026",
       kind: "professional",
       summary: {
-        es: "ModuoCopil es la aplicación en producción con la que la empresa pilota sus proyectos: seguimiento, administración y registro de horas. Es un monolito modular en Django, y forma parte de un ecosistema de seis aplicaciones internas que autentican en Moduo Connect, el servicio central de identidad OIDC que diseñé y desplegué para que ninguna aplicación mantenga su propia tabla de usuarios.",
-        en: "ModuoCopil is the production application the company runs its projects on: tracking, administration and time logging. It is a modular monolith in Django, and part of an ecosystem of six internal applications that authenticate through Moduo Connect, the central OIDC identity service I designed and deployed so that no application keeps its own user table.",
-        fr: "ModuoCopil est l'application en production avec laquelle l'entreprise pilote ses projets : suivi, administration et saisie des temps. C'est un monolithe modulaire en Django, au sein d'un écosystème de six applications internes qui s'authentifient via Moduo Connect, le service d'identité OIDC central que j'ai conçu et déployé pour qu'aucune application ne gère sa propre table d'utilisateurs."
+        es: "ModuoCopil es la aplicación en producción con la que la empresa pilota sus proyectos: seguimiento, administración y registro de horas. Es un monolito modular en Django, y forma parte de un ecosistema de doce aplicaciones internas (oct. 2026) que autentican en Moduo Connect, el servicio central de identidad OIDC que diseñé y desplegué para que ninguna aplicación mantenga su propia tabla de usuarios.",
+        en: "ModuoCopil is the production application the company runs its projects on: tracking, administration and time logging. It is a modular monolith in Django, and part of an ecosystem of twelve internal applications (Oct 2026) that authenticate through Moduo Connect, the central OIDC identity service I designed and deployed so that no application keeps its own user table.",
+        fr: "ModuoCopil est l'application en production avec laquelle l'entreprise pilote ses projets : suivi, administration et saisie des temps. C'est un monolithe modulaire en Django, au sein d'un écosystème de douze applications internes (oct. 2026) qui s'authentifient via Moduo Connect, le service d'identité OIDC central que j'ai conçu et déployé pour qu'aucune application ne gère sa propre table d'utilisateurs."
       },
       points: {
         es: [
-          "Monolito modular en Django: tableros, administración, registro de horas y una API REST interna son apps separadas que comparten un único modelo de datos en PostgreSQL, con migraciones versionadas y pruebas por módulo.",
+          "Monolito modular en Django: tableros, administración, registro de horas y una API de referencia /api/v1 contract-first (OpenAPI) para proyectos y personas son apps separadas que comparten un único modelo de datos en PostgreSQL, con migraciones versionadas y pruebas por módulo.",
           "Un solo desplegable, varias instancias: dos procesos Gunicorn detrás de Nginx, y las tareas pesadas (informes, exportaciones, correos) fuera del ciclo de petición mediante un worker y Redis.",
-          "Base de datos escalada para el reporting: réplica de lectura para los tableros y copias de seguridad nocturnas con restauración probada.",
-          "Ecosistema de aplicaciones: ModuoCopil es una de las seis aplicaciones internas que delegan la autenticación en Moduo Connect (Authentik, OIDC/OAuth 2.0), con aislamiento de sesión por aplicación y una migración que conservó los hashes de contraseña existentes; incorporar una aplicación nueva es una tarea de configuración.",
-          "Entregas con Git y CI/CD: pruebas, comprobación de migraciones, imagen versionada, despliegue en desarrollo y luego en producción con comprobaciones de salud."
+          "Base de datos escalada para el reporting: réplica de lectura para los tableros y copias cifradas semanales con restauración de prueba automática.",
+          "Ecosistema de aplicaciones: ModuoCopil es una de las doce aplicaciones internas que delegan la autenticación en Moduo Connect (Authentik, OIDC/OAuth 2.0), con aislamiento de sesión por aplicación y una migración que conservó los hashes de contraseña existentes; incorporar una aplicación nueva es una tarea de configuración.",
+          "Entregas con Git y CI/CD: pruebas, una guardia que bloquea las migraciones destructivas salvo que su sha256 esté aprobado, imagen Docker versionada, despliegue en desarrollo y luego en producción con comprobaciones de salud; Django 5.2 LTS desde oct. 2026."
         ],
         en: [
-          "Modular monolith in Django: dashboards, administration, time tracking and an internal REST API are separate apps sharing a single PostgreSQL data model, with versioned migrations and tests per module.",
+          "Modular monolith in Django: dashboards, administration, time tracking and a contract-first /api/v1 reference API (OpenAPI) for projects and people are separate apps sharing a single PostgreSQL data model, with versioned migrations and tests per module.",
           "One deployable, several instances: two Gunicorn processes behind Nginx, with heavy work (reports, exports, e-mails) moved off the request cycle through a worker and Redis.",
-          "Database scaled for reporting: a read replica for the dashboards and nightly backups with tested restores.",
-          "Application ecosystem: ModuoCopil is one of six internal applications that delegate authentication to Moduo Connect (Authentik, OIDC/OAuth 2.0), with per-application session isolation and a migration that preserved existing password hashes; onboarding a new application is a configuration task.",
-          "Releases through Git and CI/CD: tests, migration checks, a versioned image, deployment to development and then to production with health checks."
+          "Database scaled for reporting: a read replica for the dashboards and weekly encrypted backups with an automated test restore.",
+          "Application ecosystem: ModuoCopil is one of twelve internal applications that delegate authentication to Moduo Connect (Authentik, OIDC/OAuth 2.0), with per-application session isolation and a migration that preserved existing password hashes; onboarding a new application is a configuration task.",
+          "Releases through Git and CI/CD: tests, a guard that blocks destructive migrations unless their sha256 is approved, a versioned Docker image, deployment to development and then to production with health checks; Django 5.2 LTS since Oct 2026."
         ],
         fr: [
-          "Monolithe modulaire en Django : tableaux de bord, administration, suivi du temps et une API REST interne sont des apps séparées qui partagent un modèle PostgreSQL unique, avec migrations versionnées et tests par module.",
+          "Monolithe modulaire en Django : tableaux de bord, administration, suivi du temps et une API Référentiel /api/v1 contract-first (OpenAPI) pour les projets et les personnes sont des apps séparées qui partagent un modèle PostgreSQL unique, avec migrations versionnées et tests par module.",
           "Un seul livrable, plusieurs instances : deux processus Gunicorn derrière Nginx, et les traitements lourds (rapports, exports, e-mails) sortis du cycle de requête via un worker et Redis.",
-          "Base de données dimensionnée pour le reporting : réplica en lecture pour les tableaux de bord et sauvegardes nocturnes avec restauration testée.",
-          "Écosystème d'applications : ModuoCopil est l'une des six applications internes qui délèguent l'authentification à Moduo Connect (Authentik, OIDC/OAuth 2.0), avec isolement des sessions par application et une migration qui a préservé les hachages de mots de passe existants ; intégrer une nouvelle application est une tâche de configuration.",
-          "Livraisons via Git et CI/CD : tests, vérification des migrations, image versionnée, déploiement en développement puis en production avec contrôles de santé."
+          "Base de données dimensionnée pour le reporting : réplica en lecture pour les tableaux de bord et sauvegardes chiffrées hebdomadaires avec restauration de test automatique.",
+          "Écosystème d'applications : ModuoCopil est l'une des douze applications internes qui délèguent l'authentification à Moduo Connect (Authentik, OIDC/OAuth 2.0), avec isolement des sessions par application et une migration qui a préservé les hachages de mots de passe existants ; intégrer une nouvelle application est une tâche de configuration.",
+          "Livraisons via Git et CI/CD : tests, garde qui bloque les migrations destructives sauf sha256 approuvé, image Docker versionnée, déploiement en développement puis en production avec contrôles de santé ; Django 5.2 LTS depuis oct. 2026."
         ]
       },
       stack: ["Django", "Python", "PostgreSQL", "Redis", "Celery", "Nginx", "Tailwind CSS", "Authentik", "OIDC", "Docker", "CI/CD"],
@@ -603,7 +603,7 @@ window.SITE = {
         { key: "scalability", text: { es: "Instancias web sin estado detrás de Nginx, réplica de lectura para los tableros y trabajos pesados en un worker aparte.", en: "Stateless web instances behind Nginx, a read replica for dashboards and heavy jobs on a separate worker.", fr: "Instances web sans état derrière Nginx, réplica en lecture pour les tableaux de bord et traitements lourds sur un worker séparé." } },
         { key: "availability", text: { es: "Dos réplicas de la aplicación, comprobaciones de salud en el despliegue y copias de seguridad con restauración probada.", en: "Two application replicas, health checks during deployment and backups with tested restores.", fr: "Deux réplicas de l'application, contrôles de santé au déploiement et sauvegardes avec restauration testée." } },
         { key: "operability", text: { es: "Entornos dev y prod idénticos, configuración por variables de entorno, logs y métricas con alertas.", en: "Identical dev and prod environments, configuration through environment variables, logs and metrics with alerts.", fr: "Environnements dev et prod identiques, configuration par variables d'environnement, logs et métriques avec alertes." } },
-        { key: "security", text: { es: "SSO OIDC con Moduo Connect para las seis aplicaciones, permisos por rol y sesiones aisladas por aplicación.", en: "OIDC SSO through Moduo Connect for all six applications, role-based permissions and sessions isolated per application.", fr: "SSO OIDC via Moduo Connect pour les six applications, permissions par rôle et sessions isolées par application." } }
+        { key: "security", text: { es: "SSO OIDC con Moduo Connect para las doce aplicaciones, permisos por rol y sesiones aisladas por aplicación.", en: "OIDC SSO through Moduo Connect for all twelve applications, role-based permissions and sessions isolated per application.", fr: "SSO OIDC via Moduo Connect pour les douze applications, permissions par rôle et sessions isolées par application." } }
       ],
       diagram: {
         cols: 5,
@@ -621,7 +621,7 @@ window.SITE = {
           { col: 3, row: 1, colSpan: 2, rowSpan: 2, tone: "violet", icon: "database", label: { es: "Capa de datos · PostgreSQL", en: "Data tier · PostgreSQL", fr: "Couche de données · PostgreSQL" } }
         ],
         nodes: [
-          { id: "apps", col: 0, row: 0, kind: "app", replicas: 5, label: { es: "5 aplicaciones internas más", en: "5 more internal apps", fr: "5 autres applications internes" }, sub: { es: "misma identidad · una sesión cada una", en: "same identity · one session each", fr: "même identité · une session chacune" } },
+          { id: "apps", col: 0, row: 0, kind: "app", replicas: 11, label: { es: "11 aplicaciones internas más", en: "11 more internal apps", fr: "11 autres applications internes" }, sub: { es: "misma identidad · una sesión cada una", en: "same identity · one session each", fr: "même identité · une session chacune" } },
           { id: "sso", col: 1, row: 0, kind: "external", icon: "keyRound", label: "Moduo Connect", sub: "Authentik · OIDC · OAuth 2.0" },
           { id: "ops", col: 4, row: 0, kind: "ops", label: { es: "Observabilidad", en: "Observability", fr: "Observabilité" }, sub: { es: "logs · métricas · alertas", en: "logs · metrics · alerts", fr: "logs · métriques · alertes" } },
           { id: "browser", col: 0, row: 1, kind: "client", label: { es: "Navegador", en: "Browser", fr: "Navigateur" }, sub: { es: "render en servidor · Tailwind", en: "server-rendered · Tailwind", fr: "rendu serveur · Tailwind" } },
@@ -631,7 +631,7 @@ window.SITE = {
           { id: "replica", col: 4, row: 1, kind: "store", label: { es: "Réplica de lectura", en: "Read replica", fr: "Réplica en lecture" }, sub: { es: "tableros · reporting", en: "dashboards · reporting", fr: "tableaux de bord · reporting" } },
           { id: "worker", col: 2, row: 2, kind: "worker", tech: "Python", label: { es: "Worker en segundo plano", en: "Background worker", fr: "Worker en arrière-plan" }, sub: { es: "informes · exportaciones · correos", en: "reports · exports · e-mails", fr: "rapports · exports · e-mails" } },
           { id: "redis", col: 3, row: 2, kind: "cache", label: "Redis", sub: { es: "cola · caché", en: "queue · cache", fr: "file · cache" } },
-          { id: "backups", col: 4, row: 2, kind: "storage", label: { es: "Copias de seguridad", en: "Backups", fr: "Sauvegardes" }, sub: { es: "nocturnas · restauración probada", en: "nightly · restore tested", fr: "nocturnes · restauration testée" } }
+          { id: "backups", col: 4, row: 2, kind: "storage", label: { es: "Copias de seguridad", en: "Backups", fr: "Sauvegardes" }, sub: { es: "cifradas · restauración semanal", en: "encrypted · weekly test restore", fr: "chiffrées · restauration hebdomadaire" } }
         ],
         edges: [
           { from: "apps", to: "sso", label: "OIDC" },
@@ -662,34 +662,37 @@ window.SITE = {
       year: "2026",
       kind: "professional",
       summary: {
-        es: "Cada nueva revisión de una maqueta Revit/IFC dispara trabajos de extracción que, junto con los precios de proveedores y el análisis de ciclo de vida de Vizcab, alimentan tres capas de datos en PostgreSQL. El resultado es un análisis de costes y de carbono automatizado y repetible, consumido desde Power BI y desde las herramientas de los equipos de ingeniería.",
-        en: "Every new revision of a Revit/IFC model triggers extraction jobs that, together with supplier pricing and Vizcab's life-cycle assessment, feed three data layers in PostgreSQL. The result is an automated, repeatable cost and carbon analysis consumed from Power BI and from the engineering teams' tools.",
-        fr: "Chaque nouvelle révision d'une maquette Revit/IFC déclenche des tâches d'extraction qui, avec les prix fournisseurs et l'analyse de cycle de vie de Vizcab, alimentent trois couches de données dans PostgreSQL. Le résultat est une analyse des coûts et du carbone automatisée et répétable, consommée depuis Power BI et depuis les outils des équipes d'ingénierie."
+        es: "Cada nueva revisión de una maqueta Revit/IFC dispara trabajos de extracción que, junto con los precios de proveedores y los datos de ciclo de vida de una base de FDES (INIES), alimentan tres capas de datos en PostgreSQL. El resultado es un análisis de costes y de carbono automatizado y repetible, consumido desde Power BI y desde las herramientas de los equipos de ingeniería.",
+        en: "Every new revision of a Revit/IFC model triggers extraction jobs that, together with supplier pricing and life-cycle data from an EPD database (INIES), feed three data layers in PostgreSQL. The result is an automated, repeatable cost and carbon analysis consumed from Power BI and from the engineering teams' tools.",
+        fr: "Chaque nouvelle révision d'une maquette Revit/IFC déclenche des tâches d'extraction qui, avec les prix fournisseurs et les données de cycle de vie d'une base de FDES (INIES), alimentent trois couches de données dans PostgreSQL. Le résultat est une analyse des coûts et du carbone automatisée et répétable, consommée depuis Power BI et depuis les outils des équipes d'ingénierie."
       },
       points: {
         es: [
           "Ingesta por eventos: cada maqueta nueva lanza trabajos de extracción en Python con IfcOpenShell que se ejecutan en paralelo, conservan el archivo original en almacenamiento de objetos y escriben en bronze en modo solo anexar.",
-          "Fuentes externas en la misma capa: precios de proveedores (CSV, Excel, APIs) y análisis de ciclo de vida a través de la API de Vizcab, con trazabilidad del origen de cada dato.",
+          "Fuentes externas en la misma capa: precios de proveedores (CSV, Excel, APIs) y datos de ciclo de vida a través de una API de base de FDES (datos INIES), con trazabilidad del origen de cada dato.",
           "Arquitectura medallion sobre PostgreSQL: bronze (crudo), silver (limpio, modelado y particionado por proyecto) y gold (marts de coste y carbono); cada capa se reprocesa sin volver a las fuentes.",
           "Orquestación con planificación, reintentos y alertas; puertas de calidad (pruebas SQL, linaje, documentación) antes de publicar en gold; réplica de lectura para Power BI y para las herramientas en Python y VBA de los equipos.",
-          "Gobierno del dato desde el diseño: convenciones de nombres, control de accesos por esquema y rol, documentación de los modelos y supervisión de las ejecuciones."
+          "Gobierno del dato desde el diseño: convenciones de nombres, control de accesos por esquema y rol, documentación de los modelos y supervisión de las ejecuciones.",
+          "La aplicación Analyse ACV (monolito modular en Django, en producción) asigna a cada objeto IFC un estado, un nivel de confianza y la regla aplicada sobre los 13 lotes RE2020; un arnés de regresión reproduce 10 maquetas BIM reales antes de cualquier cambio de reglas, y los objetos por verificar bajaron de 1.208 a 134 (oct. 2026)."
         ],
         en: [
           "Event-driven ingestion: each new model launches Python extraction jobs with IfcOpenShell that run in parallel, keep the original file in object storage and write to bronze in append-only mode.",
-          "External sources in the same layer: supplier pricing (CSV, Excel, APIs) and life-cycle assessment through the Vizcab API, with the origin of every value traceable.",
+          "External sources in the same layer: supplier pricing (CSV, Excel, APIs) and life-cycle data through an EPD database API (INIES data), with the origin of every value traceable.",
           "Medallion architecture on PostgreSQL: bronze (raw), silver (cleaned, modelled and partitioned by project) and gold (cost and carbon marts); each layer can be reprocessed without going back to the sources.",
           "Orchestration with schedules, retries and alerts; quality gates (SQL tests, lineage, documentation) before publishing to gold; a read replica for Power BI and for the teams' Python and VBA tools.",
-          "Data governance by design: naming conventions, access control per schema and role, documented models and monitoring of every run."
+          "Data governance by design: naming conventions, access control per schema and role, documented models and monitoring of every run.",
+          "The Analyse ACV application itself (Django modular monolith, in production) gives every IFC object a status, a confidence level and the rule applied across the 13 RE2020 lots; a regression harness replays 10 real BIM models before any rule change, and objects left to verify fell from 1,208 to 134 (Oct 2026)."
         ],
         fr: [
           "Ingestion événementielle : chaque nouvelle maquette lance des tâches d'extraction Python avec IfcOpenShell exécutées en parallèle, qui conservent le fichier d'origine dans un stockage objet et écrivent en bronze en mode ajout seul.",
-          "Sources externes dans la même couche : prix fournisseurs (CSV, Excel, API) et analyse de cycle de vie via l'API Vizcab, avec traçabilité de l'origine de chaque donnée.",
+          "Sources externes dans la même couche : prix fournisseurs (CSV, Excel, API) et données de cycle de vie via une API de base de FDES (données INIES), avec traçabilité de l'origine de chaque donnée.",
           "Architecture médaillon sur PostgreSQL : bronze (brut), silver (nettoyé, modélisé et partitionné par projet) et gold (marts coût et carbone) ; chaque couche se retraite sans revenir aux sources.",
           "Orchestration avec planification, reprises et alertes ; portes de qualité (tests SQL, lignage, documentation) avant publication en gold ; réplica en lecture pour Power BI et pour les outils Python et VBA des équipes.",
-          "Gouvernance des données dès la conception : conventions de nommage, contrôle des accès par schéma et rôle, documentation des modèles et supervision des exécutions."
+          "Gouvernance des données dès la conception : conventions de nommage, contrôle des accès par schéma et rôle, documentation des modèles et supervision des exécutions.",
+          "L'application Analyse ACV (monolithe modulaire Django, en production) attribue à chaque objet IFC un statut, un niveau de confiance et la règle appliquée sur les 13 lots RE2020 ; un harnais de non-régression rejoue 10 maquettes BIM réelles avant tout changement de règles, et les objets à vérifier sont passés de 1 208 à 134 (oct. 2026)."
         ]
       },
-      stack: ["Python", "SQL", "IfcOpenShell", "Vizcab API", "PostgreSQL", "Medallion Architecture", "Data Modeling", "Power BI", "VBA", "CI/CD"],
+      stack: ["Python", "SQL", "Django", "IfcOpenShell", "EPD API (INIES)", "PostgreSQL", "Medallion Architecture", "Data Modeling", "RE2020", "Power BI", "VBA", "CI/CD"],
       qualities: [
         { key: "reproducibility", text: { es: "Bronze solo anexar y originales conservados: cualquier capa se recalcula desde la anterior, para un proyecto o para todos.", en: "Append-only bronze and preserved originals: any layer can be recomputed from the previous one, for one project or all of them.", fr: "Bronze en ajout seul et originaux conservés : toute couche se recalcule depuis la précédente, pour un projet ou pour tous." } },
         { key: "scalability", text: { es: "Extracción en paralelo por maqueta, tablas particionadas por proyecto y réplica de lectura para el BI.", en: "Parallel extraction per model, tables partitioned by project and a read replica for BI.", fr: "Extraction en parallèle par maquette, tables partitionnées par projet et réplica en lecture pour la BI." } },
@@ -711,7 +714,7 @@ window.SITE = {
         ],
         nodes: [
           { id: "ifc", col: 0, row: 0, kind: "source", label: "Revit · IFC", sub: { es: "una por revisión", en: "one per revision", fr: "une par révision" } },
-          { id: "vizcab", col: 0, row: 1, kind: "external", label: "Vizcab API", sub: { es: "análisis de ciclo de vida", en: "life-cycle assessment", fr: "analyse de cycle de vie" } },
+          { id: "vizcab", col: 0, row: 1, kind: "external", label: { es: "API de FDES", en: "EPD API", fr: "API FDES" }, sub: { es: "análisis de ciclo de vida", en: "life-cycle assessment", fr: "analyse de cycle de vie" } },
           { id: "prices", col: 0, row: 2, kind: "external", label: { es: "Precios de proveedores", en: "Supplier pricing", fr: "Prix fournisseurs" }, sub: "CSV · Excel · API" },
           { id: "extract", col: 1, row: 1, kind: "worker", replicas: 3, tech: "Python", label: { es: "Trabajos de extracción", en: "Extraction jobs", fr: "Tâches d'extraction" }, sub: { es: "IfcOpenShell · en paralelo", en: "IfcOpenShell · parallel", fr: "IfcOpenShell · en parallèle" } },
           { id: "raw", col: 1, row: 2, kind: "storage", label: { es: "Almacenamiento de objetos", en: "Object storage", fr: "Stockage objet" }, sub: { es: "originales · versiones", en: "originals · versions", fr: "originaux · versions" } },
@@ -747,6 +750,317 @@ window.SITE = {
           { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "trabajos · planificaciones", en: "jobs · schedules", fr: "tâches · planifications" } },
           { label: "Backfill", sub: { es: "reprocesar cualquier capa", en: "replay any layer", fr: "retraiter toute couche" } },
           { label: { es: "Supervisión", en: "Monitor", fr: "Supervision" }, sub: { es: "ejecuciones · frescura", en: "runs · freshness", fr: "exécutions · fraîcheur" } }
+        ]
+      }
+    },
+    {
+      id: "moduo-platform",
+      title: { es: "Plataforma interna de entrega y operación", en: "Internal delivery and operations platform", fr: "Plateforme interne de livraison et d'exploitation" },
+      tagline: {
+        es: "Un catálogo único que gobierna la CI/CD, los despliegues inmutables con rollback, las copias cifradas con restauración probada y las definiciones de supervisión de cada servicio alojado",
+        en: "One catalogue that drives CI/CD, immutable deployments with rollback, encrypted backups with tested restores and the monitoring definitions of every hosted service",
+        fr: "Un catalogue unique qui pilote la CI/CD, les déploiements immuables avec rollback, les sauvegardes chiffrées avec restauration testée et les définitions de supervision de chaque service hébergé"
+      },
+      org: "MODUO Ingénierie",
+      year: "2026",
+      kind: "professional",
+      summary: {
+        es: "La capa de operación común a las aplicaciones alojadas de MODUO, que diseñé, construí y opero. Un catálogo legible por máquina describe cada servicio y gobierna los valores de despliegue, las copias, las comprobaciones de restauración, las definiciones de supervisión y la documentación. Cada release queda ligada a un commit, una puerta en un runner separado decide qué llega a producción y cada despliegue está condicionado a la salud, con rollback automático. La dirección está registrada en 13 decisiones de arquitectura (ADR, sept.–oct. 2026).",
+        en: "The shared operations layer behind MODUO's hosted applications, which I designed, built and operate. One machine-readable catalogue describes every service and drives deployment values, backups, restore checks, monitor definitions and documentation. Every release is tied to a commit, a gate on a separate runner decides what reaches production, and each deploy is health-gated with automatic rollback. The direction is recorded in 13 architecture decision records (Sept–Oct 2026).",
+        fr: "La couche d'exploitation commune aux applications hébergées de MODUO, que j'ai conçue, construite et que j'exploite. Un catalogue lisible par machine décrit chaque service et pilote les valeurs de déploiement, les sauvegardes, les contrôles de restauration, les définitions de supervision et la documentation. Chaque release est liée à un commit, une porte sur un runner séparé décide de ce qui part en production, et chaque déploiement est conditionné à la santé, avec rollback automatique. L'orientation est consignée dans 13 registres de décisions d'architecture (sept.–oct. 2026)."
+      },
+      points: {
+        es: [
+          "Operación guiada por catálogo: un único archivo YAML, validado en CI, declara para cada servicio sus comprobaciones de salud, el tipo de base de datos, los archivos que copiar, la restauración de prueba, la retención y los valores de despliegue; incorporar una aplicación es una entrada más.",
+          "Workflows reutilizables de GitHub Actions fijados por tag (Python/React, Go, Next.js, imagen, despliegue, rollback): fusionar en main construye una imagen inmutable etiquetada con el SHA, y una puerta de release comprueba la pull request, los checks obligatorios y la aprobación del responsable.",
+          "Una librería de despliegue en el host: releases por SHA, volcado de la base antes de cada cambio, espera de salud (contenedor, local y pública), cambio atómico actual/anterior, tres releases conservadas y un rollback en un clic que nunca reconstruye.",
+          "La CI de las aplicaciones pasó a runners auto-alojados el 28 de septiembre de 2026, con límites de recursos y acciones de terceros fijadas por SHA; la autoridad de despliegue vive en otro runner que los jobs de CI nunca usan. Las aplicaciones anteriores adoptan los workflows una a una.",
+          "Recuperabilidad: copias cifradas semanales de cada servicio del catálogo (PostgreSQL, MongoDB, SQLite y archivos), una restauración de prueba semanal automática en bases desechables y sin red, y un runbook de recuperación ante desastres con objetivos de RPO y RTO."
+        ],
+        en: [
+          "Catalogue-driven operations: one YAML file, validated in CI, declares each service's health checks, database kind, files to back up, test restore, retention and deploy values; onboarding an application is one more entry.",
+          "Reusable GitHub Actions workflows pinned by tag (Python/React, Go, Next.js, image, deploy, rollback): merging into main builds an immutable image tagged with its SHA, and a release gate checks the pull request, the required checks and the owner's approval.",
+          "A host-side deployment library: per-SHA releases, a database dump before every switch, health waiting (container, local and public), an atomic current/previous switch, three releases kept and a one-click rollback that never rebuilds.",
+          "Application CI moved to self-hosted runners on 28 Sept 2026, with resource caps and third-party actions pinned by SHA; deployment authority lives on another runner that CI jobs never use. Older applications adopt the shared workflows one by one.",
+          "Recoverability: weekly encrypted backups of every catalogued service (PostgreSQL, MongoDB, SQLite and files), an automated weekly test restore into disposable, network-isolated databases, and a disaster-recovery runbook with RPO and RTO targets."
+        ],
+        fr: [
+          "Exploitation pilotée par catalogue : un fichier YAML unique, validé en CI, déclare pour chaque service ses contrôles de santé, le type de base, les fichiers à sauvegarder, la restauration de test, la rétention et les valeurs de déploiement ; intégrer une application, c'est une entrée de plus.",
+          "Workflows GitHub Actions réutilisables épinglés par tag (Python/React, Go, Next.js, image, déploiement, rollback) : la fusion dans main construit une image immuable étiquetée par son SHA, et une porte de release vérifie la pull request, les checks obligatoires et l'approbation du responsable.",
+          "Une bibliothèque de déploiement côté hôte : releases par SHA, dump de la base avant chaque bascule, attente de santé (conteneur, local et public), bascule atomique courante/précédente, trois releases conservées et un rollback en un clic sans reconstruction.",
+          "La CI des applications est passée sur des runners auto-hébergés le 28 septembre 2026, avec quotas de ressources et actions tierces épinglées par SHA ; l'autorité de déploiement est sur un autre runner que les jobs de CI n'utilisent jamais. Les applications plus anciennes adoptent les workflows une à une.",
+          "Récupérabilité : sauvegardes chiffrées hebdomadaires de chaque service du catalogue (PostgreSQL, MongoDB, SQLite et fichiers), restauration de test hebdomadaire automatique dans des bases jetables et sans réseau, et un runbook de reprise après sinistre avec objectifs de RPO et de RTO."
+        ]
+      },
+      stack: ["GitHub Actions", "Docker", "Docker Compose", "Bash", "Python", "YAML", "systemd", "PostgreSQL", "MongoDB", "SQLite", "GnuPG", "Uptime Kuma", "shellcheck", "ADR"],
+      qualities: [
+        { key: "operability", text: { es: "Despliegues condicionados a la salud con rollback automático, bloqueo de operaciones, alertas y logs estructurados; un rollback reactiva una release conservada sin reconstruir.", en: "Health-gated deploys with automatic rollback, an operations lock, alerts and structured logs; a rollback reactivates a kept release without rebuilding.", fr: "Déploiements conditionnés à la santé avec rollback automatique, verrou d'exploitation, alertes et logs structurés ; un rollback réactive une release conservée sans reconstruction." } },
+        { key: "availability", text: { es: "Copias cifradas semanales con restauración de prueba automática, archivos descartados si no se pueden releer y un runbook de recuperación con objetivos de RPO y RTO.", en: "Weekly encrypted backups with an automated test restore, archives discarded if they cannot be read back, and a recovery runbook with RPO and RTO targets.", fr: "Sauvegardes chiffrées hebdomadaires avec restauration de test automatique, archives écartées si elles ne se relisent pas et runbook de reprise avec objectifs de RPO et de RTO." } },
+        { key: "reproducibility", text: { es: "Imágenes inmutables por commit con checksum y procedencia; la librería OIDC y el sistema de diseño compartidos se distribuyen como copias fijadas y verificadas por hash, sin registro de paquetes.", en: "Immutable per-commit images with checksum and provenance; the shared OIDC library and design system ship as pinned, hash-verified copies, with no package registry.", fr: "Images immuables par commit avec checksum et provenance ; la bibliothèque OIDC et le design system partagés sont distribués en copies épinglées et vérifiées par hash, sans registre de paquets." } },
+        { key: "security", text: { es: "Ningún secreto en el repositorio de la plataforma; runners de CI con límites de recursos y sin derechos de despliegue; autoridad de despliegue en un runner separado; copias cifradas con GPG; supervisión sin exposición pública.", en: "No secrets in the platform repository; CI runners with resource caps and no deployment rights; deployment authority on a separate runner; GPG-encrypted backups; monitoring not exposed publicly.", fr: "Aucun secret dans le dépôt de la plateforme ; runners de CI avec quotas et sans droit de déploiement ; autorité de déploiement sur un runner séparé ; sauvegardes chiffrées GPG ; supervision non exposée publiquement." } },
+        { key: "testability", text: { es: "10 suites de pruebas cubren la validación del catálogo, copia y restauración en Docker, la librería de despliegue con Docker simulado y real, las alertas, la política de fijación de workflows y el kit de runners.", en: "10 test suites cover catalogue validation, backup and restore in Docker, the deployment library with fake and real Docker, alerts, the workflow pinning policy and the CI-runner kit.", fr: "10 suites de tests couvrent la validation du catalogue, sauvegarde et restauration dans Docker, la bibliothèque de déploiement avec Docker simulé et réel, les alertes, la politique d'épinglage des workflows et le kit de runners." } }
+      ],
+      diagram: {
+        cols: 6,
+        rows: 3,
+        style: { es: "Ingeniería de plataforma · operación guiada por catálogo", en: "Platform engineering · catalogue-driven operations", fr: "Ingénierie de plateforme · exploitation pilotée par catalogue" },
+        styleIcon: "rocket",
+        caption: {
+          es: "Arriba, la CI sin derechos de despliegue produce imágenes inmutables y la puerta de release, en un runner separado, decide qué se despliega; en el centro, el catálogo y las librerías compartidas alimentan cada release; abajo, las copias cifradas con restauración de prueba semanal y las alertas.",
+          en: "Top: CI without deployment rights produces immutable images, and the release gate on a separate runner decides what is deployed. Middle: the catalogue and the shared libraries feed every release. Bottom: encrypted backups with a weekly test restore, and alerting.",
+          fr: "En haut, la CI sans droit de déploiement produit des images immuables et la porte de release, sur un runner séparé, décide de ce qui est déployé ; au centre, le catalogue et les bibliothèques partagées alimentent chaque release ; en bas, les sauvegardes chiffrées avec restauration de test hebdomadaire et les alertes."
+        },
+        groups: [
+          { col: 1, row: 0, colSpan: 2, rowSpan: 1, tone: "accent", icon: "gitBranch", label: { es: "CI auto-alojada · sin despliegue", en: "Self-hosted CI · no deploy rights", fr: "CI auto-hébergée · sans déploiement" } },
+          { col: 3, row: 0, colSpan: 1, rowSpan: 2, tone: "primary", icon: "shield", label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" } },
+          { col: 1, row: 1, colSpan: 2, rowSpan: 1, tone: "neutral", icon: "layers", label: { es: "Fuentes de verdad compartidas", en: "Shared sources of truth", fr: "Sources de vérité partagées" } },
+          { col: 4, row: 1, colSpan: 2, rowSpan: 1, tone: "aqua", icon: "server", label: { es: "Producción", en: "Production", fr: "Production" } },
+          { col: 2, row: 2, colSpan: 3, rowSpan: 1, tone: "violet", icon: "hardDrive", label: { es: "Recuperabilidad · semanal", en: "Recoverability · weekly", fr: "Récupérabilité · hebdomadaire" } }
+        ],
+        nodes: [
+          { id: "repo", col: 0, row: 0, kind: "source", icon: "code", label: "Git · dev → main", sub: { es: "PR · revisión", en: "PR · review", fr: "PR · revue" } },
+          { id: "ci", col: 1, row: 0, kind: "ci", label: { es: "CI auto-alojada", en: "Self-hosted CI", fr: "CI auto-hébergée" }, sub: { es: "límites de recursos · sin despliegue", en: "resource caps · no deploy rights", fr: "quotas · sans droit de déploiement" } },
+          { id: "image", col: 2, row: 0, kind: "storage", icon: "container", label: { es: "Imagen inmutable", en: "Immutable image", fr: "Image immuable" }, sub: { es: "etiqueta SHA · checksum", en: "SHA tag · checksum", fr: "tag SHA · checksum" } },
+          { id: "gate", col: 3, row: 0, kind: "check", label: { es: "Puerta de release", en: "Release gate", fr: "Porte de release" }, sub: { es: "PR fusionada · checks en verde", en: "merged PR · green checks", fr: "PR fusionnée · checks au vert" } },
+          { id: "owner", col: 4, row: 0, kind: "people", label: { es: "Responsable", en: "Owner", fr: "Responsable" }, sub: { es: "merge o aprobación", en: "merge or approval", fr: "merge ou approbation" } },
+          { id: "libs", col: 1, row: 1, kind: "source", icon: "box", label: { es: "Librerías compartidas", en: "Shared libraries", fr: "Bibliothèques partagées" }, sub: { es: "auth OIDC · sistema de diseño", en: "OIDC auth · design system", fr: "auth OIDC · design system" } },
+          { id: "catalogue", col: 2, row: 1, kind: "store", icon: "fileText", tech: "Python", label: { es: "Catálogo de servicios", en: "Service catalogue", fr: "Catalogue de services" }, sub: { es: "un YAML · validado en CI", en: "one YAML · validated in CI", fr: "un YAML · validé en CI" } },
+          { id: "deploy", col: 3, row: 1, kind: "service", primary: true, tech: "Bash", label: { es: "Librería de despliegue", en: "Deployment library", fr: "Bibliothèque de déploiement" }, sub: { es: "dump · cambio atómico · rollback", en: "DB dump · atomic switch · rollback", fr: "dump · bascule atomique · rollback" } },
+          { id: "apps", col: 4, row: 1, kind: "app", label: { es: "Servicios alojados", en: "Hosted services", fr: "Services hébergés" }, sub: { es: "aplicaciones + Moduo Connect", en: "business apps + Moduo Connect", fr: "applications + Moduo Connect" } },
+          { id: "monitor", col: 5, row: 1, kind: "ops", label: { es: "Supervisión", en: "Monitoring", fr: "Supervision" }, sub: { es: "Uptime Kuma · sin exposición pública", en: "Uptime Kuma · not publicly exposed", fr: "Uptime Kuma · non exposé" } },
+          { id: "backup", col: 2, row: 2, kind: "worker", label: { es: "Copias cifradas", en: "Encrypted backups", fr: "Sauvegardes chiffrées" }, sub: { es: "PostgreSQL · MongoDB · SQLite · archivos", en: "PostgreSQL · MongoDB · SQLite · files", fr: "PostgreSQL · MongoDB · SQLite · fichiers" } },
+          { id: "archive", col: 3, row: 2, kind: "storage", label: { es: "Archivos por servicio", en: "Per-service archives", fr: "Archives par service" }, sub: { es: "ilegible = descartado", en: "unreadable = discarded", fr: "illisible = rejetée" } },
+          { id: "restore", col: 4, row: 2, kind: "check", label: { es: "Restauración de prueba", en: "Test restore", fr: "Restauration de test" }, sub: { es: "BD desechables · sin red", en: "disposable DBs · no network", fr: "BD jetables · sans réseau" } },
+          { id: "alerts", col: 5, row: 2, kind: "ops", label: { es: "Alertas", en: "Alerts", fr: "Alertes" }, sub: { es: "unidades fallidas · despliegues", en: "failed units · deploys", fr: "unités en échec · déploiements" } }
+        ],
+        edges: [
+          { from: "repo", to: "ci", label: "PR" },
+          { from: "ci", to: "image", label: { es: "pruebas · build", en: "tests · build", fr: "tests · build" } },
+          { from: "image", to: "gate", label: { es: "artefacto", en: "artifact", fr: "artefact" } },
+          { from: "owner", to: "gate", sides: "lr", dashed: true, label: { es: "aprobación", en: "approval", fr: "approbation" } },
+          { from: "gate", to: "deploy", sides: "bt", label: { es: "commit exacto", en: "exact commit", fr: "commit exact" } },
+          { from: "libs", to: "ci", sides: "tb" },
+          { from: "catalogue", to: "deploy", label: { es: "valores", en: "values", fr: "valeurs" } },
+          { from: "deploy", to: "apps", label: { es: "release por SHA", en: "per-SHA release", fr: "release par SHA" } },
+          { from: "apps", to: "monitor", dashed: true, label: { es: "salud · TLS", en: "health · TLS", fr: "santé · TLS" } },
+          { from: "catalogue", to: "backup", sides: "bt" },
+          { from: "backup", to: "archive", label: "GPG · sha256" },
+          { from: "archive", to: "restore", label: { es: "restaurar", en: "restore", fr: "restaurer" } },
+          { from: "restore", to: "alerts", dashed: true, label: { es: "si falla", en: "on failure", fr: "si échec" } },
+          { from: "monitor", to: "alerts", sides: "bt", label: { es: "alertas", en: "alerts", fr: "alertes" } }
+        ],
+        pipeline: [
+          { label: "Git", sub: "dev → main · PR" },
+          { label: "CI", sub: { es: "pruebas · actionlint · shellcheck", en: "tests · actionlint · shellcheck", fr: "tests · actionlint · shellcheck" } },
+          { label: { es: "Imagen", en: "Image", fr: "Image" }, sub: { es: "por SHA · checksum", en: "per SHA · checksum", fr: "par SHA · checksum" } },
+          { label: { es: "Puerta de release", en: "Release gate", fr: "Porte de release" }, sub: { es: "runner separado", en: "separate runner", fr: "runner séparé" } },
+          { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "salud · rollback automático", en: "health · auto rollback", fr: "santé · rollback auto" } }
+        ]
+      }
+    },
+    {
+      id: "ai-governance",
+      title: { es: "Gobierno de la IA: Claude, MCP y agentes", en: "AI governance: Claude, MCP and agents", fr: "Gouvernance de l'IA : Claude, MCP et agents" },
+      tagline: {
+        es: "Cómo el equipo y las aplicaciones de MODUO usan modelos de IA, conectores MCP y agentes sin que la información salga de su perímetro autorizado",
+        en: "How MODUO's team and applications use AI models, MCP connectors and agents without information leaving its authorised perimeter",
+        fr: "Comment l'équipe et les applications de MODUO utilisent modèles d'IA, connecteurs MCP et agents sans que l'information sorte de son périmètre autorisé"
+      },
+      org: "MODUO Ingénierie",
+      year: "2026",
+      kind: "professional",
+      summary: {
+        es: "Administro la organización Claude de MODUO: miembros, políticas, los conectores MCP que usa el equipo y nuestros propios servidores MCP, que dan acceso controlado a datos y herramientas internas. También dirijo los agentes de IA de desarrollo (subagentes de Claude Code) con permisos explícitos, para que la información del equipo siga siendo privada y segura. Una política de uso de IA con cuatro clases de sensibilidad decide qué proveedor puede procesar qué, en el equipo y en las aplicaciones.",
+        en: "I administer MODUO's Claude organisation: members, policies, the MCP connectors the team uses and our own MCP servers, which give controlled access to internal data and tools. I also direct the AI coding agents (Claude Code subagents) with explicit permissions, so the team's information stays private and secure. An AI usage policy with four data-sensitivity classes decides which provider may process what, in the team and in the applications.",
+        fr: "J'administre l'organisation Claude de MODUO : membres, politiques, connecteurs MCP utilisés par l'équipe et nos propres serveurs MCP, qui donnent un accès contrôlé aux données et outils internes. Je dirige aussi les agents d'IA de développement (sous-agents Claude Code) avec des permissions explicites, pour que l'information de l'équipe reste privée et sécurisée. Une politique d'usage de l'IA à quatre classes de sensibilité décide quel fournisseur peut traiter quoi, dans l'équipe comme dans les applications."
+      },
+      points: {
+        es: [
+          "Administración de la organización Claude para todo el equipo: miembros y roles, los conectores Model Context Protocol (MCP) que puede usar cada persona y una configuración alineada con la política de uso de IA.",
+          "Servidores MCP propios que dan a Claude un acceso controlado a datos y aplicaciones internas de MODUO, sujeto a las mismas clases de datos que el resto de usos.",
+          "Agentes de desarrollo dirigidos: subagentes propios de MODUO con roles explícitos (QA, DevOps), escritos a partir del código y revisados de forma adversarial, más un conjunto open source fijado a un commit; los commits, merges y acciones en producción los hago yo.",
+          "Política de uso de IA con cuatro clases de sensibilidad: los datos personales o sensibles nunca van a un LLM externo. Piloto (ADR 0012): en Analyse ACV, Claude lee planos PDF solo si está activado y con consentimiento, con topes de coste, y los valores medidos por el código siempre prevalecen.",
+          "Barreras en los repositorios: la CI rechaza secretos versionados y bloquea documentos de clientes nuevos. Planificado: una pasarela LLM compartida (ADR 0004) con claves y presupuestos por aplicación y registros de coste."
+        ],
+        en: [
+          "Claude organisation administration for the whole team: members and roles, the Model Context Protocol (MCP) connectors each person can use, and settings aligned with the AI usage policy.",
+          "Our own MCP servers give Claude controlled access to MODUO's internal data and applications, under the same data classes as every other use.",
+          "Directed coding agents: custom MODUO subagents with explicit roles (QA, DevOps), written from the codebase and reviewed adversarially, plus a commit-pinned open-source set; commits, merges and production actions are mine.",
+          "AI usage policy with four data-sensitivity classes: personal or sensitive data never goes to an external LLM. Pilot (ADR 0012): in Analyse ACV, Claude reads PDF plans only when enabled and consented, under cost ceilings, and code-measured values always prevail.",
+          "Guardrails in the repositories: CI rejects committed secrets and blocks new client documents. Planned: a shared LLM gateway (ADR 0004) with per-application keys, budgets and cost logs."
+        ],
+        fr: [
+          "Administration de l'organisation Claude pour toute l'équipe : membres et rôles, connecteurs Model Context Protocol (MCP) accessibles à chacun et réglages alignés sur la politique d'usage de l'IA.",
+          "Nos propres serveurs MCP donnent à Claude un accès contrôlé aux données et applications internes de MODUO, sous les mêmes classes de données que tous les autres usages.",
+          "Agents de développement dirigés : des sous-agents MODUO maison aux rôles explicites (QA, DevOps), rédigés à partir du code et relus de façon contradictoire, plus un ensemble open source épinglé à un commit ; commits, merges et actions en production restent les miens.",
+          "Politique d'usage de l'IA à quatre classes de sensibilité : les données personnelles ou sensibles ne vont jamais à un LLM externe. Pilote (ADR 0012) : dans Analyse ACV, Claude ne lit des plans PDF que s'il est activé et avec consentement, sous plafonds de coût, et les valeurs mesurées par le code priment toujours.",
+          "Garde-fous dans les dépôts : la CI refuse les secrets versionnés et bloque les nouveaux documents clients. Prévu : une passerelle LLM partagée (ADR 0004) avec clés, budgets et journaux de coût par application."
+        ]
+      },
+      stack: ["Claude", "Claude Code", "Model Context Protocol (MCP)", "Claude API", "Python", "JSON Schema", "GitHub Actions", "ADR"],
+      qualities: [
+        { key: "security", text: { es: "Las clases de datos deciden qué proveedor puede ver qué; la organización, los conectores y los permisos de los agentes siguen la misma política; los commits, merges y acciones en producción los realizo yo, no los agentes.", en: "Data classes decide which provider may see what; the organisation, connectors and agent permissions follow the same policy; commits, merges and production actions are performed by me, not by agents.", fr: "Les classes de données décident quel fournisseur peut voir quoi ; l'organisation, les connecteurs et les permissions des agents suivent la même politique ; commits, merges et actions en production sont réalisés par moi, pas par les agents." } },
+        { key: "observability", text: { es: "En el piloto de lectura de planos, un diario por llamada con modelo, tokens, coste y duración, sin contenido; la pasarela planificada lo extiende a todas las aplicaciones.", en: "In the plan-reading pilot, a per-call journal of model, tokens, cost and duration with no content; the planned gateway extends it to every application.", fr: "Dans le pilote de lecture de plans, un journal par appel avec modèle, tokens, coût et durée, sans contenu ; la passerelle prévue l'étend à toutes les applications." } },
+        { key: "testability", text: { es: "Clientes de modelo sustituidos en las pruebas por dobles que reproducen respuestas ficticias, pruebas sin red y, en Analyse ACV, un arnés de regresión sobre 10 maquetas BIM reales antes de cambiar una regla.", en: "Model clients replaced in tests by doubles that replay fictitious answers, tests without network and, in Analyse ACV, a regression harness on 10 real BIM models before any rule change.", fr: "Clients de modèles remplacés en test par des doubles qui rejouent des réponses fictives, tests sans réseau et, dans Analyse ACV, un harnais de non-régression sur 10 maquettes BIM réelles avant tout changement de règle." } },
+        { key: "maintainability", text: { es: "Los usos de IA quedan documentados por ADR, los prompts están versionados y la pasarela planificada convierte un cambio de proveedor en un cambio de alias.", en: "AI uses are documented by ADR, prompts are versioned, and the planned gateway turns a provider change into an alias change.", fr: "Les usages de l'IA sont documentés par ADR, les prompts sont versionnés, et la passerelle prévue ramène un changement de fournisseur à un changement d'alias." } }
+      ],
+      diagram: {
+        cols: 5,
+        rows: 3,
+        style: { es: "Gobierno por políticas · IA con barreras", en: "Policy-driven governance · guarded AI", fr: "Gouvernance par politiques · IA encadrée" },
+        styleIcon: "shield",
+        caption: {
+          es: "Arriba, la organización Claude que administro, con conectores MCP habilitados por persona y servidores MCP propios para las herramientas internas; en el centro, los subagentes dirigidos, cuyos cambios propuestos pasan por la CI y por mi revisión; abajo, las aplicaciones usan el proveedor que la política autoriza para cada clase de datos, y el piloto de lectura de planos pasa por consentimiento y topes de coste.",
+          en: "Top: the Claude organisation I administer, with MCP connectors enabled per person and our own MCP servers for internal tools. Middle: directed subagents whose proposed changes go through CI and my review. Bottom: the applications use the provider the policy allows for each data class, and the plan-reading pilot goes through consent and cost ceilings.",
+          fr: "En haut, l'organisation Claude que j'administre, avec des connecteurs MCP activés par personne et nos serveurs MCP pour les outils internes ; au centre, les sous-agents dirigés, dont les changements proposés passent par la CI et ma revue ; en bas, les applications utilisent le fournisseur que la politique autorise pour chaque classe de données, et le pilote de lecture de plans passe par consentement et plafonds de coût."
+        },
+        groups: [
+          { col: 0, row: 0, colSpan: 5, rowSpan: 1, tone: "accent", icon: "users", label: { es: "Equipo · organización Claude y MCP", en: "Team · Claude organisation and MCP", fr: "Équipe · organisation Claude et MCP" } },
+          { col: 1, row: 1, colSpan: 3, rowSpan: 1, tone: "primary", icon: "gitBranch", label: { es: "Desarrollo · agentes dirigidos", en: "Development · directed agents", fr: "Développement · agents dirigés" } },
+          { col: 0, row: 2, colSpan: 5, rowSpan: 1, tone: "violet", icon: "cpu", label: { es: "Aplicaciones · llamadas a modelos bajo política", en: "Applications · model calls under policy", fr: "Applications · appels de modèles sous politique" } }
+        ],
+        nodes: [
+          { id: "team", col: 0, row: 0, kind: "people", label: { es: "Equipo MODUO", en: "MODUO team", fr: "Équipe MODUO" }, sub: "Claude · Claude Code" },
+          { id: "org", col: 1, row: 0, kind: "ops", icon: "keyRound", label: { es: "Organización Claude", en: "Claude organisation", fr: "Organisation Claude" }, sub: { es: "miembros · roles · ajustes", en: "members · roles · settings", fr: "membres · rôles · réglages" } },
+          { id: "mcp", col: 2, row: 0, kind: "gateway", label: { es: "Conectores MCP", en: "MCP connectors", fr: "Connecteurs MCP" }, sub: { es: "habilitados por persona", en: "enabled per person", fr: "activés par personne" } },
+          { id: "own", col: 3, row: 0, kind: "service", primary: true, icon: "server", label: { es: "Servidores MCP propios", en: "Own MCP servers", fr: "Serveurs MCP maison" }, sub: { es: "herramientas internas", en: "internal tools", fr: "outils internes" } },
+          { id: "data", col: 4, row: 0, kind: "store", label: { es: "Datos y apps internas", en: "Internal data & apps", fr: "Données et apps internes" }, sub: { es: "mismas clases de datos", en: "same data classes", fr: "mêmes classes de données" } },
+          { id: "policy", col: 0, row: 1, kind: "check", icon: "scale", label: { es: "Política de uso de IA", en: "AI usage policy", fr: "Politique d'usage de l'IA" }, sub: { es: "4 clases de sensibilidad", en: "4 data-sensitivity classes", fr: "4 classes de sensibilité" } },
+          { id: "agents", col: 1, row: 1, kind: "worker", icon: "sparkles", label: { es: "Subagentes dirigidos", en: "Directed subagents", fr: "Sous-agents dirigés" }, sub: { es: "propios · permisos explícitos", en: "custom · explicit permissions", fr: "maison · permissions explicites" } },
+          { id: "ci", col: 2, row: 1, kind: "check", label: { es: "Barreras en CI", en: "CI guardrails", fr: "Garde-fous CI" }, sub: { es: "secretos rechazados · pruebas", en: "secrets rejected · tests", fr: "secrets refusés · tests" } },
+          { id: "owner", col: 3, row: 1, kind: "people", label: { es: "Mi revisión", en: "My review", fr: "Ma revue" }, sub: { es: "commit · merge · producción", en: "commit · merge · production", fr: "commit · merge · production" } },
+          { id: "adr", col: 4, row: 1, kind: "output", icon: "fileText", label: { es: "Excepción documentada", en: "Documented exception", fr: "Exception documentée" }, sub: { es: "ADR 0012 · piloto", en: "ADR 0012 · pilot", fr: "ADR 0012 · pilote" } },
+          { id: "apps", col: 0, row: 2, kind: "app", label: { es: "Aplicaciones MODUO", en: "MODUO applications", fr: "Applications MODUO" }, sub: { es: "IA solo donde aporta", en: "AI only where it helps", fr: "IA seulement où elle aide" } },
+          { id: "provider", col: 1, row: 2, kind: "llm", label: { es: "Proveedor LLM aprobado", en: "Approved LLM provider", fr: "Fournisseur LLM approuvé" }, sub: { es: "según la clase de datos", en: "per data class", fr: "selon la classe de données" } },
+          { id: "plans", col: 2, row: 2, kind: "app", label: { es: "Lectura de planos · ACV", en: "Plan reading · LCA", fr: "Lecture de plans · ACV" }, sub: { es: "piloto · desactivada por defecto", en: "pilot · off by default", fr: "pilote · désactivée par défaut" } },
+          { id: "guard", col: 3, row: 2, kind: "service", tech: "Python", label: { es: "Guardia de llamadas", en: "Call guard", fr: "Garde des appels" }, sub: { es: "consentimiento · presupuesto · diario", en: "consent · budget · journal", fr: "consentement · budget · journal" } },
+          { id: "claude", col: 4, row: 2, kind: "external", icon: "brain", label: "Claude API", sub: { es: "salida en listas cerradas", en: "closed-list output", fr: "sortie en listes fermées" } }
+        ],
+        edges: [
+          { from: "team", to: "org", label: { es: "miembros", en: "members", fr: "membres" } },
+          { from: "org", to: "mcp", label: { es: "por persona", en: "per person", fr: "par personne" } },
+          { from: "mcp", to: "own", label: { es: "internos", en: "internal", fr: "internes" } },
+          { from: "own", to: "data", label: { es: "acceso controlado", en: "controlled access", fr: "accès contrôlé" } },
+          { from: "policy", to: "team", sides: "tb", dashed: true, label: { es: "clases de datos", en: "data classes", fr: "classes de données" } },
+          { from: "policy", to: "agents", label: { es: "reglas", en: "rules", fr: "règles" } },
+          { from: "policy", to: "apps", sides: "bt", dashed: true },
+          { from: "agents", to: "ci", label: { es: "cambio propuesto", en: "proposed change", fr: "changement proposé" } },
+          { from: "ci", to: "owner", label: { es: "checks en verde", en: "green checks", fr: "checks au vert" } },
+          { from: "apps", to: "provider", label: { es: "por defecto", en: "default", fr: "par défaut" } },
+          { from: "plans", to: "guard", label: { es: "permiso", en: "consent", fr: "accord" } },
+          { from: "guard", to: "claude", label: { es: "tope por lectura", en: "per-reading cap", fr: "plafond par lecture" } },
+          { from: "adr", to: "claude", sides: "bt", dashed: true, label: { es: "regula", en: "governs", fr: "encadre" } }
+        ],
+        pipeline: [
+          { label: { es: "Tarea", en: "Task", fr: "Tâche" }, sub: { es: "dirigida · rol definido", en: "directed · defined role", fr: "dirigée · rôle défini" } },
+          { label: "CI", sub: { es: "secretos · pruebas", en: "secrets · tests", fr: "secrets · tests" } },
+          { label: { es: "Verificación", en: "Verification", fr: "Vérification" }, sub: { es: "QA · arnés de regresión", en: "QA · regression harness", fr: "QA · harnais de régression" } },
+          { label: { es: "Revisión", en: "Review", fr: "Revue" }, sub: { es: "merge por el responsable", en: "owner merge", fr: "merge par le responsable" } },
+          { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "puerta de release", en: "release gate", fr: "porte de release" } }
+        ]
+      }
+    },
+    {
+      id: "cctptype",
+      title: "CCTPType",
+      tagline: {
+        es: "Un motor documental Word de ida y vuelta: biblioteca versionada de artículos, generación en servidor y depósito del Word completado sin perder formato",
+        en: "A Word round-trip document engine: a versioned article library, server-side generation and deposit of the completed Word without losing formatting",
+        fr: "Un moteur documentaire Word aller-retour : bibliothèque d'articles versionnée, génération côté serveur et dépôt du Word complété sans perte de mise en forme"
+      },
+      org: "MODUO Ingénierie",
+      year: "2026",
+      kind: "professional",
+      summary: {
+        es: "La plataforma con la que los ingenieros de MODUO redactan el CCTP (pliego de prescripciones técnicas) de cada lote a partir de una biblioteca compartida y versionada de artículos Word. La diseñé como un monolito modular, un backend FastAPI que sirve una aplicación React, con un motor documental dividido en módulos pequeños de una sola responsabilidad. Los ingenieros pueden seguir trabajando en Word: la aplicación alinea cada archivo depositado con lo que envió y no guarda nada sin confirmación.",
+        en: "The platform MODUO's engineers use to write the CCTP (technical specification) of each trade from a shared, versioned library of Word articles. I designed it as a modular monolith, a FastAPI backend serving a React app, with a document engine split into small single-purpose modules. Engineers can keep working in Word: the application aligns each deposited file with what it sent and saves nothing until the user confirms.",
+        fr: "La plateforme avec laquelle les ingénieurs de MODUO rédigent le CCTP de chaque lot à partir d'une bibliothèque partagée et versionnée d'articles Word. Je l'ai conçue comme un monolithe modulaire, un backend FastAPI qui sert une application React, avec un moteur documentaire découpé en petits modules à responsabilité unique. Les ingénieurs peuvent continuer de travailler dans Word : l'application aligne chaque fichier déposé avec ce qu'elle a émis et n'écrit rien sans confirmation."
+      },
+      points: {
+        es: [
+          "Biblioteca y divisor: un CCTP Word o PDF se divide en artículos Word independientes, cada uno cortado de una copia del paquete OOXML original para conservar estilos, tablas y dibujos; los artículos están versionados y nunca se borran.",
+          "Generación en un servidor Linux, que sustituyó a una herramienta solo para Windows que manejaba Word por COM: portada con los datos del proyecto, renumeración continua, referencias cruzadas fijadas y un control de integridad de cada .docx antes de la descarga.",
+          "Fases Générale → PRO → DCE: cada paso congela la fase anterior, que queda en solo lectura y se regenera de forma idéntica; cada cambio entra en un diario con diferencias de texto y los pasajes por completar dan un porcentaje de avance por CCTP.",
+          "Ida y vuelta con Word: cada descarga se archiva por sha256 con un manifiesto por párrafo; el archivo depositado se revisa, se analiza en un proceso hijo aislado, se alinea con los ids de párrafo de Word y se aplica a nivel de run, sin tocar el formato restante.",
+          "Validado antes de construirlo: una prueba go/no-go en Word real trató 44 de 44 ediciones según lo previsto en 13 depósitos reales, y la ida y vuelta se publicó en producción por etapas detrás de un feature flag. Proyectos y equipos llegan de la API de referencia de ModuoCopil, de la que es el primer consumidor."
+        ],
+        en: [
+          "Library and splitter: a Word or PDF CCTP is split into standalone Word articles, each cut from a copy of the original OOXML package so it keeps its styles, tables and drawings; articles are versioned and never deleted.",
+          "Generation on a Linux server, replacing a Windows-only tool that drove Word through COM: cover page from project data, continuous renumbering, frozen cross-references and an integrity gate on every .docx before download.",
+          "Phases Générale → PRO → DCE: each move freezes the previous phase, which stays read-only and regenerates identically; every change is journaled with text diffs, and passages still to complete give a completion percentage per CCTP.",
+          "Word round trip: each download is archived by sha256 with a paragraph manifest; a deposited file is checked, analysed in a sandboxed child process, aligned through Word paragraph ids and patched at run level, leaving the rest of the formatting untouched.",
+          "Validated before it was built: a go/no-go trial in real Word handled 44 of 44 edits as designed on 13 real deposits, and the round trip was released to production in stages behind a feature flag. Projects and teams come from ModuoCopil's reference API, which it was the first to consume."
+        ],
+        fr: [
+          "Bibliothèque et découpeur : un CCTP Word ou PDF est découpé en articles Word autonomes, chacun taillé dans une copie du paquet OOXML d'origine pour garder styles, tableaux et dessins ; les articles sont versionnés et jamais supprimés.",
+          "Génération sur un serveur Linux, en remplacement d'un outil réservé à Windows qui pilotait Word par COM : page de garde à partir des données du projet, renumérotation continue, renvois figés et contrôle d'intégrité de chaque .docx avant téléchargement.",
+          "Phases Générale → PRO → DCE : chaque passage fige la phase précédente, qui reste en lecture seule et se régénère à l'identique ; chaque changement est journalisé avec diff texte, et les passages à compléter donnent un taux d'avancement par CCTP.",
+          "Aller-retour Word : chaque téléchargement est archivé par sha256 avec un manifeste par paragraphe ; le fichier déposé est contrôlé, analysé dans un processus fils isolé, aligné grâce aux identifiants de paragraphe Word et réappliqué au niveau des runs, sans toucher au reste de la mise en forme.",
+          "Validé avant d'être construit : un essai go/no-go dans Word a traité 44 modifications sur 44 comme prévu sur 13 dépôts réels, et l'aller-retour a été livré en production par étapes derrière un feature flag. Projets et équipes viennent de l'API Référentiel de ModuoCopil, dont il est le premier consommateur."
+        ]
+      },
+      stack: ["Python", "FastAPI", "PostgreSQL", "python-docx", "docxcompose", "PyMuPDF", "React", "TypeScript", "Vite", "Playwright", "OIDC", "Docker", "GitHub Actions"],
+      qualities: [
+        { key: "reproducibility", text: { es: "Las fases congeladas se regeneran de forma idéntica gracias a una versión de maquetación fijada, y cada Word emitido se identifica por su contenido con sha256.", en: "Frozen phases regenerate identically through a pinned layout version, and every emitted Word is content-addressed by sha256.", fr: "Les phases figées se régénèrent à l'identique grâce à une version de mise en page épinglée, et chaque Word émis est adressé par son contenu (sha256)." } },
+        { key: "testability", text: { es: "642 funciones de prueba, escenarios de extremo a extremo sobre PostgreSQL 16 real, documentos Word sintéticos generados en las propias pruebas y una puerta visual a 1366, 1520, 768 y 390 px.", en: "642 test functions, end-to-end scenarios on a real PostgreSQL 16, synthetic Word fixtures generated inside the tests and a visual gate at 1366, 1520, 768 and 390 px.", fr: "642 fonctions de test, scénarios de bout en bout sur un PostgreSQL 16 réel, documents Word synthétiques générés dans les tests et une porte visuelle à 1366, 1520, 768 et 390 px." } },
+        { key: "maintainability", text: { es: "Módulos pequeños de una sola responsabilidad, módulos puros sin E/S cuando es posible y migraciones SQL aditivas e idempotentes; una prueba prohíbe el DDL destructivo.", en: "Small single-purpose modules, pure modules with no I/O where possible, and additive, idempotent SQL migrations; a test forbids destructive DDL.", fr: "Petits modules à responsabilité unique, modules purs sans E/S quand c'est possible, et migrations SQL additives et idempotentes ; un test interdit le DDL destructif." } },
+        { key: "security", text: { es: "SSO con un grupo de acceso por aplicación, límite del cuerpo de la petición antes de cualquier análisis, controles contra bombas ZIP, macros y archivos cifrados, almacenamiento privado y logs sin texto de documentos, garantizado por una prueba.", en: "SSO with a per-app access group, a request-body cap before any parsing, checks against zip bombs, macros and encrypted files, private storage, and logs free of document text, enforced by a test.", fr: "SSO avec groupe d'accès par application, plafond du corps de requête avant toute analyse, contrôles contre les bombes ZIP, les macros et les fichiers chiffrés, stockage privé et journaux sans texte de document, garanti par un test." } },
+        { key: "operability", text: { es: "Feature flags para un despliegue gradual, endpoints de salud, un comando que revisa la integridad de cada CCTP tras desplegar, volcado de la base antes de cada activación y un workflow de rollback.", en: "Feature flags for gradual rollout, health endpoints, a command that re-checks every CCTP's integrity after a deploy, a database dump before each activation and a rollback workflow.", fr: "Feature flags pour un déploiement progressif, endpoints de santé, une commande qui revérifie l'intégrité de chaque CCTP après déploiement, dump de la base avant chaque activation et workflow de rollback." } }
+      ],
+      diagram: {
+        cols: 6,
+        rows: 3,
+        style: { es: "Monolito modular · motor documental de ida y vuelta", en: "Modular monolith · document round-trip engine", fr: "Monolithe modulaire · moteur documentaire aller-retour" },
+        styleIcon: "doc",
+        caption: {
+          es: "Arriba, la biblioteca alimentada por el divisor; en el centro, la generación del Word con su control de integridad y su archivo de emisiones; abajo, de derecha a izquierda, el depósito del Word completado, analizado aparte, aplicado solo tras confirmación y verificado al regenerarlo.",
+          en: "Top: the library fed by the splitter. Middle: Word generation with its integrity gate and emission archive. Bottom, right to left: the deposit of the completed Word, analysed in isolation, applied only after confirmation and verified by regenerating it.",
+          fr: "En haut, la bibliothèque alimentée par le découpeur ; au centre, la génération du Word avec son contrôle d'intégrité et son archive des émissions ; en bas, de droite à gauche, le dépôt du Word complété, analysé à part, appliqué seulement après confirmation et vérifié en le régénérant."
+        },
+        groups: [
+          { col: 0, row: 0, colSpan: 3, rowSpan: 1, tone: "neutral", icon: "layers", label: { es: "Biblioteca · artículos versionados", en: "Library · versioned articles", fr: "Bibliothèque · articles versionnés" } },
+          { col: 1, row: 1, colSpan: 4, rowSpan: 1, tone: "primary", icon: "box", label: { es: "Generación · monolito FastAPI", en: "Generation · FastAPI monolith", fr: "Génération · monolithe FastAPI" } },
+          { col: 2, row: 2, colSpan: 4, rowSpan: 1, tone: "accent", icon: "refresh", label: { es: "Depósito · nada se guarda sin confirmar", en: "Deposit · nothing saved unconfirmed", fr: "Dépôt · rien n'est écrit sans accord" } }
+        ],
+        nodes: [
+          { id: "src", col: 0, row: 0, kind: "source", label: { es: "CCTP Word o PDF", en: "Word or PDF CCTP", fr: "CCTP Word ou PDF" }, sub: { es: "documento existente", en: "existing document", fr: "document existant" } },
+          { id: "splitter", col: 1, row: 0, kind: "worker", tech: "Python", label: { es: "Divisor", en: "Splitter", fr: "Découpeur" }, sub: { es: "copia OOXML · estilos intactos", en: "OOXML copy · styles kept", fr: "copie OOXML · styles conservés" } },
+          { id: "library", col: 2, row: 0, kind: "store", label: { es: "Biblioteca de artículos", en: "Article library", fr: "Bibliothèque d'articles" }, sub: { es: "versiones · nunca se borra", en: "versioned · never deleted", fr: "versionnée · jamais supprimée" } },
+          { id: "ui", col: 0, row: 1, kind: "client", tech: "TypeScript", label: { es: "Editor web", en: "Web editor", fr: "Éditeur web" }, sub: { es: "React · fases · pasajes", en: "React · phases · passages", fr: "React · phases · passages" } },
+          { id: "api", col: 1, row: 1, kind: "service", tech: "Python", label: "FastAPI", sub: { es: "96 rutas · derechos por proyecto", en: "96 routes · project rights", fr: "96 routes · droits par projet" } },
+          { id: "generator", col: 2, row: 1, kind: "service", primary: true, tech: "Python", label: { es: "Generador de Word", en: "Word generator", fr: "Générateur Word" }, sub: { es: "portada · numeración · referencias", en: "cover · numbering · cross-refs", fr: "garde · numérotation · renvois" } },
+          { id: "gate", col: 3, row: 1, kind: "check", label: { es: "Control de integridad", en: "Integrity gate", fr: "Contrôle d'intégrité" }, sub: { es: "campos · vínculos · imágenes", en: "fields · links · images", fr: "champs · liens · images" } },
+          { id: "emission", col: 4, row: 1, kind: "storage", label: { es: "Archivo de emisiones", en: "Emission archive", fr: "Archive des émissions" }, sub: { es: "sha256 · manifiesto · identidad", en: "sha256 · manifest · identity", fr: "sha256 · manifeste · identité" } },
+          { id: "word", col: 5, row: 1, kind: "people", label: { es: "Ingeniero en Word", en: "Engineer in Word", fr: "Ingénieur dans Word" }, sub: { es: "completa y guarda", en: "completes and saves", fr: "complète et enregistre" } },
+          { id: "referentiel", col: 1, row: 2, kind: "external", icon: "network", label: { es: "API de referencia", en: "Reference API", fr: "API Référentiel" }, sub: { es: "ModuoCopil · token de servicio", en: "ModuoCopil · service token", fr: "ModuoCopil · jeton de service" } },
+          { id: "patch", col: 2, row: 2, kind: "service", tech: "Python", label: { es: "Parche por run", en: "Run-level patch", fr: "Patch par run" }, sub: { es: "nuevas versiones · 409 · revertir", en: "new versions · 409 · revert", fr: "nouvelles versions · 409 · annuler" } },
+          { id: "report", col: 3, row: 2, kind: "output", label: { es: "Informe de cambios", en: "Change report", fr: "Rapport des changements" }, sub: { es: "hecho · pendiente · a revisar", en: "done · remaining · to check", fr: "fait · restant · à vérifier" } },
+          { id: "analysis", col: 4, row: 2, kind: "worker", tech: "Python", label: { es: "Análisis aislado", en: "Sandboxed analysis", fr: "Analyse isolée" }, sub: { es: "proceso hijo · tiempo · memoria", en: "child process · time · memory", fr: "processus fils · temps · mémoire" } },
+          { id: "checks", col: 5, row: 2, kind: "check", label: { es: "Controles de entrada", en: "Intake checks", fr: "Contrôles d'entrée" }, sub: { es: "ZIP · macros · cifrado · tamaño", en: "ZIP · macros · encryption · size", fr: "ZIP · macros · chiffrement · taille" } }
+        ],
+        edges: [
+          { from: "src", to: "splitter", label: { es: "dividir", en: "split", fr: "découper" } },
+          { from: "splitter", to: "library", label: { es: "artículos .docx", en: ".docx articles", fr: "articles .docx" } },
+          { from: "ui", to: "api", label: "REST" },
+          { from: "api", to: "generator", label: { es: "generar", en: "generate", fr: "générer" } },
+          { from: "library", to: "generator", sides: "bt", label: { es: "versiones actuales", en: "current versions", fr: "versions courantes" } },
+          { from: "generator", to: "gate", label: { es: "docx + manifiesto", en: "docx + manifest", fr: "docx + manifeste" } },
+          { from: "gate", to: "emission", label: { es: "emisión", en: "emission", fr: "émission" } },
+          { from: "emission", to: "word", label: { es: "descarga", en: "download", fr: "fichier Word" } },
+          { from: "word", to: "checks", sides: "bt", label: { es: "depósito", en: "deposit", fr: "dépôt" } },
+          { from: "checks", to: "analysis", sides: "lr" },
+          { from: "emission", to: "analysis", sides: "bt", dashed: true, label: { es: "manifiesto", en: "manifest", fr: "manifeste" } },
+          { from: "analysis", to: "report", sides: "lr", label: { es: "alineación", en: "alignment", fr: "alignement" } },
+          { from: "report", to: "patch", sides: "lr", label: { es: "confirmar", en: "confirm", fr: "confirmer" } },
+          { from: "patch", to: "generator", sides: "tb", dashed: true },
+          { from: "referentiel", to: "api", sides: "tb", label: { es: "proyectos · equipos", en: "projects · teams", fr: "projets · équipes" } }
+        ],
+        pipeline: [
+          { label: "Git", sub: "dev → main · PR" },
+          { label: "CI", sub: "pytest · PostgreSQL · build" },
+          { label: { es: "Puerta visual", en: "Visual gate", fr: "Porte visuelle" }, sub: { es: "Playwright · 4 anchos", en: "Playwright · 4 widths", fr: "Playwright · 4 largeurs" } },
+          { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "commit exacto · dump BD", en: "exact commit · DB dump", fr: "commit exact · dump BD" } },
+          { label: "Rollback", sub: { es: "release conservada", en: "retained release", fr: "release conservée" } }
         ]
       }
     },
@@ -1038,7 +1352,7 @@ window.SITE = {
       place: { es: "París, Francia", en: "Paris, France", fr: "Paris, France" },
       degree: { es: "Doble título M2 IREN", en: "M2 IREN Double Degree", fr: "Double diplôme M2 IREN" },
       dateLabel: { es: "Sept. 2025 – Sept. 2026", en: "Sept 2025 – Sept 2026", fr: "Sept. 2025 – Sept. 2026" },
-      ongoing: true,
+      ongoing: false,
       bullets: {
         es: [
           "Doble título M2 IREN especializado en industrias de red y economía digital (competencia, regulación, plataformas digitales).",
@@ -1072,7 +1386,7 @@ window.SITE = {
       place: { es: "París, Francia", en: "Paris, France", fr: "Paris, France" },
       degree: { es: "Programa de Ingeniería — Data Science & MODS", en: "MSc in Engineering — Data Science & MODS", fr: "Diplôme d'ingénieur — Data Science & MODS" },
       dateLabel: { es: "Sept. 2024 – Sept. 2026", en: "Sept 2024 – Sept 2026", fr: "Sept. 2024 – Sept. 2026" },
-      ongoing: true,
+      ongoing: false,
       bullets: {
         es: [
           "Especialización en Data Science (DS) y Markets, Organizations, Data, Strategies (MODS).",
@@ -1137,28 +1451,34 @@ window.SITE = {
       ongoing: true,
       bullets: {
         es: [
-          "Responsable de la arquitectura de las aplicaciones internas y de la plataforma de datos e IA: decido qué productos siguen como monolitos modulares y cuáles se dividen en servicios, y defino los contratos entre ellos (GraphQL, REST, eventos).",
-          "Evolución del asistente documental a MODUO Chat, una arquitectura de microservicios: gateway GraphQL en TypeScript, servicios de chat, recuperación e ingesta en Python, cola para la ingesta asíncrona y modelos servidos en la empresa.",
-          "Escalado de la capa de datos: réplicas de lectura para el reporting, particionado por proyecto, cachés y copias de seguridad con restauración probada; aislamiento de datos por proyecto en los asistentes.",
-          "Estándares de entrega y operación para todos los servicios: CI/CD con pruebas y evaluación RAG, imágenes versionadas, entornos dev/prod, observabilidad (logs, métricas, trazas) y runbooks.",
-          "Revisión técnica y acompañamiento del equipo: diseño de APIs, registros de decisiones de arquitectura (ADR) y hoja de ruta técnica."
+          "Fijé la dirección de arquitectura en 13 registros de decisión (ADR, sept.–oct. 2026): un monolito modular por dominio de negocio por defecto, servicios separados solo donde un dominio escala por sí mismo, cada uno con su base de datos y su cliente OIDC, integrados mediante APIs /api/v1 contract-first (OpenAPI 3.1).",
+          "Construí la plataforma compartida de entrega y operación: un catálogo de servicios que gobierna despliegues, copias y definiciones de supervisión, workflows reutilizables de GitHub Actions, imágenes inmutables por commit, una puerta de release en un runner separado, despliegues condicionados a la salud con rollback automático y copias cifradas semanales con restauración de prueba automática.",
+          "Gobierno el uso de la IA en el equipo: administro la organización Claude de MODUO, los conectores MCP que puede usar cada persona y nuestros propios servidores MCP, y dirijo los agentes de IA de desarrollo (subagentes de Claude Code) con permisos explícitos para que la información del equipo siga siendo privada y segura.",
+          "Redacté la política de uso de IA (cuatro clases de sensibilidad que deciden qué proveedor puede procesar qué) y dirigí una auditoría en solo lectura de las 11 aplicaciones en producción con agentes en paralelo (sept. 2026), convertida en un plan de mejora priorizado.",
+          "Amplié Moduo Connect a 12 aplicaciones (oct. 2026) con la identidad como código: un blueprint de Authentik validado en CI sobre una instancia desechable, un grupo de acceso por aplicación, tokens de servicio de corta duración, y una librería OIDC y un sistema de diseño compartidos, distribuidos como copias fijadas y verificadas por hash.",
+          "Entregué motores de dominio con resultados verificables: la ida y vuelta Word de CCTPType (alineación por párrafo, parche a nivel de run, nada se guarda sin confirmar), Thermique en Go con procedencia por campo y Photovoltaïque, cuyo motor lee los parámetros reglamentarios vigentes en una fecha dada.",
+          "Modernicé ModuoCopil (Django 5.2 LTS, imagen Docker inmutable con rollback, una guardia que bloquea las migraciones destructivas salvo que su sha256 esté aprobado) y llevé la nueva aplicación Tickets a su primera versión en unos dos días (oct. 2026)."
         ],
         en: [
-          "Own the architecture of the internal applications and of the data and AI platform: I decide which products stay modular monoliths and which are split into services, and define the contracts between them (GraphQL, REST, events).",
-          "Evolved the document assistant into MODUO Chat, a microservices architecture: GraphQL gateway in TypeScript, chat, retrieval and ingestion services in Python, a queue for asynchronous ingestion and models served in-house.",
-          "Scaled the data tier: read replicas for reporting, partitioning by project, caches and backups with tested restores; per-project data isolation in the assistants.",
-          "Delivery and operations standards for every service: CI/CD with tests and RAG evaluation, versioned images, dev/prod environments, observability (logs, metrics, traces) and runbooks.",
-          "Technical review and mentoring of the team: API design, architecture decision records (ADR) and the technical roadmap."
+          "Set the architecture direction in 13 architecture decision records (Sept–Oct 2026): one modular monolith per business domain by default, services split out only where a domain scales on its own, each with its own database and OIDC client, integrated through contract-first /api/v1 APIs (OpenAPI 3.1).",
+          "Built the shared delivery and operations platform: a service catalogue that drives deployments, backups and monitor definitions, reusable GitHub Actions workflows, immutable per-commit images, a release gate on a separate runner, health-gated deploys with automatic rollback, and weekly encrypted backups with an automated test restore.",
+          "Govern the team's use of AI: I administer MODUO's Claude organisation, the MCP connectors each person can use and our own MCP servers, and I direct the AI coding agents (Claude Code subagents) with explicit permissions so the team's information stays private and secure.",
+          "Wrote the AI usage policy (four data-sensitivity classes that decide which provider may process what) and led a read-only audit of the 11 production applications with agents working in parallel (Sept 2026), turned into a prioritised improvement plan.",
+          "Extended Moduo Connect to 12 applications (Oct 2026) with identity as code: an Authentik blueprint validated in CI on a disposable instance, one access group per application, short-lived service tokens, and a shared OIDC library and design system shipped as pinned, hash-verified copies.",
+          "Shipped domain engines with verifiable results: the CCTPType Word round trip (paragraph alignment, run-level patching, nothing saved before confirmation), Thermique in Go with per-field provenance, and Photovoltaïque, whose engine reads the regulatory parameters in force at a given date.",
+          "Modernised ModuoCopil (Django 5.2 LTS, an immutable Docker image with rollback, a guard that blocks destructive migrations unless their sha256 is approved) and took the new Tickets application to its first release in about two days (Oct 2026)."
         ],
         fr: [
-          "Responsable de l'architecture des applications internes et de la plateforme data et IA : je décide quels produits restent des monolithes modulaires et lesquels sont découpés en services, et je définis les contrats entre eux (GraphQL, REST, événements).",
-          "Évolution de l'assistant documentaire vers MODUO Chat, une architecture en microservices : gateway GraphQL en TypeScript, services de chat, de recherche et d'ingestion en Python, file d'attente pour l'ingestion asynchrone et modèles servis en interne.",
-          "Montée en charge de la couche de données : réplicas en lecture pour le reporting, partitionnement par projet, caches et sauvegardes avec restauration testée ; isolation des données par projet dans les assistants.",
-          "Standards de livraison et d'exploitation pour tous les services : CI/CD avec tests et évaluation RAG, images versionnées, environnements dev/prod, observabilité (logs, métriques, traces) et runbooks.",
-          "Revue technique et accompagnement de l'équipe : conception d'API, registres de décisions d'architecture (ADR) et feuille de route technique."
+          "Orientation d'architecture fixée dans 13 registres de décision (ADR, sept.–oct. 2026) : un monolithe modulaire par domaine métier par défaut, des services séparés seulement là où un domaine évolue seul, chacun avec sa base et son client OIDC, intégrés par des API /api/v1 contract-first (OpenAPI 3.1).",
+          "Construction de la plateforme partagée de livraison et d'exploitation : un catalogue de services qui pilote déploiements, sauvegardes et définitions de supervision, des workflows GitHub Actions réutilisables, des images immuables par commit, une porte de release sur un runner séparé, des déploiements conditionnés à la santé avec rollback automatique et des sauvegardes chiffrées hebdomadaires avec restauration de test automatique.",
+          "Gouvernance de l'usage de l'IA dans l'équipe : j'administre l'organisation Claude de MODUO, les connecteurs MCP accessibles à chacun et nos propres serveurs MCP, et je dirige les agents d'IA de développement (sous-agents Claude Code) avec des permissions explicites, pour que l'information de l'équipe reste privée et sécurisée.",
+          "Rédaction de la politique d'usage de l'IA (quatre classes de sensibilité qui décident quel fournisseur peut traiter quoi) et pilotage d'un audit en lecture seule des 11 applications en production avec des agents en parallèle (sept. 2026), transformé en plan d'amélioration priorisé.",
+          "Extension de Moduo Connect à 12 applications (oct. 2026) avec l'identité en tant que code : un blueprint Authentik validé en CI sur une instance jetable, un groupe d'accès par application, des jetons de service de courte durée, et une bibliothèque OIDC et un design system partagés, distribués en copies épinglées et vérifiées par hash.",
+          "Livraison de moteurs métier aux résultats vérifiables : l'aller-retour Word de CCTPType (alignement par paragraphe, patch au niveau des runs, rien n'est écrit sans confirmation), Thermique en Go avec provenance par champ et Photovoltaïque, dont le moteur lit les paramètres réglementaires en vigueur à une date donnée.",
+          "Modernisation de ModuoCopil (Django 5.2 LTS, image Docker immuable avec rollback, garde qui bloque les migrations destructives sauf sha256 approuvé) et première version de la nouvelle application Tickets en deux jours environ (oct. 2026)."
         ]
       },
-      tags: ["Software Architecture", "Microservices", "GraphQL", "Python", "TypeScript", "PostgreSQL", "Docker", "CI/CD", "Observability", "RAG"]
+      tags: ["Software Architecture", "ADR", "Modular Monoliths", "REST / OpenAPI", "Platform Engineering", "GitHub Actions", "Docker", "OIDC", "Authentik", "Claude", "Model Context Protocol (MCP)", "AI Governance", "Python", "TypeScript", "Go", "PostgreSQL", "MongoDB", "Observability", "RAG"]
     },
     {
       id: "moduo",
@@ -1172,33 +1492,33 @@ window.SITE = {
       bullets: {
         es: [
           "Asumí el diseño y la implementación de la arquitectura de datos e IA de la empresa: un conjunto de servicios en contenedores —portal de proyectos, proveedor de identidad, ingesta documental, asistentes RAG y pipelines BIM— con inicio de sesión común, aislamiento de datos por proyecto y entornos de desarrollo y producción separados.",
-          "Diseñé y desplegué Moduo Connect, el servicio central de identidad (OIDC sobre Authentik) que unifica el inicio de sesión de seis aplicaciones internas, con una migración que conservó los hashes de contraseña existentes y aislamiento estricto de sesión por aplicación; incorporar una aplicación nueva es ahora una tarea de configuración.",
-          "Desarrollé y mantuve ModuoCopil, el portal web en producción para la gestión de proyectos (Django, PostgreSQL, Tailwind CSS), con una arquitectura modular: tableros, administración y registro de horas.",
-          "Diseñé una plataforma de asistentes RAG por proyecto sobre documentación BIM: ingesta con Apache Tika, chunking y embeddings en ChromaDB, y respuestas con fuentes generadas por modelos servidos internamente con Ollama.",
-          "Diseñé un pipeline de datos BIM que integra extracción Revit/IFC (IfcOpenShell), precios de proveedores y análisis de ciclo de vida (API de Vizcab) para automatizar el análisis de costes e impacto ambiental.",
+          "Diseñé y desplegué Moduo Connect, el servicio central de identidad (OIDC sobre Authentik) que unifica el inicio de sesión de las aplicaciones internas (cinco al ponerse en marcha en sept. 2026, doce en oct. 2026), con una migración que conservó los hashes de contraseña existentes y aislamiento estricto de sesión por aplicación; incorporar una aplicación nueva es ahora una tarea de configuración.",
+          "Retomé, hice evolucionar y mantuve ModuoCopil, el portal web en producción para la gestión de proyectos (Django, PostgreSQL, Tailwind CSS), con una arquitectura modular: tableros, administración y registro de horas.",
+          "Diseñé una plataforma de asistentes RAG por proyecto sobre documentación BIM: ingesta con Apache Tika, chunking y embeddings en ChromaDB, y respuestas con fuentes generadas por el proveedor de modelos aprobado por la empresa.",
+          "Diseñé un pipeline de datos BIM que integra extracción Revit/IFC (IfcOpenShell), precios de proveedores y datos de ciclo de vida (API de base de FDES, datos INIES) para automatizar el análisis de costes e impacto ambiental.",
           "Estructuré el data warehouse interno en capas bronze, silver y gold, con convenciones de nombres, control de accesos, trazabilidad, documentación y supervisión de los procesos.",
           "Entregas con Git y CI/CD, y herramientas de automatización en Python y VBA para los equipos de ingeniería."
         ],
         en: [
           "Took ownership of the design and implementation of the company's data and AI architecture: a set of containerized services — project portal, identity provider, document ingestion, RAG assistants and BIM pipelines — with shared sign-in, per-project data isolation, and separate development and production environments.",
-          "Designed and deployed Moduo Connect, the central OIDC identity service (built on Authentik) providing single sign-on across six internal applications, with a migration that preserved existing password hashes and strict per-application session isolation; onboarding a new application is now a configuration task.",
-          "Built and maintained ModuoCopil, the production project-management web portal (Django, PostgreSQL, Tailwind CSS), with a modular architecture: dashboards, administration and time tracking.",
-          "Designed a platform of per-project RAG assistants over BIM documentation: ingestion with Apache Tika, chunking and embeddings in ChromaDB, and sourced answers generated by models served in-house with Ollama.",
-          "Designed a BIM data pipeline integrating Revit/IFC extraction (IfcOpenShell), supplier pricing and life-cycle assessment (Vizcab API) to automate cost and environmental-impact analysis.",
+          "Designed and deployed Moduo Connect, the central OIDC identity service (built on Authentik) providing single sign-on across MODUO's internal applications (five at go-live in Sept 2026, twelve by Oct 2026), with a migration that preserved existing password hashes and strict per-application session isolation; onboarding a new application is now a configuration task.",
+          "Took over, evolved and maintained ModuoCopil, the production project-management web portal (Django, PostgreSQL, Tailwind CSS), with a modular architecture: dashboards, administration and time tracking.",
+          "Designed a platform of per-project RAG assistants over BIM documentation: ingestion with Apache Tika, chunking and embeddings in ChromaDB, and sourced answers generated through the company's approved model provider.",
+          "Designed a BIM data pipeline integrating Revit/IFC extraction (IfcOpenShell), supplier pricing and life-cycle data (EPD database API, INIES data) to automate cost and environmental-impact analysis.",
           "Structured the internal data warehouse in bronze, silver and gold layers, with naming conventions, access control, traceability, documentation and monitoring of the processing jobs.",
           "Releases through Git and CI/CD, plus Python and VBA automation tools for the engineering teams."
         ],
         fr: [
           "Prise en charge de la conception et de la mise en œuvre de l'architecture data et IA de l'entreprise : un ensemble de services conteneurisés — portail de projets, fournisseur d'identité, ingestion documentaire, assistants RAG et pipelines BIM — avec authentification commune, isolation des données par projet et environnements de développement et de production séparés.",
-          "Conception et déploiement de Moduo Connect, le service d'identité central (OIDC via Authentik) assurant l'authentification unique de six applications internes, avec une migration préservant les hachages de mots de passe existants et un isolement strict des sessions par application ; intégrer une nouvelle application est désormais une tâche de configuration.",
-          "Développement et maintenance de ModuoCopil, le portail web de gestion de projets en production (Django, PostgreSQL, Tailwind CSS), avec une architecture modulaire : tableaux de bord, administration et suivi du temps.",
-          "Conception d'une plateforme d'assistants RAG par projet sur la documentation BIM : ingestion avec Apache Tika, chunking et embeddings dans ChromaDB, et réponses sourcées générées par des modèles servis en interne avec Ollama.",
-          "Conception d'un pipeline de données BIM intégrant l'extraction Revit/IFC (IfcOpenShell), les prix fournisseurs et l'analyse de cycle de vie (API Vizcab) pour automatiser l'analyse des coûts et de l'impact environnemental.",
+          "Conception et déploiement de Moduo Connect, le service d'identité central (OIDC via Authentik) assurant l'authentification unique des applications internes (cinq à la mise en service en sept. 2026, douze en oct. 2026), avec une migration préservant les hachages de mots de passe existants et un isolement strict des sessions par application ; intégrer une nouvelle application est désormais une tâche de configuration.",
+          "Reprise, évolution et maintenance de ModuoCopil, le portail web de gestion de projets en production (Django, PostgreSQL, Tailwind CSS), avec une architecture modulaire : tableaux de bord, administration et suivi du temps.",
+          "Conception d'une plateforme d'assistants RAG par projet sur la documentation BIM : ingestion avec Apache Tika, chunking et embeddings dans ChromaDB, et réponses sourcées générées via le fournisseur de modèles approuvé par l'entreprise.",
+          "Conception d'un pipeline de données BIM intégrant l'extraction Revit/IFC (IfcOpenShell), les prix fournisseurs et les données de cycle de vie (API de base de FDES, données INIES) pour automatiser l'analyse des coûts et de l'impact environnemental.",
           "Structuration de l'entrepôt de données interne en couches bronze, silver et gold, avec conventions de nommage, contrôle des accès, traçabilité, documentation et supervision des traitements.",
           "Livraisons via Git et CI/CD, et outils d'automatisation en Python et VBA pour les équipes d'ingénierie."
         ]
       },
-      tags: ["Python", "Django", "PostgreSQL", "Tailwind CSS", "OIDC", "Authentik", "SSO", "Docker", "CI/CD", "RAG", "Ollama", "ChromaDB", "Apache Tika", "BIM", "Revit", "IFC", "IfcOpenShell", "Vizcab API", "Medallion Architecture", "Data Modeling", "VBA"]
+      tags: ["Python", "Django", "PostgreSQL", "Tailwind CSS", "OIDC", "Authentik", "SSO", "Docker", "CI/CD", "RAG", "Ollama", "ChromaDB", "Apache Tika", "BIM", "Revit", "IFC", "IfcOpenShell", "EPD API (INIES)", "Medallion Architecture", "Data Modeling", "VBA"]
     },
     {
       id: "dninfoa",
@@ -1309,6 +1629,214 @@ window.SITE = {
   ],
 
   projectCatalog: [
+    {
+      id: "personal",
+      institution: "GitHub · Manuelma4",
+      title: { es: "Proyectos personales", en: "Personal projects", fr: "Projets personnels" },
+      icon: "github",
+      open: true,
+      description: {
+        es: "Proyectos que desarrollo por mi cuenta: plataformas de datos, IA aplicada, finanzas y seguridad. Reutilizan los patrones que aplico en el trabajo: capas medallion, contratos versionados, evaluación de la IA y seguridad desde el diseño.",
+        en: "Projects I build on my own: data platforms, applied AI, finance and security. They reuse the patterns I apply at work: medallion layers, versioned contracts, AI evaluation and security by design.",
+        fr: "Projets que je développe de mon côté : plateformes de données, IA appliquée, finance et sécurité. Ils reprennent les patterns que j'applique au travail : couches médaillon, contrats versionnés, évaluation de l'IA et sécurité dès la conception."
+      },
+      courses: [
+        {
+          name: { es: "Datos financieros y mercados", en: "Financial data and markets", fr: "Données financières et marchés" },
+          items: [
+            {
+              id: "eu-disclosure-atlas",
+              area: "ml",
+              level: "featured",
+              kind: { es: "Proyecto personal · open source", en: "Personal project · open source", fr: "Projet personnel · open source" },
+              title: "EU Disclosure Atlas",
+              dateLabel: "2026",
+              intro: {
+                es: "Datos abiertos, unificados y de calidad de investigación sobre operaciones de directivos (MAR art. 19) y posiciones cortas (SSR) en los mercados europeos: web, API pública y datos versionados.",
+                en: "Open, unified, research-grade data on insider trading (MAR Art. 19) and short selling (SSR) across European markets: a website, a public API and versioned open data.",
+                fr: "Données ouvertes, unifiées et de qualité recherche sur les transactions des dirigeants (MAR art. 19) et les positions courtes (SSR) sur les marchés européens : site web, API publique et données versionnées."
+              },
+              stats: [
+                { num: "9", label: { es: "Países con datos", en: "Countries covered", fr: "Pays couverts" } },
+                { num: "4", label: { es: "Idiomas de la web", en: "Website languages", fr: "Langues du site" } },
+                { num: "~0.7%", label: { es: "Reacción a compras · Suecia", en: "Reaction to buys · Sweden", fr: "Réaction aux achats · Suède" } }
+              ],
+              bullets: {
+                es: [
+                  "Conectores por regulador hacia un lakehouse medallion en DuckLake (bronze, silver, gold) orquestado con Dagster; API REST /v1 en FastAPI (OpenAPI 3.1), flujo en vivo por SSE desde Kafka con un gateway en Go y una web en Next.js.",
+                  "Extracción asistida por IA de las fuentes que solo publican PDF, con una puerta de evaluación; servidor MCP con SQL de solo lectura para agentes; estudios de eventos reproducibles con un comando; los directivos solo aparecen como seudónimos."
+                ],
+                en: [
+                  "Per-regulator connectors feed a medallion lakehouse on DuckLake (bronze, silver, gold) orchestrated by Dagster; a FastAPI REST API /v1 (OpenAPI 3.1), a live SSE stream fanned out from Kafka by a Go gateway, and a Next.js website.",
+                  "AI-assisted extraction of PDF-only sources behind an evaluation gate; an MCP server with read-only SQL for agents; event studies reproducible with one command; managers appear only as pseudonyms."
+                ],
+                fr: [
+                  "Des connecteurs par régulateur alimentent un lakehouse médaillon sur DuckLake (bronze, silver, gold) orchestré par Dagster ; API REST /v1 en FastAPI (OpenAPI 3.1), flux temps réel SSE diffusé depuis Kafka par une gateway Go, et site web en Next.js.",
+                  "Extraction assistée par IA des sources publiées uniquement en PDF, derrière une porte d'évaluation ; serveur MCP avec SQL en lecture seule pour les agents ; études d'événements reproductibles en une commande ; les dirigeants n'apparaissent que sous pseudonyme."
+                ]
+              },
+              tags: ["Python", "FastAPI", "DuckDB", "DuckLake", "Dagster", "Kafka", "Go", "Next.js", "Kubernetes", "MCP", "Econometrics"],
+              links: [
+                { href: "https://github.com/Manuelma4/eu-disclosure-atlas", label: { es: "Código en GitHub", en: "Code on GitHub", fr: "Code sur GitHub" } }
+              ]
+            },
+            {
+              id: "mayarosero-investments",
+              area: "software",
+              level: "featured",
+              kind: { es: "Proyecto personal · open source", en: "Personal project · open source", fr: "Projet personnel · open source" },
+              title: "MAYAROSERO Investments",
+              dateLabel: "2026",
+              intro: {
+                es: "Plataforma de inversión y alertas para acciones, índices y cripto: selecciones del S&P 500, planes de cartera según el riesgo, alertas de precio y de resultados, screener y backtests walk-forward honestos.",
+                en: "An investing and alerts platform for stocks, indices and crypto: S&P 500 picks, risk-matched portfolio plans, price and earnings alerts, a screener and honest walk-forward backtests.",
+                fr: "Plateforme d'investissement et d'alertes pour actions, indices et crypto : sélections du S&P 500, plans de portefeuille selon le risque, alertes de prix et de résultats, screener et backtests walk-forward honnêtes."
+              },
+              stats: [
+                { num: "~520", label: { es: "Acciones en el universo", en: "Stocks in the universe", fr: "Actions dans l'univers" } },
+                { num: "~30", label: { es: "Variables del modelo", en: "Model features", fr: "Variables du modèle" } },
+                { num: "1%", label: { es: "Riesgo máx. por operación", en: "Max risk per trade", fr: "Risque max. par trade" } }
+              ],
+              bullets: {
+                es: [
+                  "Motor en Python expuesto con FastAPI (REST y WebSocket), SQLite para el historial de eventos y una interfaz React y TypeScript instalable en el móvil; alertas en la app, por correo y por WhatsApp.",
+                  "Validación honesta: un modelo de gradient boosting validado walk-forward con purga frente a baselines ingenuos, backtests sin look-ahead y órdenes que pasan por una sola ruta de servidor con límites de riesgo, confirmación de un solo uso y kill switch."
+                ],
+                en: [
+                  "A Python engine served through FastAPI (REST and WebSocket), SQLite for the event history and a React and TypeScript interface installable on phones; alerts in the app, by e-mail and on WhatsApp.",
+                  "Honest validation: a gradient-boosting model validated walk-forward with a purge gap against naive baselines, look-ahead-free backtests, and orders that go through one server-side path with risk limits, a single-use confirmation and a kill switch."
+                ],
+                fr: [
+                  "Un moteur Python exposé via FastAPI (REST et WebSocket), SQLite pour l'historique des événements et une interface React et TypeScript installable sur mobile ; alertes dans l'application, par e-mail et sur WhatsApp.",
+                  "Validation honnête : un modèle de gradient boosting validé en walk-forward avec purge face à des baselines naïves, des backtests sans look-ahead et des ordres qui passent par une seule route serveur avec limites de risque, confirmation à usage unique et kill switch."
+                ]
+              },
+              note: {
+                es: "Herramienta de investigación, no asesoramiento financiero; por defecto no envía órdenes reales.",
+                en: "A research tool, not financial advice; by default it places no real orders.",
+                fr: "Outil de recherche, pas un conseil financier ; par défaut, aucun ordre réel n'est passé."
+              },
+              tags: ["Python", "FastAPI", "WebSocket", "React", "TypeScript", "SQLite", "Gradient Boosting", "Backtesting", "Docker", "Playwright"],
+              links: [
+                { href: "https://github.com/Manuelma4/MAYAROSERO-Investments", label: { es: "Código en GitHub", en: "Code on GitHub", fr: "Code sur GitHub" } }
+              ]
+            }
+          ]
+        },
+        {
+          name: { es: "Lakehouse e IA para el análisis deportivo", en: "Lakehouse and AI for sports research", fr: "Lakehouse et IA pour l'analyse sportive" },
+          items: [
+            {
+              id: "arena-lakehouse",
+              area: "ml",
+              level: "featured",
+              kind: { es: "Proyecto personal", en: "Personal project", fr: "Projet personnel" },
+              title: "Arena Lakehouse",
+              dateLabel: "2026",
+              intro: {
+                es: "Plataforma de datos versionada para investigar fútbol y VALORANT: conserva observaciones que llegan desordenadas, corregidas o duplicadas y publica datasets inmutables.",
+                en: "A versioned data platform for football and VALORANT research: it keeps observations that arrive out of order, corrected or duplicated, and publishes immutable datasets.",
+                fr: "Plateforme de données versionnée pour la recherche sur le football et VALORANT : elle conserve les observations arrivées en désordre, corrigées ou en double, et publie des jeux de données immuables."
+              },
+              stats: [
+                { num: "2,831", label: { es: "Partidos abiertos (CC0)", en: "Open matches (CC0)", fr: "Matchs ouverts (CC0)" } },
+                { num: "331", label: { es: "Pruebas offline", en: "Offline tests", fr: "Tests hors ligne" } },
+                { num: "104", label: { es: "Partidos del Mundial 2026", en: "World Cup 2026 matches", fr: "Matchs du Mondial 2026" } }
+              ],
+              bullets: {
+                es: [
+                  "Bronze conserva las observaciones, silver reconstruye los partidos y su historial de revisiones y gold sirve resultados y agregados por equipo con un contrato de publicación versionado; Spark 4.1 y Delta Lake 4.4 con streaming AvailableNow, MERGE y Change Data Feed.",
+                  "Un registro persistente de etapas recupera las ejecuciones incompletas, que nunca publican snapshots, y una reconstrucción independiente en Python verifica el estado; incluye un perfil para Databricks (Auto Loader, Lakeflow) pendiente de ejecutar en un espacio gestionado."
+                ],
+                en: [
+                  "Bronze keeps the observations, silver rebuilds the matches and their revision history, and gold serves results and team aggregates through a versioned publication contract; Spark 4.1 and Delta Lake 4.4 with AvailableNow streaming, MERGE and Change Data Feed.",
+                  "A persistent stage ledger recovers incomplete runs, which never publish snapshots, and an independent Python reconstruction checks the state; a Databricks profile (Auto Loader, Lakeflow) is ready, with managed-workspace execution still pending."
+                ],
+                fr: [
+                  "Bronze conserve les observations, silver reconstruit les matchs et leur historique de révisions, et gold sert résultats et agrégats par équipe via un contrat de publication versionné ; Spark 4.1 et Delta Lake 4.4 avec streaming AvailableNow, MERGE et Change Data Feed.",
+                  "Un registre persistant des étapes reprend les exécutions incomplètes, qui ne publient jamais de snapshot, et une reconstruction Python indépendante vérifie l'état ; un profil Databricks (Auto Loader, Lakeflow) est prêt, son exécution sur un espace managé restant à faire."
+                ]
+              },
+              tags: ["Python", "PySpark", "Delta Lake", "Change Data Feed", "Databricks", "Lakeflow", "SQLite", "Parquet", "GitHub Actions"]
+            },
+            {
+              id: "arena-copilot",
+              area: "ml",
+              level: "featured",
+              kind: { es: "Proyecto personal", en: "Personal project", fr: "Projet personnel" },
+              title: "Arena Copilot",
+              dateLabel: "2026",
+              intro: {
+                es: "Espacio de investigación de partidos de fútbol y VALORANT sobre los datasets inmutables de Arena Lakehouse, con un asistente local que cita sus fuentes.",
+                en: "A football and VALORANT match research workspace over Arena Lakehouse's immutable datasets, with a local assistant that cites its sources.",
+                fr: "Espace de recherche sur les matchs de football et de VALORANT, construit sur les jeux de données immuables d'Arena Lakehouse, avec un assistant local qui cite ses sources."
+              },
+              stats: [
+                { num: "2,132", label: { es: "Partidos de fútbol · local", en: "Football matches · local", fr: "Matchs de football · local" } },
+                { num: "106", label: { es: "Partidos de VALORANT", en: "VALORANT matches", fr: "Matchs de VALORANT" } },
+                { num: "120", label: { es: "Casos de evaluación (borrador)", en: "Evaluation cases (draft)", fr: "Cas d'évaluation (brouillon)" } }
+              ],
+              bullets: {
+                es: [
+                  "React y TypeScript en el frontend; Python valida los contratos, ejecuta las consultas analíticas y el flujo del agente. Recuperación híbrida (búsqueda léxica en SQLite y vectores Nomic con Reciprocal Rank Fusion) y Qwen servido con Ollama, sin API de pago.",
+                  "Herramientas de solo lectura acotadas, plazo por petición y checkpoints persistentes; cada respuesta lleva citas, evidencia de las herramientas, la huella del snapshot y un ID de traza, con trazas opcionales en MLflow."
+                ],
+                en: [
+                  "React and TypeScript in the frontend; Python validates contracts and runs the analytical queries and the agent workflow. Hybrid retrieval (SQLite lexical search and Nomic vectors with Reciprocal Rank Fusion) and Qwen served by Ollama, with no paid API.",
+                  "Bounded read-only tools, a request deadline and persisted checkpoints; every answer carries citations, tool evidence, the snapshot fingerprint and a trace ID, with optional MLflow traces."
+                ],
+                fr: [
+                  "React et TypeScript côté frontend ; Python valide les contrats, exécute les requêtes analytiques et le workflow de l'agent. Recherche hybride (recherche lexicale SQLite et vecteurs Nomic avec Reciprocal Rank Fusion) et Qwen servi par Ollama, sans API payante.",
+                  "Outils en lecture seule bornés, délai par requête et checkpoints persistants ; chaque réponse porte citations, preuves des outils, empreinte du snapshot et ID de trace, avec des traces MLflow optionnelles."
+                ]
+              },
+              tags: ["React", "TypeScript", "Python", "FastAPI", "RAG", "Ollama", "SQLite", "MLflow", "AI Agents"]
+            }
+          ]
+        },
+        {
+          name: { es: "Seguridad de software heredado", en: "Legacy software security", fr: "Sécurité des logiciels hérités" },
+          items: [
+            {
+              id: "alcazar",
+              area: "software",
+              level: "featured",
+              kind: { es: "Proyecto personal · open source", en: "Personal project · open source", fr: "Projet personnel · open source" },
+              title: "Alcazar",
+              dateLabel: "2026",
+              intro: {
+                es: "Kit de seguridad para COBOL y Fortran heredados que se exponen a la web: librerías endurecidas, un analizador estático con salida SARIF, una pasarela endurecida y un panel.",
+                en: "A security toolkit for legacy COBOL and Fortran exposed to the web: hardened runtime libraries, a static analyzer with SARIF output, a hardened gateway and a dashboard.",
+                fr: "Boîte à outils de sécurité pour du COBOL et du Fortran hérités exposés au web : bibliothèques durcies, analyseur statique avec sortie SARIF, passerelle durcie et tableau de bord."
+              },
+              stats: [
+                { num: "29", label: { es: "Ataques contenidos en CI", en: "Attacks contained in CI", fr: "Attaques contenues en CI" } },
+                { num: "34", label: { es: "Reglas del analizador", en: "Analyzer rules", fr: "Règles de l'analyseur" } },
+                { num: "0", label: { es: "Dependencias npm", en: "npm dependencies", fr: "Dépendances npm" } }
+              ],
+              bullets: {
+                es: [
+                  "Librerías en COBOL y Fortran 2018 que validan IBAN, tarjetas e importes y aportan SHA-256, HMAC y comparación en tiempo constante tras una ABI en C; cada decisión se encadena con HMAC-SHA256 y un ancla firmada con Ed25519, verificada dos veces (COBOL y Fortran, y OpenSSL).",
+                  "Una pasarela en Node.js ejecuta los programas sin shell, con entorno en lista blanca y límites de recursos; el analizador detecta vulnerabilidades propias de COBOL y Fortran y genera SARIF 2.1.0 para GitHub code scanning."
+                ],
+                en: [
+                  "COBOL and Fortran 2018 libraries validate IBANs, cards and amounts and provide SHA-256, HMAC and constant-time comparison behind a C ABI; every decision is chained with HMAC-SHA256 and an Ed25519-signed anchor, verified twice (COBOL and Fortran, and OpenSSL).",
+                  "A Node.js gateway runs the legacy programs without a shell, with an allow-listed environment and resource limits; the analyzer finds COBOL- and Fortran-specific vulnerabilities and emits SARIF 2.1.0 for GitHub code scanning."
+                ],
+                fr: [
+                  "Des bibliothèques COBOL et Fortran 2018 valident IBAN, cartes et montants et fournissent SHA-256, HMAC et comparaison en temps constant derrière une ABI C ; chaque décision est chaînée par HMAC-SHA256 avec une ancre signée Ed25519, vérifiée deux fois (COBOL et Fortran, et OpenSSL).",
+                  "Une passerelle Node.js exécute les programmes sans shell, avec un environnement en liste blanche et des limites de ressources ; l'analyseur détecte les vulnérabilités propres au COBOL et au Fortran et produit du SARIF 2.1.0 pour GitHub code scanning."
+                ]
+              },
+              tags: ["COBOL", "Fortran", "Node.js", "JavaScript", "C", "SARIF", "HMAC", "Ed25519", "Docker", "Threat Modeling"],
+              links: [
+                { href: "https://github.com/Manuelma4/alcazar", label: { es: "Código en GitHub", en: "Code on GitHub", fr: "Code sur GitHub" } }
+              ]
+            }
+          ]
+        }
+      ]
+    },
     {
       id: "telecom-paris",
       institution: "Télécom Paris",
@@ -1925,12 +2453,12 @@ window.SITE = {
     {
       icon: "code",
       name: { es: "Lenguajes de programación", en: "Programming Languages", fr: "Langages de programmation" },
-      items: ["Python", "TypeScript", "JavaScript", "SQL", "Java", "Go", "Scala", "C#", "C", "C++", "Rust", "R"]
+      items: ["Python", "TypeScript", "JavaScript", "SQL", "Go", "Bash", "Java", "Scala", "C#", "C", "C++", "Rust", "R"]
     },
     {
       icon: "server",
       name: { es: "Backend, web y APIs", en: "Backend, Web & APIs", fr: "Backend, web et API" },
-      items: ["Django", "FastAPI", "Flask", "Node.js", "Express", "Spring Boot", "React", "Tailwind CSS", "REST", "GraphQL", "gRPC", "SOAP", "API Gateway", "OIDC / SSO", "JWT", "LDAP", "HTTP/HTTPS"]
+      items: ["Django", "FastAPI", "Flask", "Node.js", "Express", "Spring Boot", "React", "Tailwind CSS", "REST", "OpenAPI", "GraphQL", "gRPC", "SOAP", "API Gateway", "OIDC / SSO", "OAuth 2.0 / PKCE", "Authentik", "JWT", "LDAP", "HTTP/HTTPS"]
     },
     {
       icon: "layers",
@@ -1940,12 +2468,12 @@ window.SITE = {
     {
       icon: "brain",
       name: { es: "IA y machine learning", en: "AI & Machine Learning", fr: "IA et machine learning" },
-      items: ["RAG", "Azure OpenAI Service", "Azure AI Search", "Ollama", "ChromaDB", "RAG Evaluation", "Qdrant", "PyTorch", "TensorFlow", "Scikit-learn"]
+      items: ["RAG", "AI Agents", "Model Context Protocol (MCP)", "Claude", "Claude Code", "Azure OpenAI Service", "Azure AI Search", "Ollama", "ChromaDB", "RAG Evaluation", "Hybrid Retrieval", "Qdrant", "PyTorch", "TensorFlow", "Scikit-learn"]
     },
     {
       icon: "database",
       name: { es: "Bases de datos", en: "Databases", fr: "Bases de données" },
-      items: ["PostgreSQL", "MySQL", "Oracle DB", "MongoDB", "Azure Cosmos DB"]
+      items: ["PostgreSQL", "MySQL", "Oracle DB", "MongoDB", "SQLite", "Azure Cosmos DB"]
     },
     {
       icon: "cloud",
@@ -1955,7 +2483,7 @@ window.SITE = {
     {
       icon: "wrench",
       name: { es: "DevOps y herramientas", en: "DevOps & Tools", fr: "DevOps et outils" },
-      items: ["Docker", "Kubernetes", "CI/CD", "Git", "Linux", "Virtualization", "Apache Tika", "Selenium", "JMeter", "Fuzzing"]
+      items: ["Docker", "Docker Compose", "Kubernetes", "CI/CD", "GitHub Actions", "Git", "Linux", "systemd", "Uptime Kuma", "Playwright", "pytest", "Virtualization", "Apache Tika", "Selenium", "JMeter", "Fuzzing"]
     },
     {
       icon: "chart",
@@ -1965,7 +2493,12 @@ window.SITE = {
     {
       icon: "users",
       name: { es: "Prácticas de ingeniería", en: "Engineering Practices", fr: "Pratiques d'ingénierie" },
-      items: ["Software Architecture", "Microservices", "Distributed Systems", "Design Patterns", "Automated Testing", "Observability", "Scalability", "Technical Documentation", "Scrum", "Jira"]
+      items: ["Software Architecture", "Architecture Decision Records (ADR)", "Platform Engineering", "AI Governance", "Microservices", "Distributed Systems", "Design Patterns", "Automated Testing", "Observability", "Disaster Recovery", "Scalability", "Technical Documentation", "Scrum", "Jira"]
+    },
+    {
+      icon: "box",
+      name: { es: "Ingeniería de la construcción y BIM", en: "Building engineering & BIM", fr: "Ingénierie du bâtiment et BIM" },
+      items: ["BIM", "IFC", "IfcOpenShell", "Revit", "DWG / DXF", "RE2020", "xeokit", "python-docx", "openpyxl", "PyMuPDF"]
     }
   ],
 
@@ -1976,6 +2509,11 @@ window.SITE = {
         issuer: "Databricks",
         icon: "database",
         items: [
+          { title: "Databricks Certified Generative AI Engineer Associate", image: "assets/img/certifications/23f548a6-b452-408d-8073-2356ef1a4813.png", date: { y: 2026, m: 10, d: 18 }, expires: { y: 2028, m: 10, d: 18 }, id: "23f548a6-b452-408d-8073-2356ef1a4813", url: "https://credentials.databricks.com/23f548a6-b452-408d-8073-2356ef1a4813", skills: ["Generative AI", "RAG Applications"], more: 4, type: "certification" },
+          { title: "Building Agentic Applications on Databricks", image: "assets/img/certifications/6b065df3-75c2-476d-a4b3-d87bffc5fd24.png", date: { y: 2026, m: 10, d: 13 }, id: "6b065df3-75c2-476d-a4b3-d87bffc5fd24", url: "https://credentials.databricks.com/6b065df3-75c2-476d-a4b3-d87bffc5fd24", skills: ["AI Agents", "Model Context Protocol (MCP)"], more: 3, type: "knowledge" },
+          { title: "Deploying and Monitoring Agent Applications on Databricks", image: "assets/img/certifications/8dc82bba-b0b5-46d1-b820-eb9b79f60eaa.png", date: { y: 2026, m: 10, d: 13 }, id: "8dc82bba-b0b5-46d1-b820-eb9b79f60eaa", url: "https://credentials.databricks.com/8dc82bba-b0b5-46d1-b820-eb9b79f60eaa", skills: ["Agent Deployment", "MLflow Tracing"], more: 3, type: "knowledge" },
+          { title: "Agent Evaluation on Databricks", image: "assets/img/certifications/a03f49ce-4640-4687-80e2-a9b936b50a02.png", date: { y: 2026, m: 10, d: 13 }, id: "a03f49ce-4640-4687-80e2-a9b936b50a02", url: "https://credentials.databricks.com/a03f49ce-4640-4687-80e2-a9b936b50a02", skills: ["Agent Evaluation", "LLM Judges"], more: 2, type: "knowledge" },
+          { title: "Building RAG Agents with Agent Bricks", image: "assets/img/certifications/317d7555-8035-4071-83a7-d8daf30807b0.png", date: { y: 2026, m: 10, d: 6 }, id: "317d7555-8035-4071-83a7-d8daf30807b0", url: "https://credentials.databricks.com/317d7555-8035-4071-83a7-d8daf30807b0", skills: ["Agent Bricks", "Vector Search"], more: 2, type: "knowledge" },
           { title: "SQL Programming and Procedural Logic", image: "assets/img/certifications/114655b7-9efe-4409-af7e-087469b34727.png", date: { y: 2026, m: 7, d: 3 }, id: "114655b7-9efe-4409-af7e-087469b34727", url: "https://credentials.databricks.com/114655b7-9efe-4409-af7e-087469b34727#acc.6xX8T4uG", skills: ["SQL", "Procedural Logic"], more: 3, type: "knowledge" },
           { title: "Data Modeling Strategies", image: "assets/img/certifications/9b2ce181-f0c0-4cf0-ac5f-451a8e49c4a3.png", date: { y: 2026, m: 7, d: 3 }, id: "9b2ce181-f0c0-4cf0-ac5f-451a8e49c4a3", url: "https://credentials.databricks.com/9b2ce181-f0c0-4cf0-ac5f-451a8e49c4a3#acc.1bSHqWf7", skills: ["Data Modeling", "Databricks Lakehouse"], more: 3, type: "knowledge" },
           { title: "SQL Analytics on Databricks", image: "assets/img/certifications/354cc497-d8d8-4b93-969a-9d5844f6d3d6.png", date: { y: 2026, m: 6, d: 30 }, id: "354cc497-d8d8-4b93-969a-9d5844f6d3d6", url: "https://credentials.databricks.com/354cc497-d8d8-4b93-969a-9d5844f6d3d6#acc.3ZDBMp4i", skills: ["Data Analytics", "SQL"], more: 2, type: "knowledge" },

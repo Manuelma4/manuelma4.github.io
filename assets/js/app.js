@@ -543,7 +543,7 @@
       wrap.querySelectorAll(".project-institution[open]"),
       function (details) { return details.dataset.projectId; }
     );
-    var institutionOrder = ["dauphine-iren", "telecom-paris", "unal"];
+    var institutionOrder = ["personal", "dauphine-iren", "telecom-paris", "unal"];
     var filtering = state.filter !== "all";
     var groups = SITE.projectCatalog.slice().sort(function (a, b) {
       return institutionOrder.indexOf(a.id) - institutionOrder.indexOf(b.id);
@@ -569,16 +569,16 @@
 
       var isOpen = filtering
         ? true
-        : (hasRendered && !wrap.dataset.filtered ? openGroups.indexOf(group.id) !== -1 : false);
+        : (hasRendered && !wrap.dataset.filtered ? openGroups.indexOf(group.id) !== -1 : !!group.open);
 
       return (
         '<details class="project-institution" data-project-id="' + attrText(group.id) + '" data-c="' + (groupIndex % 3) + '"' + (isOpen ? " open" : "") + '>' +
           '<summary class="project-institution-head">' +
             (group.photo
               ? '<img class="project-institution-photo" src="' + attrText(group.photo) + '" alt="" width="88" height="88" loading="lazy" decoding="async">'
-              : '<div class="project-institution-icon">' + icon("cap", 22) + "</div>") +
+              : '<div class="project-institution-icon">' + icon(group.icon || "cap", 22) + "</div>") +
             '<div class="project-institution-copy"><div class="project-institution-title">' +
-              "<h3>" + group.institution + "</h3>" +
+              "<h3>" + (group.title ? L(group.title) : group.institution) + "</h3>" +
             "</div><p>" + L(group.description) + "</p></div>" +
             '<span class="project-institution-toggle" aria-hidden="true"></span>' +
           "</summary>" +
