@@ -26,6 +26,12 @@ window.SITE = {
 
   ui: {
     es: {
+      skills_familiar: "También he trabajado con",
+      tl_more: "Ver {n} logros más",
+      tl_less: "Ver menos",
+      dg_zoom: "Ampliar diagrama",
+      dg_close: "Cerrar",
+      dg_zoom_hint: "Desplázate para recorrer el diagrama",
       nav_home: "Inicio",
       nav_about: "Perfil",
       nav_work: "Arquitectura",
@@ -46,14 +52,15 @@ window.SITE = {
       about_title: "Sobre mí",
       about_lede: "Ingeniero de software colombiano en París: backend, ingeniería de datos e IA aplicada, con una segunda mirada desde la economía digital.",
       work_eyebrow: "Casos de estudio",
-      work_title: "Aplicaciones y plataformas que he construido",
-      work_lede: "Nueve casos, cada uno con el estilo que pedía el problema: monolitos modulares cuando un equipo pequeño mantiene un solo producto, microservicios detrás de gateways GraphQL y REST cuando los dominios escalan por separado, pipelines por eventos para los datos, una plataforma de entrega guiada por catálogo, un motor documental Word de ida y vuelta y un gobierno de la IA basado en políticas. Cada caso muestra los lenguajes, los datos, la entrega con CI/CD y los atributos de calidad que más pesaban en él.",
+      work_title: "Aplicaciones y plataformas que he diseñado y hecho evolucionar",
+      work_lede: "Nueve casos, cada uno con la arquitectura que pedía su problema. Abre uno para ver su diagrama, su stack y sus atributos de calidad.",
       work_kind_professional: "Profesional",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
       work_replicas: "réplicas",
       work_qualities: "Atributos de calidad",
       work_stack: "Stack",
+      work_show: "Ver detalle y arquitectura", work_hide: "Ocultar detalle", work_expand_all: "Desplegar todo", work_collapse_all: "Replegar todo", work_count: "{n} casos", work_open_count: "{n} abiertos", work_open_count_1: "{n} abierto",
       quality_scalability: "Escalabilidad",
       quality_availability: "Disponibilidad",
       quality_operability: "Operabilidad",
@@ -70,7 +77,7 @@ window.SITE = {
       exp_lede: "Roles en desarrollo de software, ingeniería de datos e IA aplicada, en Colombia y Francia.",
       proj_eyebrow: "Proyectos personales y académicos",
       proj_title: "Proyectos",
-      proj_lede: "Proyectos personales y trabajo académico agrupado por institución y curso. Filtra por área para ir directo al software.",
+      proj_lede: "Proyectos personales y trabajo académico por institución. Filtra por área para ir directo al software.",
       filter_label: "Filtrar proyectos por área",
       filter_all: "Todo",
       filter_software: "Software",
@@ -83,7 +90,7 @@ window.SITE = {
       lang_title: "Idiomas",
       certs_eyebrow: "Aprendizaje continuo",
       certs_title: "Certificaciones",
-      certs_lede: "{total} credenciales organizadas por nivel y proveedor: {cert} certificaciones, {micro} microcertificaciones y {knowledge} knowledge badges.",
+      certs_lede: "Organizadas por nivel y proveedor; cada una enlaza a su verificación oficial.",
       certs_issued: "Emitido",
       certs_expires: "Expira",
       certs_credential: "ID de credencial",
@@ -144,6 +151,12 @@ window.SITE = {
       work_kind_academic: "Proyecto académico en equipo"
     },
     en: {
+      skills_familiar: "Also worked with",
+      tl_more: "Show {n} more",
+      tl_less: "Show less",
+      dg_zoom: "Enlarge diagram",
+      dg_close: "Close",
+      dg_zoom_hint: "Scroll to move around the diagram",
       nav_home: "Home",
       nav_about: "Profile",
       nav_work: "Architecture",
@@ -164,14 +177,15 @@ window.SITE = {
       about_title: "About me",
       about_lede: "A Colombian software engineer in Paris: backend, data engineering and applied AI, with a second lens from digital economics.",
       work_eyebrow: "Case studies",
-      work_title: "Applications and platforms I've built",
-      work_lede: "Nine cases, each with the style the problem called for: modular monoliths where a small team owns one product, microservices behind GraphQL and REST gateways where domains scale on their own, event-driven pipelines for data, a catalogue-driven delivery platform, a Word round-trip document engine and policy-driven AI governance. Every case shows the languages, the data, CI/CD delivery and the quality attributes that mattered most for it.",
+      work_title: "Applications and platforms I've designed and evolved",
+      work_lede: "Nine cases, each with the architecture its problem called for. Open one to see its diagram, stack and quality attributes.",
       work_kind_professional: "Professional",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
       work_replicas: "replicas",
       work_qualities: "Quality attributes",
       work_stack: "Stack",
+      work_show: "Show details and architecture", work_hide: "Hide details", work_expand_all: "Expand all", work_collapse_all: "Collapse all", work_count: "{n} cases", work_open_count: "{n} open", work_open_count_1: "{n} open",
       quality_scalability: "Scalability",
       quality_availability: "Availability",
       quality_operability: "Operability",
@@ -188,7 +202,7 @@ window.SITE = {
       exp_lede: "Roles in software development, data engineering and applied AI, across Colombia and France.",
       proj_eyebrow: "Personal and academic work",
       proj_title: "Projects",
-      proj_lede: "Personal projects, and academic work grouped by institution and course. Filter by area to go straight to the software.",
+      proj_lede: "Personal projects, and academic work by institution. Filter by area to go straight to the software.",
       filter_label: "Filter projects by area",
       filter_all: "All",
       filter_software: "Software",
@@ -201,7 +215,7 @@ window.SITE = {
       lang_title: "Languages",
       certs_eyebrow: "Continuous learning",
       certs_title: "Certifications",
-      certs_lede: "{total} credentials organized by level and provider: {cert} certifications, {micro} microcredentials, and {knowledge} knowledge badges.",
+      certs_lede: "Organised by level and provider; each one links to its official verification.",
       certs_issued: "Issued",
       certs_expires: "Expires",
       certs_credential: "Credential ID",
@@ -262,6 +276,12 @@ window.SITE = {
       work_kind_academic: "Academic team project"
     },
     fr: {
+      skills_familiar: "J'ai aussi travaillé avec",
+      tl_more: "Voir {n} de plus",
+      tl_less: "Voir moins",
+      dg_zoom: "Agrandir le schéma",
+      dg_close: "Fermer",
+      dg_zoom_hint: "Faites défiler pour parcourir le schéma",
       nav_home: "Accueil",
       nav_about: "Profil",
       nav_work: "Architecture",
@@ -282,14 +302,15 @@ window.SITE = {
       about_title: "À propos",
       about_lede: "Ingénieur logiciel colombien à Paris : backend, data engineering et IA appliquée, avec un second regard venu de l'économie numérique.",
       work_eyebrow: "Études de cas",
-      work_title: "Applications et plateformes que j'ai construites",
-      work_lede: "Neuf cas, chacun avec le style que le problème demandait : monolithes modulaires quand une petite équipe porte un seul produit, microservices derrière des gateways GraphQL et REST quand les domaines évoluent séparément, pipelines événementiels pour les données, une plateforme de livraison pilotée par catalogue, un moteur documentaire Word aller-retour et une gouvernance de l'IA par politiques. Chaque cas présente les langages, les données, la livraison en CI/CD et les attributs de qualité qui comptaient le plus.",
+      work_title: "Applications et plateformes que j'ai conçues et fait évoluer",
+      work_lede: "Neuf cas, chacun avec l'architecture que son problème demandait. Ouvrez-en un pour voir son schéma, sa stack et ses attributs de qualité.",
       work_kind_professional: "Professionnel",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
       work_replicas: "réplicas",
       work_qualities: "Attributs de qualité",
       work_stack: "Stack",
+      work_show: "Voir le détail et l’architecture", work_hide: "Masquer le détail", work_expand_all: "Tout déplier", work_collapse_all: "Tout replier", work_count: "{n} cas", work_open_count: "{n} ouverts", work_open_count_1: "{n} ouvert",
       quality_scalability: "Scalabilité",
       quality_availability: "Disponibilité",
       quality_operability: "Exploitabilité",
@@ -306,7 +327,7 @@ window.SITE = {
       exp_lede: "Des missions en développement logiciel, ingénierie des données et IA appliquée, entre la Colombie et la France.",
       proj_eyebrow: "Projets personnels et académiques",
       proj_title: "Projets",
-      proj_lede: "Projets personnels, et travaux académiques regroupés par établissement et par cours. Filtrez par domaine pour aller droit au logiciel.",
+      proj_lede: "Projets personnels, et travaux académiques par établissement. Filtrez par domaine pour aller droit au logiciel.",
       filter_label: "Filtrer les projets par domaine",
       filter_all: "Tout",
       filter_software: "Logiciel",
@@ -319,7 +340,7 @@ window.SITE = {
       lang_title: "Langues",
       certs_eyebrow: "Formation continue",
       certs_title: "Certifications",
-      certs_lede: "{total} certifications organisées par niveau et fournisseur : {cert} certifications professionnelles, {micro} microcertifications et {knowledge} knowledge badges.",
+      certs_lede: "Classées par niveau et par fournisseur ; chacune renvoie à sa vérification officielle.",
       certs_issued: "Délivré",
       certs_expires: "Expire",
       certs_credential: "ID de certification",
@@ -765,30 +786,30 @@ window.SITE = {
       year: "2026",
       kind: "professional",
       summary: {
-        es: "La capa de operación común a las aplicaciones alojadas de MODUO, que diseñé, construí y opero. Un catálogo legible por máquina describe cada servicio y gobierna los valores de despliegue, las copias, las comprobaciones de restauración, las definiciones de supervisión y la documentación. Cada release queda ligada a un commit, una puerta en un runner separado decide qué llega a producción y cada despliegue está condicionado a la salud, con rollback automático. La dirección está registrada en 13 decisiones de arquitectura (ADR, sept.–oct. 2026).",
-        en: "The shared operations layer behind MODUO's hosted applications, which I designed, built and operate. One machine-readable catalogue describes every service and drives deployment values, backups, restore checks, monitor definitions and documentation. Every release is tied to a commit, a gate on a separate runner decides what reaches production, and each deploy is health-gated with automatic rollback. The direction is recorded in 13 architecture decision records (Sept–Oct 2026).",
-        fr: "La couche d'exploitation commune aux applications hébergées de MODUO, que j'ai conçue, construite et que j'exploite. Un catalogue lisible par machine décrit chaque service et pilote les valeurs de déploiement, les sauvegardes, les contrôles de restauration, les définitions de supervision et la documentation. Chaque release est liée à un commit, une porte sur un runner séparé décide de ce qui part en production, et chaque déploiement est conditionné à la santé, avec rollback automatique. L'orientation est consignée dans 13 registres de décisions d'architecture (sept.–oct. 2026)."
+        es: "La capa de operación común a las aplicaciones alojadas de MODUO, que diseñé, construí y opero. Un catálogo legible por máquina describe cada servicio y gobierna los valores de despliegue, las copias, las comprobaciones de restauración, las definiciones de supervisión y la documentación. Cada release queda ligada a un commit, una puerta separada decide qué llega a producción y cada despliegue está condicionado a la salud, con rollback automático. La dirección está registrada en 13 decisiones de arquitectura (ADR, sept.–oct. 2026).",
+        en: "The shared operations layer behind MODUO's hosted applications, which I designed, built and operate. One machine-readable catalogue describes every service and drives deployment values, backups, restore checks, monitor definitions and documentation. Every release is tied to a commit, a separate gate decides what reaches production, and each deploy is health-gated with automatic rollback. The direction is recorded in 13 architecture decision records (Sept–Oct 2026).",
+        fr: "La couche d'exploitation commune aux applications hébergées de MODUO, que j'ai conçue, construite et que j'exploite. Un catalogue lisible par machine décrit chaque service et pilote les valeurs de déploiement, les sauvegardes, les contrôles de restauration, les définitions de supervision et la documentation. Chaque release est liée à un commit, une porte distincte décide de ce qui part en production, et chaque déploiement est conditionné à la santé, avec rollback automatique. L'orientation est consignée dans 13 registres de décisions d'architecture (sept.–oct. 2026)."
       },
       points: {
         es: [
           "Operación guiada por catálogo: un único archivo YAML, validado en CI, declara para cada servicio sus comprobaciones de salud, el tipo de base de datos, los archivos que copiar, la restauración de prueba, la retención y los valores de despliegue; incorporar una aplicación es una entrada más.",
           "Workflows reutilizables de GitHub Actions fijados por tag (Python/React, Go, Next.js, imagen, despliegue, rollback): fusionar en main construye una imagen inmutable etiquetada con el SHA, y una puerta de release comprueba la pull request, los checks obligatorios y la aprobación del responsable.",
           "Una librería de despliegue en el host: releases por SHA, volcado de la base antes de cada cambio, espera de salud (contenedor, local y pública), cambio atómico actual/anterior, tres releases conservadas y un rollback en un clic que nunca reconstruye.",
-          "La CI de las aplicaciones pasó a runners auto-alojados el 28 de septiembre de 2026, con límites de recursos y acciones de terceros fijadas por SHA; la autoridad de despliegue vive en otro runner que los jobs de CI nunca usan. Las aplicaciones anteriores adoptan los workflows una a una.",
+          "Integración y despliegue separados: la CI construye y prueba con límites de recursos y acciones de terceros fijadas por SHA, pero no puede desplegar; el despliegue es un paso aparte y controlado. Las aplicaciones anteriores adoptan los workflows una a una.",
           "Recuperabilidad: copias cifradas semanales de cada servicio del catálogo (PostgreSQL, MongoDB, SQLite y archivos), una restauración de prueba semanal automática en bases desechables y sin red, y un runbook de recuperación ante desastres con objetivos de RPO y RTO."
         ],
         en: [
           "Catalogue-driven operations: one YAML file, validated in CI, declares each service's health checks, database kind, files to back up, test restore, retention and deploy values; onboarding an application is one more entry.",
           "Reusable GitHub Actions workflows pinned by tag (Python/React, Go, Next.js, image, deploy, rollback): merging into main builds an immutable image tagged with its SHA, and a release gate checks the pull request, the required checks and the owner's approval.",
           "A host-side deployment library: per-SHA releases, a database dump before every switch, health waiting (container, local and public), an atomic current/previous switch, three releases kept and a one-click rollback that never rebuilds.",
-          "Application CI moved to self-hosted runners on 28 Sept 2026, with resource caps and third-party actions pinned by SHA; deployment authority lives on another runner that CI jobs never use. Older applications adopt the shared workflows one by one.",
+          "Integration and deployment are separated: CI builds and tests with resource caps and third-party actions pinned by SHA, but cannot deploy; deployment is a separate, gated step. Older applications adopt the shared workflows one by one.",
           "Recoverability: weekly encrypted backups of every catalogued service (PostgreSQL, MongoDB, SQLite and files), an automated weekly test restore into disposable, network-isolated databases, and a disaster-recovery runbook with RPO and RTO targets."
         ],
         fr: [
           "Exploitation pilotée par catalogue : un fichier YAML unique, validé en CI, déclare pour chaque service ses contrôles de santé, le type de base, les fichiers à sauvegarder, la restauration de test, la rétention et les valeurs de déploiement ; intégrer une application, c'est une entrée de plus.",
           "Workflows GitHub Actions réutilisables épinglés par tag (Python/React, Go, Next.js, image, déploiement, rollback) : la fusion dans main construit une image immuable étiquetée par son SHA, et une porte de release vérifie la pull request, les checks obligatoires et l'approbation du responsable.",
           "Une bibliothèque de déploiement côté hôte : releases par SHA, dump de la base avant chaque bascule, attente de santé (conteneur, local et public), bascule atomique courante/précédente, trois releases conservées et un rollback en un clic sans reconstruction.",
-          "La CI des applications est passée sur des runners auto-hébergés le 28 septembre 2026, avec quotas de ressources et actions tierces épinglées par SHA ; l'autorité de déploiement est sur un autre runner que les jobs de CI n'utilisent jamais. Les applications plus anciennes adoptent les workflows une à une.",
+          "Intégration et déploiement séparés : la CI construit et teste avec quotas de ressources et actions tierces épinglées par SHA, mais ne peut pas déployer ; le déploiement est une étape distincte et contrôlée. Les applications plus anciennes adoptent les workflows une à une.",
           "Récupérabilité : sauvegardes chiffrées hebdomadaires de chaque service du catalogue (PostgreSQL, MongoDB, SQLite et fichiers), restauration de test hebdomadaire automatique dans des bases jetables et sans réseau, et un runbook de reprise après sinistre avec objectifs de RPO et de RTO."
         ]
       },
@@ -797,8 +818,8 @@ window.SITE = {
         { key: "operability", text: { es: "Despliegues condicionados a la salud con rollback automático, bloqueo de operaciones, alertas y logs estructurados; un rollback reactiva una release conservada sin reconstruir.", en: "Health-gated deploys with automatic rollback, an operations lock, alerts and structured logs; a rollback reactivates a kept release without rebuilding.", fr: "Déploiements conditionnés à la santé avec rollback automatique, verrou d'exploitation, alertes et logs structurés ; un rollback réactive une release conservée sans reconstruction." } },
         { key: "availability", text: { es: "Copias cifradas semanales con restauración de prueba automática, archivos descartados si no se pueden releer y un runbook de recuperación con objetivos de RPO y RTO.", en: "Weekly encrypted backups with an automated test restore, archives discarded if they cannot be read back, and a recovery runbook with RPO and RTO targets.", fr: "Sauvegardes chiffrées hebdomadaires avec restauration de test automatique, archives écartées si elles ne se relisent pas et runbook de reprise avec objectifs de RPO et de RTO." } },
         { key: "reproducibility", text: { es: "Imágenes inmutables por commit con checksum y procedencia; la librería OIDC y el sistema de diseño compartidos se distribuyen como copias fijadas y verificadas por hash, sin registro de paquetes.", en: "Immutable per-commit images with checksum and provenance; the shared OIDC library and design system ship as pinned, hash-verified copies, with no package registry.", fr: "Images immuables par commit avec checksum et provenance ; la bibliothèque OIDC et le design system partagés sont distribués en copies épinglées et vérifiées par hash, sans registre de paquets." } },
-        { key: "security", text: { es: "Ningún secreto en el repositorio de la plataforma; runners de CI con límites de recursos y sin derechos de despliegue; autoridad de despliegue en un runner separado; copias cifradas con GPG; supervisión sin exposición pública.", en: "No secrets in the platform repository; CI runners with resource caps and no deployment rights; deployment authority on a separate runner; GPG-encrypted backups; monitoring not exposed publicly.", fr: "Aucun secret dans le dépôt de la plateforme ; runners de CI avec quotas et sans droit de déploiement ; autorité de déploiement sur un runner séparé ; sauvegardes chiffrées GPG ; supervision non exposée publiquement." } },
-        { key: "testability", text: { es: "10 suites de pruebas cubren la validación del catálogo, copia y restauración en Docker, la librería de despliegue con Docker simulado y real, las alertas, la política de fijación de workflows y el kit de runners.", en: "10 test suites cover catalogue validation, backup and restore in Docker, the deployment library with fake and real Docker, alerts, the workflow pinning policy and the CI-runner kit.", fr: "10 suites de tests couvrent la validation du catalogue, sauvegarde et restauration dans Docker, la bibliothèque de déploiement avec Docker simulé et réel, les alertes, la politique d'épinglage des workflows et le kit de runners." } }
+        { key: "security", text: { es: "Ningún secreto en el repositorio de la plataforma; jobs de CI con límites de recursos y sin derechos de despliegue; el despliegue, un paso aparte y controlado; copias cifradas con GPG; supervisión sin exposición pública.", en: "No secrets in the platform repository; CI jobs with resource caps and no deployment rights; deployment as a separate, gated step; GPG-encrypted backups; monitoring not exposed publicly.", fr: "Aucun secret dans le dépôt de la plateforme ; jobs de CI avec quotas et sans droit de déploiement ; déploiement en étape distincte et contrôlée ; sauvegardes chiffrées GPG ; supervision non exposée publiquement." } },
+        { key: "testability", text: { es: "10 suites de pruebas cubren la validación del catálogo, copia y restauración en Docker, la librería de despliegue con Docker simulado y real, las alertas, la política de fijación de workflows y la configuración de la CI.", en: "10 test suites cover catalogue validation, backup and restore in Docker, the deployment library with fake and real Docker, alerts, the workflow pinning policy and the CI configuration.", fr: "10 suites de tests couvrent la validation du catalogue, sauvegarde et restauration dans Docker, la bibliothèque de déploiement avec Docker simulé et réel, les alertes, la politique d'épinglage des workflows et la configuration de la CI." } }
       ],
       diagram: {
         cols: 6,
@@ -806,12 +827,12 @@ window.SITE = {
         style: { es: "Ingeniería de plataforma · operación guiada por catálogo", en: "Platform engineering · catalogue-driven operations", fr: "Ingénierie de plateforme · exploitation pilotée par catalogue" },
         styleIcon: "rocket",
         caption: {
-          es: "Arriba, la CI sin derechos de despliegue produce imágenes inmutables y la puerta de release, en un runner separado, decide qué se despliega; en el centro, el catálogo y las librerías compartidas alimentan cada release; abajo, las copias cifradas con restauración de prueba semanal y las alertas.",
-          en: "Top: CI without deployment rights produces immutable images, and the release gate on a separate runner decides what is deployed. Middle: the catalogue and the shared libraries feed every release. Bottom: encrypted backups with a weekly test restore, and alerting.",
-          fr: "En haut, la CI sans droit de déploiement produit des images immuables et la porte de release, sur un runner séparé, décide de ce qui est déployé ; au centre, le catalogue et les bibliothèques partagées alimentent chaque release ; en bas, les sauvegardes chiffrées avec restauration de test hebdomadaire et les alertes."
+          es: "Arriba, la CI sin derechos de despliegue produce imágenes inmutables y una puerta de release separada decide qué se despliega; en el centro, el catálogo y las librerías compartidas alimentan cada release; abajo, las copias cifradas con restauración de prueba semanal y las alertas.",
+          en: "Top: CI without deployment rights produces immutable images, and a separate release gate decides what is deployed. Middle: the catalogue and the shared libraries feed every release. Bottom: encrypted backups with a weekly test restore, and alerting.",
+          fr: "En haut, la CI sans droit de déploiement produit des images immuables et une porte de release distincte décide de ce qui est déployé ; au centre, le catalogue et les bibliothèques partagées alimentent chaque release ; en bas, les sauvegardes chiffrées avec restauration de test hebdomadaire et les alertes."
         },
         groups: [
-          { col: 1, row: 0, colSpan: 2, rowSpan: 1, tone: "accent", icon: "gitBranch", label: { es: "CI auto-alojada · sin despliegue", en: "Self-hosted CI · no deploy rights", fr: "CI auto-hébergée · sans déploiement" } },
+          { col: 1, row: 0, colSpan: 2, rowSpan: 1, tone: "accent", icon: "gitBranch", label: { es: "CI · sin derechos de despliegue", en: "CI · no deploy rights", fr: "CI · sans droit de déploiement" } },
           { col: 3, row: 0, colSpan: 1, rowSpan: 2, tone: "primary", icon: "shield", label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" } },
           { col: 1, row: 1, colSpan: 2, rowSpan: 1, tone: "neutral", icon: "layers", label: { es: "Fuentes de verdad compartidas", en: "Shared sources of truth", fr: "Sources de vérité partagées" } },
           { col: 4, row: 1, colSpan: 2, rowSpan: 1, tone: "aqua", icon: "server", label: { es: "Producción", en: "Production", fr: "Production" } },
@@ -819,7 +840,7 @@ window.SITE = {
         ],
         nodes: [
           { id: "repo", col: 0, row: 0, kind: "source", icon: "code", label: "Git · dev → main", sub: { es: "PR · revisión", en: "PR · review", fr: "PR · revue" } },
-          { id: "ci", col: 1, row: 0, kind: "ci", label: { es: "CI auto-alojada", en: "Self-hosted CI", fr: "CI auto-hébergée" }, sub: { es: "límites de recursos · sin despliegue", en: "resource caps · no deploy rights", fr: "quotas · sans droit de déploiement" } },
+          { id: "ci", col: 1, row: 0, kind: "ci", label: { es: "CI", en: "CI", fr: "CI" }, sub: { es: "límites de recursos · sin despliegue", en: "resource caps · no deploy rights", fr: "quotas · sans droit de déploiement" } },
           { id: "image", col: 2, row: 0, kind: "storage", icon: "container", label: { es: "Imagen inmutable", en: "Immutable image", fr: "Image immuable" }, sub: { es: "etiqueta SHA · checksum", en: "SHA tag · checksum", fr: "tag SHA · checksum" } },
           { id: "gate", col: 3, row: 0, kind: "check", label: { es: "Puerta de release", en: "Release gate", fr: "Porte de release" }, sub: { es: "PR fusionada · checks en verde", en: "merged PR · green checks", fr: "PR fusionnée · checks au vert" } },
           { id: "owner", col: 4, row: 0, kind: "people", label: { es: "Responsable", en: "Owner", fr: "Responsable" }, sub: { es: "merge o aprobación", en: "merge or approval", fr: "merge ou approbation" } },
@@ -853,7 +874,7 @@ window.SITE = {
           { label: "Git", sub: "dev → main · PR" },
           { label: "CI", sub: { es: "pruebas · actionlint · shellcheck", en: "tests · actionlint · shellcheck", fr: "tests · actionlint · shellcheck" } },
           { label: { es: "Imagen", en: "Image", fr: "Image" }, sub: { es: "por SHA · checksum", en: "per SHA · checksum", fr: "par SHA · checksum" } },
-          { label: { es: "Puerta de release", en: "Release gate", fr: "Porte de release" }, sub: { es: "runner separado", en: "separate runner", fr: "runner séparé" } },
+          { label: { es: "Puerta de release", en: "Release gate", fr: "Porte de release" }, sub: { es: "paso separado", en: "separate step", fr: "étape distincte" } },
           { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "salud · rollback automático", en: "health · auto rollback", fr: "santé · rollback auto" } }
         ]
       }
@@ -1452,7 +1473,7 @@ window.SITE = {
       bullets: {
         es: [
           "Fijé la dirección de arquitectura en 13 registros de decisión (ADR, sept.–oct. 2026): un monolito modular por dominio de negocio por defecto, servicios separados solo donde un dominio escala por sí mismo, cada uno con su base de datos y su cliente OIDC, integrados mediante APIs /api/v1 contract-first (OpenAPI 3.1).",
-          "Construí la plataforma compartida de entrega y operación: un catálogo de servicios que gobierna despliegues, copias y definiciones de supervisión, workflows reutilizables de GitHub Actions, imágenes inmutables por commit, una puerta de release en un runner separado, despliegues condicionados a la salud con rollback automático y copias cifradas semanales con restauración de prueba automática.",
+          "Construí la plataforma compartida de entrega y operación: un catálogo de servicios que gobierna despliegues, copias y definiciones de supervisión, workflows reutilizables de GitHub Actions, imágenes inmutables por commit, una puerta de release separada, despliegues condicionados a la salud con rollback automático y copias cifradas semanales con restauración de prueba automática.",
           "Gobierno el uso de la IA en el equipo: administro la organización Claude de MODUO, los conectores MCP que puede usar cada persona y nuestros propios servidores MCP, y dirijo los agentes de IA de desarrollo (subagentes de Claude Code) con permisos explícitos para que la información del equipo siga siendo privada y segura.",
           "Redacté la política de uso de IA (cuatro clases de sensibilidad que deciden qué proveedor puede procesar qué) y dirigí una auditoría en solo lectura de las 11 aplicaciones en producción con agentes en paralelo (sept. 2026), convertida en un plan de mejora priorizado.",
           "Amplié Moduo Connect a 12 aplicaciones (oct. 2026) con la identidad como código: un blueprint de Authentik validado en CI sobre una instancia desechable, un grupo de acceso por aplicación, tokens de servicio de corta duración, y una librería OIDC y un sistema de diseño compartidos, distribuidos como copias fijadas y verificadas por hash.",
@@ -1461,7 +1482,7 @@ window.SITE = {
         ],
         en: [
           "Set the architecture direction in 13 architecture decision records (Sept–Oct 2026): one modular monolith per business domain by default, services split out only where a domain scales on its own, each with its own database and OIDC client, integrated through contract-first /api/v1 APIs (OpenAPI 3.1).",
-          "Built the shared delivery and operations platform: a service catalogue that drives deployments, backups and monitor definitions, reusable GitHub Actions workflows, immutable per-commit images, a release gate on a separate runner, health-gated deploys with automatic rollback, and weekly encrypted backups with an automated test restore.",
+          "Built the shared delivery and operations platform: a service catalogue that drives deployments, backups and monitor definitions, reusable GitHub Actions workflows, immutable per-commit images, a separate release gate, health-gated deploys with automatic rollback, and weekly encrypted backups with an automated test restore.",
           "Govern the team's use of AI: I administer MODUO's Claude organisation, the MCP connectors each person can use and our own MCP servers, and I direct the AI coding agents (Claude Code subagents) with explicit permissions so the team's information stays private and secure.",
           "Wrote the AI usage policy (four data-sensitivity classes that decide which provider may process what) and led a read-only audit of the 11 production applications with agents working in parallel (Sept 2026), turned into a prioritised improvement plan.",
           "Extended Moduo Connect to 12 applications (Oct 2026) with identity as code: an Authentik blueprint validated in CI on a disposable instance, one access group per application, short-lived service tokens, and a shared OIDC library and design system shipped as pinned, hash-verified copies.",
@@ -1470,7 +1491,7 @@ window.SITE = {
         ],
         fr: [
           "Orientation d'architecture fixée dans 13 registres de décision (ADR, sept.–oct. 2026) : un monolithe modulaire par domaine métier par défaut, des services séparés seulement là où un domaine évolue seul, chacun avec sa base et son client OIDC, intégrés par des API /api/v1 contract-first (OpenAPI 3.1).",
-          "Construction de la plateforme partagée de livraison et d'exploitation : un catalogue de services qui pilote déploiements, sauvegardes et définitions de supervision, des workflows GitHub Actions réutilisables, des images immuables par commit, une porte de release sur un runner séparé, des déploiements conditionnés à la santé avec rollback automatique et des sauvegardes chiffrées hebdomadaires avec restauration de test automatique.",
+          "Construction de la plateforme partagée de livraison et d'exploitation : un catalogue de services qui pilote déploiements, sauvegardes et définitions de supervision, des workflows GitHub Actions réutilisables, des images immuables par commit, une porte de release distincte, des déploiements conditionnés à la santé avec rollback automatique et des sauvegardes chiffrées hebdomadaires avec restauration de test automatique.",
           "Gouvernance de l'usage de l'IA dans l'équipe : j'administre l'organisation Claude de MODUO, les connecteurs MCP accessibles à chacun et nos propres serveurs MCP, et je dirige les agents d'IA de développement (sous-agents Claude Code) avec des permissions explicites, pour que l'information de l'équipe reste privée et sécurisée.",
           "Rédaction de la politique d'usage de l'IA (quatre classes de sensibilité qui décident quel fournisseur peut traiter quoi) et pilotage d'un audit en lecture seule des 11 applications en production avec des agents en parallèle (sept. 2026), transformé en plan d'amélioration priorisé.",
           "Extension de Moduo Connect à 12 applications (oct. 2026) avec l'identité en tant que code : un blueprint Authentik validé en CI sur une instance jetable, un groupe d'accès par application, des jetons de service de courte durée, et une bibliothèque OIDC et un design system partagés, distribués en copies épinglées et vérifiées par hash.",
@@ -1478,7 +1499,7 @@ window.SITE = {
           "Modernisation de ModuoCopil (Django 5.2 LTS, image Docker immuable avec rollback, garde qui bloque les migrations destructives sauf sha256 approuvé) et première version de la nouvelle application Tickets en deux jours environ (oct. 2026)."
         ]
       },
-      tags: ["Software Architecture", "ADR", "Modular Monoliths", "REST / OpenAPI", "Platform Engineering", "GitHub Actions", "Docker", "OIDC", "Authentik", "Claude", "Model Context Protocol (MCP)", "AI Governance", "Python", "TypeScript", "Go", "PostgreSQL", "MongoDB", "Observability", "RAG"]
+      tags: ["Software Architecture", "ADR", "REST / OpenAPI", "Platform Engineering", "GitHub Actions", "Docker", "OIDC", "Authentik", "Claude", "Model Context Protocol (MCP)", "AI Governance", "Python", "TypeScript", "Go", "PostgreSQL", "MongoDB", "Observability", "RAG"]
     },
     {
       id: "moduo",
@@ -1634,7 +1655,7 @@ window.SITE = {
       institution: "GitHub · Manuelma4",
       title: { es: "Proyectos personales", en: "Personal projects", fr: "Projets personnels" },
       icon: "github",
-      open: true,
+      open: false,
       description: {
         es: "Proyectos que desarrollo por mi cuenta: plataformas de datos, IA aplicada, finanzas y seguridad. Reutilizan los patrones que aplico en el trabajo: capas medallion, contratos versionados, evaluación de la IA y seguridad desde el diseño.",
         en: "Projects I build on my own: data platforms, applied AI, finance and security. They reuse the patterns I apply at work: medallion layers, versioned contracts, AI evaluation and security by design.",
@@ -1678,47 +1699,6 @@ window.SITE = {
               tags: ["Python", "FastAPI", "DuckDB", "DuckLake", "Dagster", "Kafka", "Go", "Next.js", "Kubernetes", "MCP", "Econometrics"],
               links: [
                 { href: "https://github.com/Manuelma4/eu-disclosure-atlas", label: { es: "Código en GitHub", en: "Code on GitHub", fr: "Code sur GitHub" } }
-              ]
-            },
-            {
-              id: "mayarosero-investments",
-              area: "software",
-              level: "featured",
-              kind: { es: "Proyecto personal · open source", en: "Personal project · open source", fr: "Projet personnel · open source" },
-              title: "MAYAROSERO Investments",
-              dateLabel: "2026",
-              intro: {
-                es: "Plataforma de inversión y alertas para acciones, índices y cripto: selecciones del S&P 500, planes de cartera según el riesgo, alertas de precio y de resultados, screener y backtests walk-forward honestos.",
-                en: "An investing and alerts platform for stocks, indices and crypto: S&P 500 picks, risk-matched portfolio plans, price and earnings alerts, a screener and honest walk-forward backtests.",
-                fr: "Plateforme d'investissement et d'alertes pour actions, indices et crypto : sélections du S&P 500, plans de portefeuille selon le risque, alertes de prix et de résultats, screener et backtests walk-forward honnêtes."
-              },
-              stats: [
-                { num: "~520", label: { es: "Acciones en el universo", en: "Stocks in the universe", fr: "Actions dans l'univers" } },
-                { num: "~30", label: { es: "Variables del modelo", en: "Model features", fr: "Variables du modèle" } },
-                { num: "1%", label: { es: "Riesgo máx. por operación", en: "Max risk per trade", fr: "Risque max. par trade" } }
-              ],
-              bullets: {
-                es: [
-                  "Motor en Python expuesto con FastAPI (REST y WebSocket), SQLite para el historial de eventos y una interfaz React y TypeScript instalable en el móvil; alertas en la app, por correo y por WhatsApp.",
-                  "Validación honesta: un modelo de gradient boosting validado walk-forward con purga frente a baselines ingenuos, backtests sin look-ahead y órdenes que pasan por una sola ruta de servidor con límites de riesgo, confirmación de un solo uso y kill switch."
-                ],
-                en: [
-                  "A Python engine served through FastAPI (REST and WebSocket), SQLite for the event history and a React and TypeScript interface installable on phones; alerts in the app, by e-mail and on WhatsApp.",
-                  "Honest validation: a gradient-boosting model validated walk-forward with a purge gap against naive baselines, look-ahead-free backtests, and orders that go through one server-side path with risk limits, a single-use confirmation and a kill switch."
-                ],
-                fr: [
-                  "Un moteur Python exposé via FastAPI (REST et WebSocket), SQLite pour l'historique des événements et une interface React et TypeScript installable sur mobile ; alertes dans l'application, par e-mail et sur WhatsApp.",
-                  "Validation honnête : un modèle de gradient boosting validé en walk-forward avec purge face à des baselines naïves, des backtests sans look-ahead et des ordres qui passent par une seule route serveur avec limites de risque, confirmation à usage unique et kill switch."
-                ]
-              },
-              note: {
-                es: "Herramienta de investigación, no asesoramiento financiero; por defecto no envía órdenes reales.",
-                en: "A research tool, not financial advice; by default it places no real orders.",
-                fr: "Outil de recherche, pas un conseil financier ; par défaut, aucun ordre réel n'est passé."
-              },
-              tags: ["Python", "FastAPI", "WebSocket", "React", "TypeScript", "SQLite", "Gradient Boosting", "Backtesting", "Docker", "Playwright"],
-              links: [
-                { href: "https://github.com/Manuelma4/MAYAROSERO-Investments", label: { es: "Código en GitHub", en: "Code on GitHub", fr: "Code sur GitHub" } }
               ]
             }
           ]
@@ -2453,7 +2433,8 @@ window.SITE = {
     {
       icon: "code",
       name: { es: "Lenguajes de programación", en: "Programming Languages", fr: "Langages de programmation" },
-      items: ["Python", "TypeScript", "JavaScript", "SQL", "Go", "Bash", "Java", "Scala", "C#", "C", "C++", "Rust", "R"]
+      items: ["Python", "TypeScript", "JavaScript", "SQL", "Go", "Bash", "Java", "C"],
+      familiar: ["Scala", "C#", "C++", "Rust", "R"]
     },
     {
       icon: "server",
@@ -2463,12 +2444,14 @@ window.SITE = {
     {
       icon: "layers",
       name: { es: "Ingeniería de datos", en: "Data Engineering", fr: "Data engineering" },
-      items: ["Databricks Lakehouse", "Delta Lake", "Lakeflow", "Databricks Workflows", "PySpark", "Spark Streaming", "Apache Kafka", "RabbitMQ", "Hue", "ETL", "Medallion Architecture", "Pandas", "NumPy"]
+      items: ["Databricks Lakehouse", "Delta Lake", "Lakeflow", "Databricks Workflows", "PySpark", "Apache Kafka", "RabbitMQ", "ETL", "Medallion Architecture", "Pandas", "NumPy"],
+      familiar: ["Spark Streaming", "Hue"]
     },
     {
       icon: "brain",
       name: { es: "IA y machine learning", en: "AI & Machine Learning", fr: "IA et machine learning" },
-      items: ["RAG", "AI Agents", "Model Context Protocol (MCP)", "Claude", "Claude Code", "Azure OpenAI Service", "Azure AI Search", "Ollama", "ChromaDB", "RAG Evaluation", "Hybrid Retrieval", "Qdrant", "PyTorch", "TensorFlow", "Scikit-learn"]
+      items: ["RAG", "AI Agents", "Model Context Protocol (MCP)", "Claude", "Claude Code", "Azure OpenAI Service", "Azure AI Search", "Ollama", "ChromaDB", "RAG Evaluation", "Hybrid Retrieval", "PyTorch", "Scikit-learn"],
+      familiar: ["Qdrant", "TensorFlow"]
     },
     {
       icon: "database",
@@ -2483,12 +2466,14 @@ window.SITE = {
     {
       icon: "wrench",
       name: { es: "DevOps y herramientas", en: "DevOps & Tools", fr: "DevOps et outils" },
-      items: ["Docker", "Docker Compose", "Kubernetes", "CI/CD", "GitHub Actions", "Git", "Linux", "systemd", "Uptime Kuma", "Playwright", "pytest", "Virtualization", "Apache Tika", "Selenium", "JMeter", "Fuzzing"]
+      items: ["Docker", "Docker Compose", "Kubernetes", "CI/CD", "GitHub Actions", "Git", "Linux", "systemd", "Uptime Kuma", "Playwright", "pytest", "Apache Tika", "JMeter"],
+      familiar: ["Virtualization", "Selenium", "Fuzzing"]
     },
     {
       icon: "chart",
       name: { es: "BI y visualización", en: "BI & Visualization", fr: "BI et visualisation" },
-      items: ["Power BI", "Tableau", "Azure Synapse Analytics"]
+      items: ["Power BI", "Tableau"],
+      familiar: ["Azure Synapse Analytics"]
     },
     {
       icon: "users",

@@ -10,6 +10,8 @@
   var SITE = window.SITE;
   var LANGS = ["es", "en", "fr"];
   var STAGGER_MAX = 8; // clamp per-card entrance delay for long grids/lists
+  var TL_BULLETS = 4;  // timeline cards show this many bullets before "Show more"
+  var TL_TAGS = 8;     // ...and this many tags
   var MONTHS = {
     es: ["ene.", "feb.", "mar.", "abr.", "may.", "jun.", "jul.", "ago.", "sept.", "oct.", "nov.", "dic."],
     en: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
@@ -211,12 +213,14 @@
     var labels = d.edges.map(function (e, i) {
       return e.label ? '<span class="dg-edge-label' + (e.kind ? " is-" + attrText(e.kind) : "") + '" data-edge="' + i + '">' + L(e.label) + "</span>" : "";
     }).join("");
-    var head = (d.style || techs.length)
-      ? '<div class="dg-head">' +
-          (d.style ? '<span class="dg-style">' + icon(d.styleIcon || "layers", 13) + "<span>" + L(d.style) + "</span></span>" : "") +
+    var head =
+      '<div class="dg-head">' +
+        (d.style ? '<span class="dg-style">' + icon(d.styleIcon || "layers", 13) + "<span>" + L(d.style) + "</span></span>" : "") +
+        '<span class="dg-head-end">' +
           (techs.length ? '<span class="dg-techs">' + techs.map(techChip).join("") + "</span>" : "") +
-        "</div>"
-      : "";
+          '<button type="button" class="dg-zoom" data-zoom>' + icon("maximize", 14) + "<span>" + t("dg_zoom") + "</span></button>" +
+        "</span>" +
+      "</div>";
     var pipeline = (d.pipeline && d.pipeline.length)
       ? '<div class="dg-pipeline"><span class="dg-pipeline-title">' + icon("gitBranch", 13) + t("work_cicd") + "</span><ol>" +
           d.pipeline.map(function (p) {
@@ -251,19 +255,34 @@
   function renderWork() {
     var wrap = document.getElementById("workList");
     if (!wrap) return;
+    // Keep each case's open/closed state across re-renders (language switch);
+    // on first render only the first case is open.
+    var hasRendered = wrap.dataset.rendered === "true";
+    var openIds = Array.prototype.map.call(wrap.querySelectorAll(".work-item[open]"), function (d) { return d.id; });
     wrap.innerHTML = (SITE.work || []).map(function (w, i) {
       var points = (w.points && w.points[state.lang] ? w.points[state.lang] : []).map(function (p) { return "<li>" + p + "</li>"; }).join("");
       var stack = (w.stack || []).map(function (s) { return '<span class="tag">' + s + "</span>"; }).join("");
       var num = (i + 1 < 10 ? "0" : "") + (i + 1);
       var qualities = qualitiesHtml(w.qualities);
+      var domId = "work-" + w.id;
+      var isOpen = hasRendered ? openIds.indexOf(domId) !== -1 : i === 0;
       return (
-        '<article class="work-item stagger-item" id="work-' + attrText(w.id) + '" style="--i:' + Math.min(i, STAGGER_MAX) + '">' +
-          '<header class="work-head">' +
-            '<div class="work-meta"><span class="work-num">' + num + "</span><span>" + L(w.org) + "</span><span>" + w.year + "</span>" +
-              '<span class="work-kind work-kind-' + attrText(w.kind) + '">' + t("work_kind_" + w.kind) + "</span></div>" +
-            "<h3>" + L(w.title) + "</h3>" +
-            '<p class="work-tagline">' + L(w.tagline) + "</p>" +
-          "</header>" +
+        '<details class="work-item stagger-item" id="' + attrText(domId) + '" style="--i:' + Math.min(i, STAGGER_MAX) + '"' + (isOpen ? " open" : "") + ">" +
+          '<summary class="work-head">' +
+            '<span class="work-num" aria-hidden="true">' + num + "</span>" +
+            '<span class="work-head-copy">' +
+              "<h3>" + L(w.title) + "</h3>" +
+              '<span class="work-tagline">' + L(w.tagline) + "</span>" +
+            "</span>" +
+            '<span class="work-head-meta">' +
+              '<span class="work-kind work-kind-' + attrText(w.kind) + '">' + t("work_kind_" + w.kind) + "</span>" +
+              '<span class="work-org">' + L(w.org) + " · " + w.year + "</span>" +
+            "</span>" +
+            '<span class="work-chevron" aria-hidden="true"></span>' +
+            '<span class="visually-hidden work-sr-show">' + t("work_show") + "</span>" +
+            '<span class="visually-hidden work-sr-hide">' + t("work_hide") + "</span>" +
+          "</summary>" +
+          '<div class="work-panel">' +
           '<div class="work-body">' +
             '<div class="work-copy">' +
               '<p class="work-summary">' + L(w.summary) + "</p>" +
@@ -275,10 +294,87 @@
             "</aside>" +
           "</div>" +
           '<div class="work-figure">' + diagramHtml(w.diagram, i + 1) + "</div>" +
-        "</article>"
+          "</div>" +
+        "</details>"
       );
     }).join("");
+    wrap.dataset.rendered = "true";
+    renderWorkToolbar();
     observeDiagrams();
+  }
+
+  /* "Expand all / Collapse all" for the case studies. */
+  function renderWorkToolbar() {
+    var bar = document.getElementById("workToolbar");
+    var items = document.querySelectorAll("#workList .work-item");
+    if (!bar || !items.length) return;
+    var allOpen = Array.prototype.every.call(items, function (d) { return d.open; });
+    var openCount = Array.prototype.filter.call(items, function (d) { return d.open; }).length;
+    bar.innerHTML =
+      '<span class="work-count">' + t("work_count").replace("{n}", items.length) +
+        '<span class="work-count-open">' + t(openCount === 1 ? "work_open_count_1" : "work_open_count").replace("{n}", openCount) + "</span></span>" +
+      '<button type="button" class="work-toggle-all" aria-controls="workList" data-expand="' + (allOpen ? "0" : "1") + '">' +
+        t(allOpen ? "work_collapse_all" : "work_expand_all") +
+      "</button>";
+  }
+
+  function setAllWork(open) {
+    document.querySelectorAll("#workList .work-item").forEach(function (d) { d.open = open; });
+    renderWorkToolbar();
+  }
+
+  /* Enlarged diagram: a copy of the figure in a modal dialog, drawn at a width
+     where it never transposes, and scrollable on small screens. */
+  function openDiagramZoom(fig) {
+    var dialog = document.getElementById("dgDialog");
+    var body = document.getElementById("dgDialogBody");
+    var article = fig.closest(".work-item");
+    if (!dialog || !body || !article || !dialog.showModal) return;
+    var workId = article.id.replace(/^work-/, "");
+    var spec = null;
+    (SITE.work || []).forEach(function (w) { if (w.id === workId) spec = w; });
+    if (!spec) return;
+    var clone = fig.cloneNode(true);
+    delete clone.dataset.uid;
+    clone.dataset.work = workId;
+    clone.classList.remove("is-transposed");
+    var zoomBtn = clone.querySelector(".dg-zoom");
+    if (zoomBtn) zoomBtn.remove();
+    clone.style.minWidth = (spec.diagram.cols * 200) + "px";
+    body.innerHTML = "";
+    body.appendChild(clone);
+    document.getElementById("dgDialogTitle").textContent = L(spec.title);
+    document.getElementById("dgDialogHint").textContent = t("dg_zoom_hint");
+    var closeBtn = document.getElementById("dgDialogClose");
+    closeBtn.setAttribute("aria-label", t("dg_close"));
+    dialog.showModal();
+    document.documentElement.classList.add("has-palette");
+    routeDiagram(clone);
+    body.scrollLeft = 0;
+  }
+
+  function initDiagramZoom() {
+    var dialog = document.getElementById("dgDialog");
+    if (!dialog) return;
+    document.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest("[data-zoom]");
+      if (btn) openDiagramZoom(btn.closest(".dg"));
+    });
+    document.getElementById("dgDialogClose").addEventListener("click", function () { dialog.close(); });
+    // A click on the backdrop lands on the <dialog> element itself.
+    dialog.addEventListener("click", function (e) { if (e.target === dialog) dialog.close(); });
+    dialog.addEventListener("close", function () {
+      document.documentElement.classList.remove("has-palette");
+      document.getElementById("dgDialogBody").innerHTML = "";
+    });
+  }
+
+  /* Open the case a deep link (#work-…) points to before scrolling to it. */
+  function openWorkFor(hash) {
+    if (!hash || hash.indexOf("#work-") !== 0) return;
+    var target = null;
+    try { target = document.querySelector(hash); } catch (e) { return; }
+    if (target && target.tagName === "DETAILS") target.open = true;
   }
 
   /* Diagram wiring: nodes are laid out by CSS grid; connectors are measured
@@ -344,8 +440,9 @@
   function routeDiagram(fig) {
     if (!fig) return;
     var article = fig.closest(".work-item");
+    var workId = fig.dataset.work || (article ? article.id.replace(/^work-/, "") : "");
     var spec = null;
-    (SITE.work || []).forEach(function (w) { if (article && article.id === "work-" + w.id) spec = w.diagram; });
+    (SITE.work || []).forEach(function (w) { if (w.id === workId) spec = w.diagram; });
     if (!spec) return;
 
     if (!fig.dataset.uid) fig.dataset.uid = String(Math.random()).slice(2, 8);
@@ -450,8 +547,22 @@
     items.forEach(function (item, i) {
       var wrapper = el("div", "tl-item stagger-item" + (item.ongoing ? " is-current" : ""));
       wrapper.style.setProperty("--i", Math.min(i, STAGGER_MAX));
-      var bullets = item.bullets[state.lang].map(function (b) { return "<li>" + b + "</li>"; }).join("");
-      var tags = (item.tags || []).map(function (tg) { return '<span class="tag">' + tg + "</span>"; }).join("");
+      // Long roles show their strongest points first; the rest open on demand.
+      var list = item.bullets[state.lang];
+      var tagList = item.tags || [];
+      var hiddenBullets = Math.max(0, list.length - TL_BULLETS);
+      var hiddenTags = Math.max(0, tagList.length - TL_TAGS);
+      var collapsible = hiddenBullets > 0;
+      var bullets = list.map(function (b, k) { return "<li" + (collapsible && k >= TL_BULLETS ? ' class="tl-extra"' : "") + ">" + b + "</li>"; }).join("");
+      var tags = tagList.map(function (tg, k) { return '<span class="tag' + (collapsible && k >= TL_TAGS ? " tl-extra" : "") + '">' + tg + "</span>"; }).join("") +
+        (collapsible && hiddenTags ? '<span class="tag tag-more tl-compact">+' + hiddenTags + "</span>" : "");
+      var moreBtn = collapsible
+        ? '<button type="button" class="tl-more" aria-expanded="false">' +
+            '<span class="tl-compact">' + t("tl_more").replace("{n}", hiddenBullets) + "</span>" +
+            '<span class="tl-full">' + t("tl_less") + "</span>" +
+            '<span class="tl-more-chevron" aria-hidden="true"></span>' +
+          "</button>"
+        : "";
       var placeLine = item.place ? L(item.place) : "";
 
       wrapper.innerHTML =
@@ -466,7 +577,9 @@
           (placeLine ? '<div class="tl-place">' + placeLine + "</div>" : "") +
           '<ul class="tl-bullets">' + bullets + "</ul>" +
           (tags ? '<div class="tl-tags">' + tags + "</div>" : "") +
+          moreBtn +
         "</div>";
+      if (collapsible) wrapper.querySelector(".tl-card").classList.add("is-collapsible");
       wrap.appendChild(wrapper);
     });
   }
@@ -607,9 +720,13 @@
       card.setAttribute("data-c", idx % 5);
       card.style.setProperty("--i", Math.min(idx, STAGGER_MAX));
       var tags = s.items.map(function (i) { return '<span class="tag">' + i + "</span>"; }).join("");
+      var familiar = (s.familiar || []).length
+        ? '<div class="skill-familiar"><span class="skill-familiar-label">' + t("skills_familiar") + "</span>" +
+            '<span class="skill-familiar-list">' + s.familiar.join(" · ") + "</span></div>"
+        : "";
       card.innerHTML =
         '<div class="skill-card-head"><div class="ic">' + icon(s.icon, 18) + "</div><h3>" + L(s.name) + "</h3></div>" +
-        '<div class="skill-tags">' + tags + "</div>";
+        '<div class="skill-tags">' + tags + "</div>" + familiar;
       wrap.appendChild(card);
     });
     if (SITE.skills.length % 2 === 1) {
@@ -817,6 +934,8 @@
     safe("theme", syncThemeToggle);
     safe("activeNav", updateActiveNav);
     scanReveal();
+    // The prerendered English copy may be hidden until this first render (see index.html).
+    document.documentElement.classList.remove("i18n-pending");
   }
 
   /* ---------------- Language ---------------- */
@@ -1019,15 +1138,32 @@
     var navbar = document.getElementById("navbar");
     var backTop = document.getElementById("backTop");
     var ticking = false;
+    var heroPhoto = document.querySelector(".hero-photo");
+    var brandMark = document.querySelector(".brand-mark");
+    // The navbar photo appears only once the hero photo has scrolled under the
+    // navbar, so the page never shows the same face twice. Reduced motion: no
+    // fade or scale, just shown or hidden.
+    function updateBrandMark() {
+      if (!heroPhoto || !brandMark) return;
+      var rect = heroPhoto.getBoundingClientRect();
+      var progress = (navbar.offsetHeight - rect.bottom) / (rect.height * 0.6);
+      progress = Math.max(0, Math.min(1, progress));
+      if (reducedMotion()) progress = progress > 0.5 ? 1 : 0;
+      brandMark.style.opacity = progress;
+      brandMark.style.transform = reducedMotion() ? "" : "scale(" + (0.8 + 0.2 * progress) + ")";
+    }
     function onFrame() {
       ticking = false;
+      updateBrandMark();
       navbar.classList.toggle("is-scrolled", window.scrollY > 8);
       if (backTop) backTop.classList.toggle("is-visible", window.scrollY > 700);
       updateActiveNav();
     }
-    window.addEventListener("scroll", function () {
+    function schedule() {
       if (!ticking) { ticking = true; window.requestAnimationFrame(onFrame); }
-    }, { passive: true });
+    }
+    window.addEventListener("scroll", schedule, { passive: true });
+    window.addEventListener("resize", schedule, { passive: true });
     onFrame();
   }
 
@@ -1091,6 +1227,7 @@
   function scrollToTarget(hash) {
     var target = document.querySelector(hash);
     if (!target) return;
+    openWorkFor(hash);
     target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
     if (window.history && history.pushState) history.pushState(null, "", hash);
   }
@@ -1145,6 +1282,51 @@
     var copyBtn = document.getElementById("copyEmailBtn");
     if (copyBtn) copyBtn.addEventListener("click", function () { copyEmail(copyBtn); });
 
+    var workToolbar = document.getElementById("workToolbar");
+    if (workToolbar) workToolbar.addEventListener("click", function (e) {
+      var btn = e.target.closest && e.target.closest(".work-toggle-all");
+      if (btn) setAllWork(btn.getAttribute("data-expand") === "1");
+    });
+    var workList = document.getElementById("workList");
+    // `toggle` does not bubble: listen in the capture phase. A diagram drawn
+    // while its case was closed has no size, so re-route it when it opens.
+    if (workList) workList.addEventListener("toggle", function (e) {
+      if (!e.target.classList || !e.target.classList.contains("work-item")) return;
+      if (e.target.open) routeDiagram(e.target.querySelector(".dg"));
+      renderWorkToolbar();
+    }, true);
+    // "Show more / Show less" on long timeline cards.
+    document.addEventListener("click", function (e) {
+      var more = e.target.closest && e.target.closest(".tl-more");
+      if (!more) return;
+      var card = more.closest(".tl-card");
+      var expanded = !card.classList.contains("is-expanded");
+      card.classList.toggle("is-expanded", expanded);
+      more.setAttribute("aria-expanded", expanded ? "true" : "false");
+    });
+    initDiagramZoom();
+
+    // Printing / "Save as PDF" shows every case, then restores what was open.
+    var openBeforePrint = null;
+    window.addEventListener("beforeprint", function () {
+      finishEntrances();
+      var items = document.querySelectorAll("#workList .work-item");
+      // Keep the first snapshot if beforeprint fires twice before afterprint.
+      if (!openBeforePrint) openBeforePrint = Array.prototype.map.call(items, function (d) { return d.open; });
+      setAllWork(true);
+      // Draw the wires at the fixed width the print stylesheet scales down.
+      document.documentElement.classList.add("is-printing");
+      document.querySelectorAll(".dg").forEach(routeDiagram);
+    });
+    window.addEventListener("afterprint", function () {
+      document.documentElement.classList.remove("is-printing");
+      document.querySelectorAll(".dg").forEach(routeDiagram);
+      if (!openBeforePrint) return;
+      document.querySelectorAll("#workList .work-item").forEach(function (d, i) { d.open = !!openBeforePrint[i]; });
+      openBeforePrint = null;
+      renderWorkToolbar();
+    });
+
     initMobileNav();
     initScrollEffects();
     initAnchorScroll();
@@ -1156,6 +1338,7 @@
     if (window.location.hash.length > 1) {
       var deepLink = null;
       try { deepLink = document.querySelector(window.location.hash); } catch (e) { /* not a selector */ }
+      openWorkFor(window.location.hash);
       if (deepLink) deepLink.scrollIntoView();
     }
 
