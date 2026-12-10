@@ -1140,9 +1140,10 @@
     if (!navSections.length) cacheNavSections();
     var scrollPos = window.scrollY + 140;
     var current = null;
-    navSections.forEach(function (p) { if (p.section.offsetTop <= scrollPos) current = p.link; });
+    var closed = document.documentElement.classList.contains("desk-closed") && !navSections[0].section.offsetParent;
+    if (!closed) navSections.forEach(function (p) { if (p.section.offsetTop <= scrollPos) current = p.link; });
     // At the very bottom the last section may be too short to reach the line above.
-    if (navSections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = navSections[navSections.length - 1].link;
+    if (!closed && navSections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = navSections[navSections.length - 1].link;
     navSections.forEach(function (p) {
       var active = p.link === current;
       p.link.classList.toggle("is-active", active);
@@ -1370,6 +1371,8 @@
   function scrollToTarget(hash) {
     var target = document.querySelector(hash);
     if (!target) return;
+    // The profile window may be closed (desktop.js): every way into a section reopens it.
+    if (window.deskOpenProfile) window.deskOpenProfile();
     openWorkFor(hash);
     target.scrollIntoView({ behavior: reducedMotion() ? "auto" : "smooth" });
     if (window.history && history.pushState) history.pushState(null, "", hash);

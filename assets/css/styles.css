@@ -992,18 +992,22 @@ section[id] { scroll-margin-top: 72px; }
 /* ---- Window chrome ---------------------------------------------------------------
    On wide screens the page sits in one terminal window on a plain desktop: the top
    bar stays the window manager's bar, the window has a title bar and a status line.
-   Below 1100px there is no frame and both bars are hidden. */
+   Below 1200px there is no frame and both bars are hidden. */
 :root { --desk: #e2dfd3; --desk-dot: #cfccbe; }
 :root[data-theme="dark"] { --desk: #07090b; --desk-dot: #151c20; }
 .term-bar, .term-status { display: none; }
-@media screen and (min-width: 1100px) {
+@media screen and (min-width: 1200px) {
   body { background-color: var(--desk); background-image: radial-gradient(var(--desk-dot) 1px, transparent 1px); background-size: 22px 22px; }
   .navbar { background: color-mix(in srgb, var(--desk) 90%, transparent); }
   .term { width: min(1280px, calc(100% - 48px)); margin: 80px auto 28px; background: var(--page); border-radius: var(--radius-l); box-shadow: 0 0 0 1px var(--border-strong), 0 28px 60px -32px rgba(0, 0, 0, .55); overflow: clip; }
-  .term-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 56px; z-index: 40; height: 34px; padding: 0 8px 0 16px; background: var(--surface-2); box-shadow: 0 1px 0 var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
+  .term-bar { display: flex; align-items: center; justify-content: space-between; gap: 16px; position: sticky; top: 56px; z-index: 40; height: 40px; padding: 0 0 0 16px; background: var(--surface-2); box-shadow: 0 1px 0 var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); }
   .term-bar-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .term-bar-btns { display: flex; gap: 2px; flex-shrink: 0; }
-  .term-bar-btns i { position: relative; width: 26px; height: 22px; border-radius: var(--radius-s); }
+  .term-bar-btns { display: none; flex-shrink: 0; }
+  .desk-on .term-bar-btns { display: flex; }
+  .tb { display: grid; place-items: center; width: 40px; height: 40px; border: 0; background: none; color: inherit; cursor: pointer; transition: background-color var(--dur-quick) ease, color var(--dur-quick) ease; }
+  .tb:hover, .tb:focus-visible { background: var(--border); color: var(--ink); }
+  #termClose:hover, #termClose:focus-visible, .win-close:hover, .win-close:focus-visible { background: #b8443a; color: #fff; }
+  .tb i { position: relative; width: 26px; height: 22px; }
   .term-bar-btns i::before, .term-bar-btns i::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; }
   .tb-min::before { width: 9px; height: 1.5px; transform: translate(-50%, 3px); }
   .tb-max::before { width: 8px; height: 8px; background: none !important; border: 1.5px solid currentColor; transform: translate(-50%, -50%); }
@@ -1014,10 +1018,43 @@ section[id] { scroll-margin-top: 72px; }
   .ts-right { margin-left: auto; display: flex; gap: 14px; }
   .ts-right span + span::before { content: "│"; margin-right: 14px; opacity: .5; }
   .hero { padding-top: 34px; }
-  section[id] { scroll-margin-top: 106px; }
+  section[id] { scroll-margin-top: 112px; }
   .site-footer { margin-top: 0; }
   .back-top { bottom: 62px; }
 }
+
+/* ---- Desktop -----------------------------------------------------------------------
+   Added by desktop.js (class .desk-on) on wide screens: a wallpaper, a dock on the
+   left, and window controls. Closing the profile window (.desk-closed) only hides it
+   here, inside the wide-screen query: on small screens and in print it always shows. */
+.wallpaper, .dock, .desk-idle { display: none; }
+@keyframes win-in { from { opacity: 0; } }
+@media screen and (min-width: 1200px) {
+  .desk-on body { background-image: none; }
+  .desk-on .wallpaper { display: block; position: fixed; inset: 0; z-index: -1; background: var(--desk) url("../img/wallpaper-ridges-light.svg") center / cover no-repeat; }
+  :root[data-theme="dark"].desk-on .wallpaper { background-image: url("../img/wallpaper-ridges-dark.svg"); }
+  .desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-light.svg"); }
+  :root[data-theme="dark"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-dark.svg"); }
+  .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
+  .desk-on .dock { display: flex; flex-direction: column; align-items: center; gap: 6px; position: fixed; left: 0; top: 56px; bottom: 0; width: 64px; padding: 12px 0; z-index: 60; background: color-mix(in srgb, var(--desk) 62%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 1px 0 0 var(--border); }
+  .dock-item { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--ink-2); cursor: pointer; transition: background-color var(--dur-quick) ease, color var(--dur-quick) ease, transform var(--dur-quick) ease; }
+  .dock-item:hover, .dock-item:focus-visible { background: var(--surface-2); color: var(--ink); }
+  .dock-item:active { transform: scale(.96); }
+  .dock-item.is-running::before { content: ""; position: absolute; left: -6px; top: 50%; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: var(--primary); }
+  .dock-end { margin-top: auto; }
+  .dock-tip { position: absolute; left: 58px; top: 50%; transform: translateY(-50%); padding: 4px 9px; border-radius: var(--radius-s); background: var(--ink); color: var(--page); font-family: var(--font-mono); font-size: 12px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) ease; }
+  .dock-item:hover .dock-tip, .dock-item:focus-visible .dock-tip { opacity: 1; }
+  .desk-on .term { width: min(1280px, calc(100% - 112px)); margin-left: calc(64px + max(24px, (100% - 64px - 1280px) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
+  .desk-on.desk-max .term { width: calc(100% - 64px); margin: 56px 0 0 64px; border-radius: 0; box-shadow: none; }
+  .desk-on.desk-closed .term, .desk-on.desk-closed .back-top { display: none; }
+  .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 64px; text-align: center; animation: win-in var(--dur-base) ease-out; }
+  .desk-clock { font-family: var(--font-mono); font-size: clamp(64px, 9vw, 124px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .desk-date { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); }
+  .desk-note { margin: 22px 0 8px; font-family: var(--font-mono); font-size: 13.5px; color: var(--ink-2); }
+  .desk-note .ps { color: var(--primary); font-weight: 600; }
+  .desk-note .ps b { color: var(--muted); font-weight: 500; }
+}
+@media (prefers-reduced-motion: reduce) { .desk-on .term, .desk-on.desk-closed .desk-idle { animation: none; } }
 
 /* ---- Print / "Save as PDF" ------------------------------------------------------
    Before printing, app.js adds .is-printing: diagrams are re-drawn at a fixed

@@ -98,7 +98,7 @@
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=30">
+<link rel="stylesheet" href="assets/css/styles.css?v=31">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
@@ -147,11 +147,29 @@
   </div>
 </noscript>
 
+<!-- Desktop (wide screens, with JavaScript): wallpaper, dock and the idle screen shown while the profile window is closed. -->
+<div class="wallpaper" aria-hidden="true"></div>
+<nav class="dock" id="dock" data-i18n-aria="desk_dock" aria-label="Applications">
+  <button type="button" class="dock-item is-running" id="dockProfile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#fileText"></use></svg><span class="dock-tip" data-i18n="desk_profile">profile.md</span></button>
+  <a class="dock-item" id="dockCv" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg><span class="dock-tip" data-i18n="desk_cv">CV.pdf</span></a>
+  <button type="button" class="dock-item dock-end" id="dockWallpaper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#layers"></use></svg><span class="dock-tip" data-i18n="desk_wallpaper">Change wallpaper</span></button>
+</nav>
+<div class="desk-idle" id="deskIdle">
+  <p class="desk-clock" id="deskClock" aria-hidden="true"></p>
+  <p class="desk-date" id="deskDate" aria-hidden="true"></p>
+  <p class="desk-note"><span class="ps">manuel@SWE<b>:~$</b></span> <span data-i18n="desk_idle">profile.md is closed.</span></p>
+  <button type="button" class="btn btn-primary" id="deskReopen" data-i18n="desk_reopen">Open profile.md</button>
+</div>
+
 <!-- The page is one terminal window: title bar on top, status line at the bottom (wide screens only). -->
 <div class="term" id="term">
-<div class="term-bar" aria-hidden="true">
-  <span class="term-bar-title" id="termTitle">manuel@SWE: ~</span>
-  <span class="term-bar-btns"><i class="tb-min"></i><i class="tb-max"></i><i class="tb-close"></i></span>
+<div class="term-bar">
+  <span class="term-bar-title" id="termTitle" aria-hidden="true">manuel@SWE: ~</span>
+  <span class="term-bar-btns">
+    <button type="button" class="tb" id="termMin" data-i18n-aria="desk_min" aria-label="Minimize"><i class="tb-min"></i></button>
+    <button type="button" class="tb" id="termMax" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button>
+    <button type="button" class="tb" id="termClose" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button>
+  </span>
 </div>
 
 <main id="main">
@@ -374,8 +392,9 @@
   </div>
 </div>
 
-<script src="assets/js/content.js?v=38" defer></script>
+<script src="assets/js/content.js?v=39" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
-<script src="assets/js/app.js?v=30" defer></script>
+<script src="assets/js/app.js?v=31" defer></script>
+<script src="assets/js/desktop.js?v=1" defer></script>
 </body>
 </html>
