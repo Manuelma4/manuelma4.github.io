@@ -963,6 +963,7 @@
       });
       renderAll();
       rerendering = false;
+      updateTermChrome();
     }
     if (document.startViewTransition && !reducedMotion()) document.startViewTransition(apply);
     else apply();
@@ -1149,6 +1150,25 @@
     });
   }
 
+  /* Window chrome (wide screens): the title bar shows the command of the section
+     on screen, the status line its number, the language and the scroll position. */
+  function updateTermChrome() {
+    var title = document.getElementById("termTitle");
+    if (!title || !title.offsetParent) return;
+    var secs = document.querySelectorAll("#main > section[id]");
+    if (!secs.length) return;
+    var idx = 0;
+    for (var i = 0; i < secs.length; i++) { if (secs[i].getBoundingClientRect().top <= 160) idx = i; }
+    var max = document.documentElement.scrollHeight - window.innerHeight;
+    if (max > 0 && window.scrollY >= max - 4) idx = secs.length - 1;
+    var id = secs[idx].id;
+    var set = function (nodeId, text) { var n = document.getElementById(nodeId); if (n && n.textContent !== text) n.textContent = text; };
+    set("termTitle", "manuel@SWE: ~ — " + t("cmd_" + id));
+    set("termWin", idx + ":" + id + "*");
+    set("termLang", state.lang.toUpperCase());
+    set("termPos", max <= 0 || window.scrollY < 8 ? "top" : window.scrollY >= max - 4 ? "bot" : Math.round(window.scrollY / max * 100) + "%");
+  }
+
   function initScrollEffects() {
     var navbar = document.getElementById("navbar");
     var backTop = document.getElementById("backTop");
@@ -1173,6 +1193,7 @@
       navbar.classList.toggle("is-scrolled", window.scrollY > 8);
       if (backTop) backTop.classList.toggle("is-visible", window.scrollY > 700);
       updateActiveNav();
+      updateTermChrome();
     }
     function schedule() {
       if (!ticking) { ticking = true; window.requestAnimationFrame(onFrame); }
