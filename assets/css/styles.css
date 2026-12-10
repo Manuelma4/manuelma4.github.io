@@ -1029,6 +1029,8 @@ section[id] { scroll-margin-top: 72px; }
    here, inside the wide-screen query: on small screens and in print it always shows. */
 .wallpaper, .dock, .desk-idle { display: none; }
 @keyframes win-in { from { opacity: 0; } }
+@keyframes cp-in { from { opacity: 0; transform: scale(.7); } }
+@keyframes cp-pop { 40% { transform: scale(1.1); } }
 @media screen and (min-width: 1200px) {
   .desk-on body { background-image: none; }
   .desk-on .wallpaper { display: block; position: fixed; inset: 0; z-index: -1; background: var(--desk) url("../img/wallpaper-ridges-light.svg") center / cover no-repeat; }
@@ -1036,25 +1038,27 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-light.svg"); }
   :root[data-theme="dark"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-dark.svg"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
-  .desk-on .dock { display: flex; flex-direction: column; align-items: center; gap: 6px; position: fixed; left: 0; top: 56px; bottom: 0; width: 64px; padding: 12px 0; z-index: 60; background: color-mix(in srgb, var(--desk) 62%, transparent); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); box-shadow: 1px 0 0 var(--border); }
-  .dock-item { position: relative; display: grid; place-items: center; width: 48px; height: 48px; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--ink-2); cursor: pointer; transition: background-color var(--dur-quick) ease, color var(--dur-quick) ease, transform var(--dur-quick) ease; }
-  .dock-item:hover, .dock-item:focus-visible { background: var(--surface-2); color: var(--ink); }
+  /* Desktop icons: a column of objects on the wallpaper, label under each one. */
+  .desk-on .dock { display: flex; flex-direction: column; align-items: center; gap: 10px; position: fixed; left: 0; top: 56px; bottom: 0; width: 104px; padding: 20px 0 16px; z-index: 60; }
+  .dock-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; padding: 8px 4px 6px; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--ink); cursor: pointer; transition: background-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
+  .dk-icon { width: 48px; height: 48px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
+  .dock-item:hover, .dock-item:focus-visible { background: color-mix(in srgb, var(--primary) 16%, transparent); }
   .dock-item:active { transform: scale(.96); }
-  .dock-item.is-running::before { content: ""; position: absolute; left: -6px; top: 50%; width: 3px; height: 16px; margin-top: -8px; border-radius: 2px; background: var(--primary); }
+  .dock-item.is-running { background: color-mix(in srgb, var(--primary) 12%, transparent); }
+  .dock-item.is-running::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: var(--primary); }
   .dock-end { margin-top: auto; }
-  .dock-tip { position: absolute; left: 58px; top: 50%; transform: translateY(-50%); padding: 4px 9px; border-radius: var(--radius-s); background: var(--ink); color: var(--page); font-family: var(--font-mono); font-size: 12px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) ease; }
-  .dock-item:hover .dock-tip, .dock-item:focus-visible .dock-tip { opacity: 1; }
-  .desk-on .term { width: min(var(--term-w, 1280px), calc(100% - 112px)); margin-left: calc(64px + max(24px, (100% - 64px - var(--term-w, 1280px)) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
-  .desk-on.desk-max .term { width: calc(100% - 64px); margin: 56px 0 0 64px; border-radius: 0; box-shadow: none; }
+  .dock-tip { max-width: 100%; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; color: var(--ink); text-shadow: 0 1px 2px var(--desk), 0 0 6px var(--desk); }
+  .desk-on .term { width: min(var(--term-w, 1280px), calc(100% - 136px)); margin-left: calc(104px + max(16px, (100% - 104px - var(--term-w, 1280px)) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
+  .desk-on.desk-max .term { width: calc(100% - 104px); margin: 56px 0 0 104px; border-radius: 0; box-shadow: none; }
   .desk-on.desk-closed .term, .desk-on.desk-closed .back-top { display: none; }
-  .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 64px; text-align: center; animation: win-in var(--dur-base) ease-out; }
+  .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 104px; text-align: center; animation: win-in var(--dur-base) ease-out; }
   .desk-clock { font-family: var(--font-mono); font-size: clamp(64px, 9vw, 124px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
   .desk-date { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); }
   .desk-note { margin: 22px 0 8px; font-family: var(--font-mono); font-size: 13.5px; color: var(--ink-2); }
   .desk-note .ps { color: var(--primary); font-weight: 600; }
   .desk-note .ps b { color: var(--muted); font-weight: 500; }
 }
-.win, .stickers, .term-edge { display: none; }
+.win, .term-edge { display: none; }
 @media screen and (min-width: 1200px) {
   /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
   .desk-on:not(.desk-closed):not(.desk-max) .term-edge { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
@@ -1063,12 +1067,6 @@ section[id] { scroll-margin-top: 72px; }
   .win-edge { position: absolute; top: 40px; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; }
   .win-edge-l { left: 0; } .win-edge-l::after { left: 1px; margin: 0; }
   .win-edge-r { right: 0; } .win-edge-r::after { left: auto; right: 1px; margin: 0; }
-  .desk-on .stickers { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
-  .sticker { position: absolute; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
-  .st-galaxy { right: 3.5%; top: 118px; transform: rotate(9deg); }
-  .st-cule { right: 9%; bottom: 150px; transform: rotate(-7deg); }
-  .st-hunter { left: 92px; bottom: 34%; transform: rotate(-5deg); }
-  .st-flag { left: 30px; bottom: -22px; transform: rotate(-9deg); }
 }
 @media screen and (min-width: 1200px) {
   .desk-on .win:not([hidden]) { display: block; position: fixed; z-index: 70; left: 0; top: 0; width: 392px; background: var(--page); border-radius: var(--radius-l); box-shadow: 0 0 0 1px var(--border-strong), 0 28px 60px -24px rgba(0, 0, 0, .6); overflow: clip; animation: win-in var(--dur-base) ease-out; }
@@ -1076,6 +1074,24 @@ section[id] { scroll-margin-top: 72px; }
   .win-bar.is-dragging { cursor: grabbing; }
   .win-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win-body { padding: 16px 18px 14px; }
+  /* compact.sh */
+  .cp-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; background: var(--surface-2); border-radius: var(--radius-m); touch-action: none; }
+  .cp-board:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  .cp-cell { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-s); background: var(--surface); font-family: var(--font-mono); font-size: clamp(15px, 5.2cqw, 26px); font-weight: 700; color: var(--ink); user-select: none; }
+  .cp-board { container-type: inline-size; }
+  .cp-cell[data-l="1"] { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
+  .cp-cell[data-l="2"] { background: color-mix(in srgb, var(--primary) 28%, var(--surface)); }
+  .cp-cell[data-l="3"] { background: color-mix(in srgb, var(--primary) 44%, var(--surface)); }
+  .cp-cell[data-l="4"] { background: color-mix(in srgb, var(--primary) 62%, var(--surface)); }
+  .cp-cell[data-l="5"] { background: color-mix(in srgb, var(--primary) 82%, var(--surface)); color: var(--primary-ink); }
+  .cp-cell[data-l="6"] { background: var(--primary); color: var(--primary-ink); }
+  .cp-cell[data-l="7"] { background: color-mix(in srgb, var(--accent) 45%, var(--primary)); color: var(--primary-ink); }
+  .cp-cell[data-l="8"] { background: color-mix(in srgb, var(--accent) 75%, var(--primary)); color: var(--page); }
+  .cp-cell[data-l="9"], .cp-cell[data-l="10"] { background: var(--accent); color: var(--page); }
+  .cp-cell[data-l="10"] { box-shadow: 0 0 0 2px var(--ink); }
+  .cp-cell[data-l="x"] { background: transparent; border: 2px dashed #b8443a; color: #b8443a; }
+  .cp-cell.is-new { animation: cp-in var(--dur-base) ease-out; }
+  .cp-cell.is-merged { animation: cp-pop var(--dur-base) ease-out; }
   .game-help { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); margin-bottom: 12px; }
   .game-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 3px; background: var(--surface-2); border-radius: var(--radius-m); }
   .game-tile { aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius-s); background: var(--surface); color: var(--border-strong); cursor: pointer; transition: background-color var(--dur-quick) ease, color var(--dur-base) ease; }
@@ -1091,7 +1107,7 @@ section[id] { scroll-margin-top: 72px; }
   .game-status { min-height: 20px; margin-top: 8px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 600; color: var(--primary); }
   .game-keys { margin-top: 4px; font-family: var(--font-mono); font-size: 11px; line-height: 1.5; color: var(--muted); }
 }
-@media (prefers-reduced-motion: reduce) { .desk-on .term, .desk-on.desk-closed .desk-idle, .desk-on .win:not([hidden]) { animation: none; } .game-tile svg { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .desk-on .term, .desk-on.desk-closed .desk-idle, .desk-on .win:not([hidden]) { animation: none; } .game-tile svg { transition: none; } .cp-cell.is-new, .cp-cell.is-merged { animation: none; } }
 
 /* ---- Print / "Save as PDF" ------------------------------------------------------
    Before printing, app.js adds .is-printing: diagrams are re-drawn at a fixed

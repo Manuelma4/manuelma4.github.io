@@ -77,7 +77,7 @@
     });
     edge.addEventListener("pointermove", function (e) {
       if (!active) return;
-      var centre = 64 + (document.documentElement.clientWidth - 64) / 2;
+      var centre = 104 + (document.documentElement.clientWidth - 104) / 2;
       var width = Math.max(900, Math.round(Math.abs(e.clientX - centre) * 2));
       root.style.setProperty("--term-w", width + "px");
       placeEdges();
@@ -89,6 +89,73 @@
   }
   bindEdge(edgeL); bindEdge(edgeR);
   window.addEventListener("resize", placeEdges);
+
+  /* Small windows (the games): opened from a desktop icon, dragged by the title bar,
+     resized by the side edges, closed by the button or Escape. */
+  var winCount = 0;
+  window.deskWindow = function (win, btn, onOpen) {
+    var bar = win.querySelector(".win-bar"), placed = false, drag = null, slot = winCount++;
+    function place(x, y) {
+      x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(112, x));
+      y = Math.max(64, Math.min(window.innerHeight - win.offsetHeight - 8, y));
+      win.style.left = x + "px"; win.style.top = y + "px";
+    }
+    function front() {
+      Array.prototype.forEach.call(document.querySelectorAll(".win"), function (w) { w.style.zIndex = w === win ? 71 : 70; });
+    }
+    function open() {
+      if (win.hidden) {
+        win.hidden = false;
+        btn.classList.add("is-running");
+        if (!placed) { placed = true; place(window.innerWidth - 56 - (slot + 1) * win.offsetWidth - slot * 16, 104 + slot * 28); }
+        else place(win.offsetLeft, win.offsetTop);
+      }
+      front();
+      if (onOpen) onOpen();
+    }
+    function close() {
+      if (win.hidden) return;
+      win.hidden = true;
+      btn.classList.remove("is-running");
+      btn.focus({ preventScroll: true });
+    }
+    btn.addEventListener("click", function () { if (win.hidden) open(); else close(); });
+    win.querySelector(".win-close").addEventListener("click", close);
+    win.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
+    win.addEventListener("pointerdown", front);
+    window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) place(win.offsetLeft, win.offsetTop); });
+
+    bar.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || (e.target.closest && e.target.closest("button"))) return;
+      drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
+      bar.setPointerCapture(e.pointerId);
+      bar.classList.add("is-dragging");
+    });
+    bar.addEventListener("pointermove", function (e) { if (drag) place(e.clientX - drag.dx, e.clientY - drag.dy); });
+    var drop = function () { drag = null; bar.classList.remove("is-dragging"); };
+    bar.addEventListener("pointerup", drop);
+    bar.addEventListener("pointercancel", drop);
+
+    Array.prototype.forEach.call(win.querySelectorAll(".win-edge"), function (edge) {
+      var from = null;
+      edge.addEventListener("pointerdown", function (e) {
+        if (e.button !== 0) return;
+        from = { x: e.clientX, w: win.offsetWidth, left: win.offsetLeft };
+        edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
+      });
+      edge.addEventListener("pointermove", function (e) {
+        if (!from) return;
+        var delta = e.clientX - from.x, leftEdge = edge.getAttribute("data-edge") === "l";
+        var width = Math.min(640, Math.max(300, from.w + (leftEdge ? -delta : delta)));
+        win.style.width = width + "px";
+        if (leftEdge) win.style.left = (from.left + from.w - width) + "px";
+      });
+      var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); };
+      edge.addEventListener("pointerup", end);
+      edge.addEventListener("pointercancel", end);
+    });
+    return { open: open, close: close };
+  };
 
   /* Idle screen clock: Paris time, date in the page language. */
   function tick() {

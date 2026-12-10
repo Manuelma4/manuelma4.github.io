@@ -1,4 +1,4 @@
-/* pipeline.sh: a small puzzle in its own desktop window. A board is a random
+/* pipeline.sh: a small puzzle in its own desktop window (window handling: desktop.js). A board is a random
    spanning tree over the grid, so it always has a solution; every piece is then
    rotated. The player rotates pieces until all of them reach the source. */
 (function () {
@@ -9,7 +9,7 @@
   if (!win || !grid || !dockBtn) return;
 
   var N = 6, DX = [0, 1, 0, -1], DY = [-1, 0, 1, 0]; // bits: 1 north, 2 east, 4 south, 8 west
-  var tiles = [], source = 0, moves = 0, won = false, placed = false;
+  var tiles = [], source = 0, moves = 0, won = false;
 
   function $(id) { return document.getElementById(id); }
   function tr(key) {
@@ -135,65 +135,9 @@
     focusTile(ny * N + nx);
   });
 
-  /* ---- The window: open from the dock, drag by the title bar, Escape closes ---- */
-  function place(x, y) {
-    var w = win.offsetWidth, h = win.offsetHeight;
-    x = Math.min(window.innerWidth - w - 8, Math.max(72, x));
-    y = Math.min(window.innerHeight - h - 8, Math.max(64, y));
-    win.style.left = x + "px"; win.style.top = Math.max(64, y) + "px";
-  }
-  function openWin() {
-    if (!win.hidden) { focusTile(source); return; }
-    win.hidden = false;
-    dockBtn.classList.add("is-running");
-    if (!tiles.length) newBoard();
-    if (!placed) { placed = true; place(window.innerWidth - win.offsetWidth - 56, 104); }
-    else place(win.offsetLeft, win.offsetTop);
-    focusTile(source);
-  }
-  function closeWin() {
-    if (win.hidden) return;
-    win.hidden = true;
-    dockBtn.classList.remove("is-running");
-    dockBtn.focus({ preventScroll: true });
-  }
-  dockBtn.addEventListener("click", function () { if (win.hidden) openWin(); else closeWin(); });
-  $("gameClose").addEventListener("click", closeWin);
+  if (!window.deskWindow) return;
+  window.deskWindow(win, dockBtn, function () { if (!tiles.length) newBoard(); focusTile(source); });
   $("gameNew").addEventListener("click", function () { newBoard(); focusTile(source); });
-  win.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); closeWin(); } });
-  window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) place(win.offsetLeft, win.offsetTop); });
-
-  var bar = $("gameWinBar"), drag = null;
-  bar.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0 || (e.target.closest && e.target.closest("button"))) return;
-    drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
-    bar.setPointerCapture(e.pointerId);
-    bar.classList.add("is-dragging");
-  });
-  bar.addEventListener("pointermove", function (e) { if (drag) place(e.clientX - drag.dx, e.clientY - drag.dy); });
-  var drop = function () { drag = null; bar.classList.remove("is-dragging"); };
-  bar.addEventListener("pointerup", drop);
-  bar.addEventListener("pointercancel", drop);
-
-  // Side edges: drag to make the window (and the board with it) narrower or wider.
-  Array.prototype.forEach.call(win.querySelectorAll(".win-edge"), function (edge) {
-    var from = null;
-    edge.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0) return;
-      from = { x: e.clientX, w: win.offsetWidth, left: win.offsetLeft };
-      edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
-    });
-    edge.addEventListener("pointermove", function (e) {
-      if (!from) return;
-      var delta = e.clientX - from.x, leftEdge = edge.getAttribute("data-edge") === "l";
-      var width = Math.min(640, Math.max(300, from.w + (leftEdge ? -delta : delta)));
-      win.style.width = width + "px";
-      if (leftEdge) win.style.left = (from.left + from.w - width) + "px";
-    });
-    var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); };
-    edge.addEventListener("pointerup", end);
-    edge.addEventListener("pointercancel", end);
-  });
 
   // The status line is translated text: rewrite it when the language changes.
   if (window.MutationObserver) new MutationObserver(function () { if (tiles.length) update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });

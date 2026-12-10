@@ -98,7 +98,7 @@
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=33">
+<link rel="stylesheet" href="assets/css/styles.css?v=35">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
@@ -150,10 +150,11 @@
 <!-- Desktop (wide screens, with JavaScript): wallpaper, dock and the idle screen shown while the profile window is closed. -->
 <div class="wallpaper" aria-hidden="true"></div>
 <nav class="dock" id="dock" data-i18n-aria="desk_dock" aria-label="Applications">
-  <button type="button" class="dock-item is-running" id="dockProfile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#fileText"></use></svg><span class="dock-tip" data-i18n="desk_profile">profile.md</span></button>
-  <button type="button" class="dock-item" id="dockGame" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#workflow"></use></svg><span class="dock-tip" data-i18n="game_file">pipeline.sh</span></button>
-  <a class="dock-item" id="dockCv" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg><span class="dock-tip" data-i18n="desk_cv">CV.pdf</span></a>
-  <button type="button" class="dock-item dock-end" id="dockWallpaper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#layers"></use></svg><span class="dock-tip" data-i18n="desk_wallpaper">Change wallpaper</span></button>
+  <button type="button" class="dock-item is-running" id="dockProfile"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path d="M11 4h18l10 10v27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#f6f5f1"/><path d="M29 4l10 10h-7a3 3 0 0 1-3-3z" fill="#c9c6bc"/><path d="M13 15h11M13 20h20M13 25h16" stroke="#9a978c" stroke-width="2" stroke-linecap="round"/><rect x="8" y="30" width="31" height="11" fill="#3b7dd8"/><path d="M8 41h31a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#3b7dd8"/><text x="23.5" y="39.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#fff">MD</text></svg><span class="dock-tip" data-i18n="desk_profile">profile.md</span></button>
+  <button type="button" class="dock-item" id="dockGame" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="7" width="40" height="34" rx="4" fill="#2b3338"/><path d="M4 11a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v4H4z" fill="#4a555c"/><circle cx="38.5" cy="11" r="1.6" fill="#e96a5c"/><circle cx="33.5" cy="11" r="1.6" fill="#e9b872"/><path d="M10 22l6 5-6 5" fill="none" stroke="#6fd08c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 33h9" stroke="#e6edf0" stroke-width="2.6" stroke-linecap="round"/></svg><span class="dock-tip" data-i18n="game_file">pipeline.sh</span></button>
+  <button type="button" class="dock-item" id="dockCompact" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="7" width="40" height="34" rx="4" fill="#2b3338"/><path d="M4 11a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v4H4z" fill="#4a555c"/><circle cx="38.5" cy="11" r="1.6" fill="#e96a5c"/><circle cx="33.5" cy="11" r="1.6" fill="#e9b872"/><rect x="10" y="20" width="7" height="7" rx="1.5" fill="#5cc4b8"/><rect x="19" y="20" width="7" height="7" rx="1.5" fill="#e9b872"/><rect x="10" y="29" width="7" height="7" rx="1.5" fill="#e9b872"/><rect x="19" y="29" width="7" height="7" rx="1.5" fill="#5cc4b8"/><path d="M31 33h7" stroke="#e6edf0" stroke-width="2.6" stroke-linecap="round"/></svg><span class="dock-tip" data-i18n="compact_file">compact.sh</span></button>
+  <a class="dock-item" id="dockCv" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path d="M11 4h18l10 10v27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#f6f5f1"/><path d="M29 4l10 10h-7a3 3 0 0 1-3-3z" fill="#c9c6bc"/><path d="M13 15h11M13 20h20M13 25h16" stroke="#9a978c" stroke-width="2" stroke-linecap="round"/><rect x="8" y="30" width="31" height="11" fill="#d9453c"/><path d="M8 41h31a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#d9453c"/><text x="23.5" y="39.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#fff">PDF</text></svg><span class="dock-tip" data-i18n="desk_cv">CV.pdf</span></a>
+  <button type="button" class="dock-item dock-end" id="dockWallpaper"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="8" width="40" height="32" rx="4" fill="#f6f5f1"/><rect x="7" y="11" width="34" height="26" rx="2" fill="#16323f"/><circle cx="32" cy="19" r="4" fill="#e9b872"/><path d="M7 35l9-11 7 8 5-5 13 10z" fill="#3aa58f"/><path d="M7 37h34v-2l-13-8-5 5-7-8-9 11z" fill="#2c8a78" opacity=".0"/></svg><span class="dock-tip" data-i18n="desk_wallpaper">Change wallpaper</span></button>
 </nav>
 <div class="desk-idle" id="deskIdle">
   <p class="desk-clock" id="deskClock" aria-hidden="true"></p>
@@ -164,9 +165,9 @@
 
 <!-- pipeline.sh: a small puzzle in its own window (pipeline.js). -->
 <div class="win" id="gameWin" role="dialog" aria-labelledby="gameWinTitle" hidden>
-  <div class="win-bar" id="gameWinBar">
+  <div class="win-bar">
     <span class="win-title" id="gameWinTitle">manuel@SWE: ~ — ./pipeline.sh</span>
-    <button type="button" class="tb win-close" id="gameClose" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button>
+    <button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button>
   </div>
   <div class="win-body">
     <p class="game-help" data-i18n="game_help">Rotate the pieces until every table is connected to the source.</p>
@@ -178,6 +179,26 @@
     </div>
     <p class="game-status" id="gameStatus" role="status" aria-live="polite"></p>
     <p class="game-keys" data-i18n="game_keys">Click or Enter: rotate · Shift + click: the other way · arrows: move</p>
+  </div>
+  <span class="win-edge win-edge-l" data-edge="l" aria-hidden="true"></span><span class="win-edge win-edge-r" data-edge="r" aria-hidden="true"></span>
+</div>
+
+<!-- compact.sh: a slide-and-merge puzzle in its own window (compact.js). -->
+<div class="win" id="compactWin" role="dialog" aria-labelledby="compactWinTitle" hidden>
+  <div class="win-bar">
+    <span class="win-title" id="compactWinTitle">manuel@SWE: ~ — ./compact.sh</span>
+    <button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button>
+  </div>
+  <div class="win-body">
+    <p class="game-help" data-i18n="compact_help">Slide the blocks: two equal ones merge into the next unit.</p>
+    <div class="cp-board" id="compactBoard" tabindex="0" role="application" data-i18n-aria="compact_board" aria-label="compact.sh board"></div>
+    <div class="game-hud">
+      <span><b id="compactScore">0</b> <span data-i18n="compact_score">points</span></span>
+      <span><b id="compactBest">0</b> <span data-i18n="compact_best">best</span></span>
+      <button type="button" class="btn btn-ghost game-new" id="compactNew" data-i18n="game_new">New board</button>
+    </div>
+    <p class="game-status" id="compactStatus" role="status" aria-live="polite"></p>
+    <p class="game-keys" data-i18n="compact_keys">Arrows or WASD: slide · ✕ is a conflict: merge next to it to resolve it</p>
   </div>
   <span class="win-edge win-edge-l" data-edge="l" aria-hidden="true"></span><span class="win-edge win-edge-r" data-edge="r" aria-hidden="true"></span>
 </div>
@@ -414,10 +435,11 @@
   </div>
 </div>
 
-<script src="assets/js/content.js?v=40" defer></script>
+<script src="assets/js/content.js?v=41" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
 <script src="assets/js/app.js?v=31" defer></script>
-<script src="assets/js/desktop.js?v=2" defer></script>
-<script src="assets/js/pipeline.js?v=2" defer></script>
+<script src="assets/js/desktop.js?v=3" defer></script>
+<script src="assets/js/pipeline.js?v=3" defer></script>
+<script src="assets/js/compact.js?v=1" defer></script>
 </body>
 </html>
