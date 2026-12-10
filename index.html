@@ -98,7 +98,7 @@
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=31">
+<link rel="stylesheet" href="assets/css/styles.css?v=32">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
@@ -151,6 +151,7 @@
 <div class="wallpaper" aria-hidden="true"></div>
 <nav class="dock" id="dock" data-i18n-aria="desk_dock" aria-label="Applications">
   <button type="button" class="dock-item is-running" id="dockProfile"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#fileText"></use></svg><span class="dock-tip" data-i18n="desk_profile">profile.md</span></button>
+  <button type="button" class="dock-item" id="dockGame" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#workflow"></use></svg><span class="dock-tip" data-i18n="game_file">pipeline.sh</span></button>
   <a class="dock-item" id="dockCv" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg><span class="dock-tip" data-i18n="desk_cv">CV.pdf</span></a>
   <button type="button" class="dock-item dock-end" id="dockWallpaper"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#layers"></use></svg><span class="dock-tip" data-i18n="desk_wallpaper">Change wallpaper</span></button>
 </nav>
@@ -159,6 +160,25 @@
   <p class="desk-date" id="deskDate" aria-hidden="true"></p>
   <p class="desk-note"><span class="ps">manuel@SWE<b>:~$</b></span> <span data-i18n="desk_idle">profile.md is closed.</span></p>
   <button type="button" class="btn btn-primary" id="deskReopen" data-i18n="desk_reopen">Open profile.md</button>
+</div>
+
+<!-- pipeline.sh: a small puzzle in its own window (pipeline.js). -->
+<div class="win" id="gameWin" role="dialog" aria-labelledby="gameWinTitle" hidden>
+  <div class="win-bar" id="gameWinBar">
+    <span class="win-title" id="gameWinTitle">manuel@SWE: ~ — ./pipeline.sh</span>
+    <button type="button" class="tb win-close" id="gameClose" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button>
+  </div>
+  <div class="win-body">
+    <p class="game-help" data-i18n="game_help">Rotate the pieces until every table is connected to the source.</p>
+    <div class="game-grid" id="gameGrid" role="group" data-i18n-aria="game_grid" aria-label="Pipeline board"></div>
+    <div class="game-hud">
+      <span><b id="gameLinked">0/36</b> <span data-i18n="game_linked">connected</span></span>
+      <span><b id="gameMoves">0</b> <span data-i18n="game_moves">turns</span></span>
+      <button type="button" class="btn btn-ghost game-new" id="gameNew" data-i18n="game_new">New board</button>
+    </div>
+    <p class="game-status" id="gameStatus" role="status" aria-live="polite"></p>
+    <p class="game-keys" data-i18n="game_keys">Click or Enter: rotate · Shift + click: the other way · arrows: move</p>
+  </div>
 </div>
 
 <!-- The page is one terminal window: title bar on top, status line at the bottom (wide screens only). -->
@@ -392,9 +412,10 @@
   </div>
 </div>
 
-<script src="assets/js/content.js?v=39" defer></script>
+<script src="assets/js/content.js?v=40" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
 <script src="assets/js/app.js?v=31" defer></script>
 <script src="assets/js/desktop.js?v=1" defer></script>
+<script src="assets/js/pipeline.js?v=1" defer></script>
 </body>
 </html>
