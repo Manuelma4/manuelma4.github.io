@@ -1,6 +1,6 @@
 # Manuel David Maya Rosero
 
-### Software Engineer · Data & AI — Ingeniero de Software · Datos e IA
+### AI Software Engineer · Data Engineering, Backend, AI
 
 [Portafolio](https://manuelma4.github.io/) · [LinkedIn](https://www.linkedin.com/in/manueldmaya/) · [GitHub](https://github.com/Manuelma4) · [CV in English](assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf) · [CV en français](assets/files/CV_Manuel_David_MAYAROSERO_FR.pdf) · [Email](mailto:manueldmaya@gmail.com)
 
