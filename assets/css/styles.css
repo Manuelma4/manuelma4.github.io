@@ -1058,7 +1058,7 @@ section[id] { scroll-margin-top: 72px; }
   .desk-note .ps { color: var(--primary); font-weight: 600; }
   .desk-note .ps b { color: var(--muted); font-weight: 500; }
 }
-.win, .term-edge { display: none; }
+.win, .stickers, .term-edge { display: none; }
 @media screen and (min-width: 1200px) {
   /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
   .desk-on:not(.desk-closed):not(.desk-max) .term-edge { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
@@ -1066,6 +1066,15 @@ section[id] { scroll-margin-top: 72px; }
   .term-edge:hover::after, .term-edge.is-dragging::after, .win-edge:hover::after, .win-edge.is-dragging::after { opacity: 1; }
   .win-edge { position: absolute; top: 40px; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; }
   .win-edge-l { left: 0; } .win-edge-l::after { left: 1px; margin: 0; }
+  /* Stickers: die-cut look made of a white outline and a soft shadow. */
+  .desk-on .stickers { display: block; position: fixed; inset: 56px 0 0 104px; z-index: -1; pointer-events: none; }
+  .sticker { position: absolute; height: auto; filter: drop-shadow(2px 0 0 #f6f5f1) drop-shadow(-2px 0 0 #f6f5f1) drop-shadow(0 2px 0 #f6f5f1) drop-shadow(0 -2px 0 #f6f5f1) drop-shadow(0 8px 10px rgba(0, 0, 0, .4)); }
+  .st-star-wars { right: 4%; top: 52px; transform: rotate(6deg); }
+  .st-ada { right: 20%; top: 9%; transform: rotate(-5deg); }
+  .st-barca { right: 7%; bottom: 13%; transform: rotate(-7deg); }
+  .st-hunter { left: 5%; bottom: 24%; transform: rotate(-9deg); }
+  .st-tuquerres { left: 9%; top: 7%; transform: rotate(-4deg); }
+  .st-knight { left: 21%; bottom: 7%; transform: rotate(6deg); }
   .win-edge-r { right: 0; } .win-edge-r::after { left: auto; right: 1px; margin: 0; }
 }
 @media screen and (min-width: 1200px) {
