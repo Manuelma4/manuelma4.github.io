@@ -2,7 +2,7 @@
    Manuel David Maya Rosero — Portfolio app logic.
    Renders window.SITE content, handles i18n, theme, the project filter,
    architecture case studies and the command palette.
-   Static ES2017+ with local Lucide SVGs and optional Motion Mini enhancement.
+   Static ES2017+ with local Lucide SVGs and optional GSAP motion.
    ========================================================================== */
 (function () {
   "use strict";
@@ -143,6 +143,16 @@
     if (facts) {
       facts.innerHTML = (SITE.heroFacts || []).map(function (f) {
         return '<div class="hero-fact"><dt>' + L(f.label) + "</dt><dd>" + L(f.value) + "</dd></div>";
+      }).join("");
+    }
+
+    // `manuel-smi`: four dated figures. The final value is in the markup; the
+    // intro counts up to it.
+    var smi = document.getElementById("heroSmi");
+    if (smi) {
+      smi.innerHTML = (SITE.heroSmi || []).map(function (s) {
+        var suffix = s.suffix || "";
+        return '<div class="smi-cell"><dt>' + L(s.label) + '</dt><dd data-count="' + s.value + '" data-suffix="' + attrText(suffix) + '">' + s.value + suffix + "</dd></div>";
       }).join("");
     }
   }
@@ -942,6 +952,8 @@
   function setLang(lang) {
     if (LANGS.indexOf(lang) === -1) return;
     function apply() {
+      stopLiveMotion();
+      rerendering = true;
       state.lang = lang;
       storageSet("site-lang", lang);
       document.querySelectorAll(".lang-switch button").forEach(function (b) {
@@ -950,6 +962,7 @@
         b.setAttribute("aria-pressed", active ? "true" : "false");
       });
       renderAll();
+      rerendering = false;
     }
     if (document.startViewTransition && !reducedMotion()) document.startViewTransition(apply);
     else apply();
@@ -966,7 +979,7 @@
     btn.innerHTML = icon(dark ? "sun" : "moon", 17);
     btn.setAttribute("aria-pressed", dark ? "true" : "false");
     var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--page").trim() || (dark ? "#0f1417" : "#eceef1"));
+    if (meta) meta.setAttribute("content", getComputedStyle(document.documentElement).getPropertyValue("--page").trim() || (dark ? "#0d1215" : "#f3f1ea"));
   }
   function setTheme(theme) {
     document.documentElement.setAttribute("data-theme", theme);
@@ -1127,6 +1140,8 @@
     var scrollPos = window.scrollY + 140;
     var current = null;
     navSections.forEach(function (p) { if (p.section.offsetTop <= scrollPos) current = p.link; });
+    // At the very bottom the last section may be too short to reach the line above.
+    if (navSections.length && window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 4) current = navSections[navSections.length - 1].link;
     navSections.forEach(function (p) {
       var active = p.link === current;
       p.link.classList.toggle("is-active", active);
@@ -1167,61 +1182,168 @@
     onFrame();
   }
 
-  /* Motion Mini is optional: no stylesheet ever hides these elements.
-     Observe individual cards, not long section containers. Rebuilds disconnect
-     detached nodes, and temporary animations are cancelled before re-rendering. */
-  var entranceSelector = ".hero-card, .section-head, .about-text, .about-highlight, .stagger-item, .contact-card";
+  /* ---------------- Motion (GSAP, optional) ----------------
+     No stylesheet hides content: every initial state below is set from here,
+     and only when GSAP has loaded and the visitor has not asked for reduced
+     motion. Entrances play once per element. State changes (hover, accordions,
+     theme, language) stay as CSS transitions, so they can be interrupted. */
+  var gsap = window.gsap;
+  var entranceSelector = ".section-head, .about-text, .about-highlight, .stagger-item, .contact-card";
   var entranceSeen = new WeakSet();
-  var entranceAnimations = new Map();
+  var entering = new Set();
+  var liveTweens = [];     // typed commands and counters: killed before a re-render
+  var rerendering = false; // a language switch shows the new content at once
   var motionPreference = window.matchMedia ? window.matchMedia("(prefers-reduced-motion: reduce)") : null;
 
-  function finishEntrances() {
-    entranceAnimations.forEach(function (animation) { animation.cancel(); });
-    entranceAnimations.clear();
+  function motionOn() {
+    return !!gsap && !reducedMotion() && ("IntersectionObserver" in window);
   }
 
-  function enterCard(element) {
-    if (entranceSeen.has(element)) return;
-    entranceSeen.add(element);
-    if (reducedMotion() || !window.PortfolioMotion || !Element.prototype.animate) return;
-    try {
-      var animation = window.PortfolioMotion.animate(element, {
-        opacity: [0, 1], transform: ["translateY(8px)", "translateY(0px)"]
-      }, { duration: 0.24, ease: [0.22, 1, 0.36, 1] });
-      entranceAnimations.set(element, animation);
-      animation.then(function () {
-        // Release the transform so hover styles and SVG measurements stay native.
-        animation.cancel();
-        entranceAnimations.delete(element);
-      });
-    } catch (e) { /* Missing/unsupported animation never blocks the content. */ }
+  function finishEntrances() {
+    if (!gsap || !entering.size) return;
+    var list = Array.from(entering);
+    entering.clear();
+    gsap.killTweensOf(list);
+    gsap.set(list, { clearProps: "opacity,visibility,transform" });
+  }
+
+  function enterBatch(elements) {
+    elements.forEach(function (element) { entering.add(element); });
+    gsap.fromTo(elements, { autoAlpha: 0, y: 12 }, {
+      autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out",
+      stagger: Math.min(0.05, 0.3 / elements.length),
+      // Release the transform so hover styles and SVG measurements stay native.
+      clearProps: "opacity,visibility,transform",
+      onComplete: function () { elements.forEach(function (element) { entering.delete(element); }); }
+    });
   }
 
   var revealObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    var batch = [];
     entries.forEach(function (entry) {
       if (!entry.isIntersecting) return;
-      enterCard(entry.target);
       revealObserver.unobserve(entry.target);
+      if (entranceSeen.has(entry.target)) return;
+      entranceSeen.add(entry.target);
+      batch.push(entry.target);
     });
+    if (batch.length && motionOn()) enterBatch(batch);
   }, { threshold: 0, rootMargin: "0px 0px -20px 0px" }) : null;
 
   function scanReveal() {
     finishEntrances();
     if (revealObserver) revealObserver.disconnect();
+    var animate = motionOn() && !rerendering;
     document.querySelectorAll(entranceSelector).forEach(function (element) {
       if (entranceSeen.has(element)) return;
-      if (reducedMotion() || !revealObserver || !window.PortfolioMotion) {
-        entranceSeen.add(element);
-        return;
-      }
+      if (!animate) { entranceSeen.add(element); return; }
       revealObserver.observe(element);
     });
   }
 
+  /* Each section opens with the command that "prints" it. The text is in the
+     markup; it is emptied here, just before being typed. */
+  function typeCommand(cmd) {
+    var tx = cmd.querySelector(".tx");
+    var full = cmd.dataset.full || tx.textContent;
+    var progress = { n: 0 };
+    delete cmd.dataset.full;
+    cmd.classList.add("is-typing");
+    tx.textContent = "";
+    var tween = gsap.to(progress, {
+      n: full.length, duration: Math.min(0.9, 0.15 + 0.035 * full.length), ease: "none",
+      onUpdate: function () { tx.textContent = full.slice(0, Math.round(progress.n)); },
+      onComplete: function () { tx.textContent = full; cmd.classList.remove("is-typing"); }
+    });
+    liveTweens.push(tween);
+    return tween;
+  }
+
+  var commandObserver = ("IntersectionObserver" in window) ? new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (!entry.isIntersecting) return;
+      commandObserver.unobserve(entry.target);
+      if (motionOn()) typeCommand(entry.target);
+    });
+  }, { threshold: 0, rootMargin: "0px 0px -12% 0px" }) : null;
+
+  function initCommands() {
+    if (!motionOn()) return;
+    document.querySelectorAll("#main .cmd:not(.cmd-idle)").forEach(function (cmd, i) {
+      if (i === 0) return; // `whoami` belongs to the intro
+      var tx = cmd.querySelector(".tx");
+      cmd.dataset.full = tx.textContent;
+      tx.textContent = "";
+      commandObserver.observe(cmd);
+    });
+  }
+
+  /* Stop typed commands and counters; the caller re-renders the texts. */
+  function stopLiveMotion() {
+    liveTweens.forEach(function (tween) { tween.kill(); });
+    liveTweens = [];
+    if (commandObserver) commandObserver.disconnect();
+    document.querySelectorAll(".cmd").forEach(function (cmd) {
+      cmd.classList.remove("is-typing");
+      delete cmd.dataset.full;
+    });
+  }
+
+  function countUp() {
+    document.querySelectorAll("#heroSmi [data-count]").forEach(function (node, i) {
+      var end = Number(node.getAttribute("data-count"));
+      var suffix = node.getAttribute("data-suffix") || "";
+      var progress = { n: 0 };
+      liveTweens.push(gsap.to(progress, {
+        n: end, duration: 0.9 + i * 0.12, ease: "power2.out",
+        onUpdate: function () { node.textContent = Math.round(progress.n) + suffix; },
+        onComplete: function () { node.textContent = end + suffix; }
+      }));
+    });
+  }
+
+  /* First load: `whoami` is typed, its output appears, the figures count up. */
+  function playIntro() {
+    var root = document.documentElement;
+    var card = document.querySelector(".hero-card");
+    var cmd = document.querySelector("#home .cmd");
+    try {
+      if (!motionOn() || !card || !cmd) return;
+      gsap.set(card, { autoAlpha: 0, y: 10 });
+      // The figures start from zero while the card is still out of sight.
+      document.querySelectorAll("#heroSmi [data-count]").forEach(function (node) { node.textContent = "0" + (node.getAttribute("data-suffix") || ""); });
+      root.classList.remove("intro-pending");
+      gsap.timeline()
+        .add(typeCommand(cmd), 0.2)
+        .to(card, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", clearProps: "opacity,visibility,transform" }, ">0.1")
+        .add(countUp, "<0.15");
+      initCommands();
+    } finally {
+      root.classList.remove("intro-pending");
+    }
+  }
+
   if (motionPreference) {
-    var onMotionChange = function () { scanReveal(); };
+    var onMotionChange = function () {
+      stopLiveMotion();
+      if (gsap) gsap.set(".hero-card", { clearProps: "opacity,visibility,transform" });
+      renderAll();
+    };
     if (motionPreference.addEventListener) motionPreference.addEventListener("change", onMotionChange);
     else if (motionPreference.addListener) motionPreference.addListener(onMotionChange);
+  }
+
+  /* Paris time in the top bar. */
+  function initClock() {
+    var node = document.getElementById("barClock");
+    if (!node) return;
+    function tick() {
+      try {
+        node.textContent = "Paris " + new Intl.DateTimeFormat("en-GB", { hour: "2-digit", minute: "2-digit", timeZone: "Europe/Paris" }).format(new Date());
+      } catch (e) { /* no Intl time zones: leave the clock empty */ }
+    }
+    tick();
+    window.setInterval(tick, 30000);
   }
 
   function scrollToTarget(hash) {
@@ -1331,7 +1453,9 @@
     initScrollEffects();
     initAnchorScroll();
     initPalette();
+    initClock();
     renderAll();
+    playIntro();
 
     // Sections are empty until renderAll() runs, so the browser's own jump to a
     // deep link (#projects) lands in the wrong place. Re-apply it once content exists.
