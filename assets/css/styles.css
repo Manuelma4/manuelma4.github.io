@@ -1044,7 +1044,7 @@ section[id] { scroll-margin-top: 72px; }
   .dock-end { margin-top: auto; }
   .dock-tip { position: absolute; left: 58px; top: 50%; transform: translateY(-50%); padding: 4px 9px; border-radius: var(--radius-s); background: var(--ink); color: var(--page); font-family: var(--font-mono); font-size: 12px; font-weight: 500; white-space: nowrap; opacity: 0; pointer-events: none; transition: opacity var(--dur-quick) ease; }
   .dock-item:hover .dock-tip, .dock-item:focus-visible .dock-tip { opacity: 1; }
-  .desk-on .term { width: min(1280px, calc(100% - 112px)); margin-left: calc(64px + max(24px, (100% - 64px - 1280px) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
+  .desk-on .term { width: min(var(--term-w, 1280px), calc(100% - 112px)); margin-left: calc(64px + max(24px, (100% - 64px - var(--term-w, 1280px)) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
   .desk-on.desk-max .term { width: calc(100% - 64px); margin: 56px 0 0 64px; border-radius: 0; box-shadow: none; }
   .desk-on.desk-closed .term, .desk-on.desk-closed .back-top { display: none; }
   .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 64px; text-align: center; animation: win-in var(--dur-base) ease-out; }
@@ -1054,7 +1054,22 @@ section[id] { scroll-margin-top: 72px; }
   .desk-note .ps { color: var(--primary); font-weight: 600; }
   .desk-note .ps b { color: var(--muted); font-weight: 500; }
 }
-.win { display: none; }
+.win, .stickers, .term-edge { display: none; }
+@media screen and (min-width: 1200px) {
+  /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
+  .desk-on:not(.desk-closed):not(.desk-max) .term-edge { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
+  .term-edge::after, .win-edge::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--primary); opacity: 0; transition: opacity var(--dur-quick) ease; }
+  .term-edge:hover::after, .term-edge.is-dragging::after, .win-edge:hover::after, .win-edge.is-dragging::after { opacity: 1; }
+  .win-edge { position: absolute; top: 40px; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; }
+  .win-edge-l { left: 0; } .win-edge-l::after { left: 1px; margin: 0; }
+  .win-edge-r { right: 0; } .win-edge-r::after { left: auto; right: 1px; margin: 0; }
+  .desk-on .stickers { display: block; position: fixed; inset: 0; z-index: -1; pointer-events: none; }
+  .sticker { position: absolute; filter: drop-shadow(0 6px 10px rgba(0, 0, 0, .4)); }
+  .st-galaxy { right: 3.5%; top: 118px; transform: rotate(9deg); }
+  .st-cule { right: 9%; bottom: 150px; transform: rotate(-7deg); }
+  .st-hunter { left: 92px; bottom: 34%; transform: rotate(-5deg); }
+  .st-flag { left: 30px; bottom: -22px; transform: rotate(-9deg); }
+}
 @media screen and (min-width: 1200px) {
   .desk-on .win:not([hidden]) { display: block; position: fixed; z-index: 70; left: 0; top: 0; width: 392px; background: var(--page); border-radius: var(--radius-l); box-shadow: 0 0 0 1px var(--border-strong), 0 28px 60px -24px rgba(0, 0, 0, .6); overflow: clip; animation: win-in var(--dur-base) ease-out; }
   .win-bar { display: flex; align-items: center; justify-content: space-between; height: 40px; padding-left: 16px; background: var(--surface-2); box-shadow: 0 1px 0 var(--border); font-family: var(--font-mono); font-size: 12px; color: var(--muted); cursor: grab; user-select: none; touch-action: none; }

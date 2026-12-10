@@ -175,6 +175,26 @@
   bar.addEventListener("pointerup", drop);
   bar.addEventListener("pointercancel", drop);
 
+  // Side edges: drag to make the window (and the board with it) narrower or wider.
+  Array.prototype.forEach.call(win.querySelectorAll(".win-edge"), function (edge) {
+    var from = null;
+    edge.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      from = { x: e.clientX, w: win.offsetWidth, left: win.offsetLeft };
+      edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
+    });
+    edge.addEventListener("pointermove", function (e) {
+      if (!from) return;
+      var delta = e.clientX - from.x, leftEdge = edge.getAttribute("data-edge") === "l";
+      var width = Math.min(640, Math.max(300, from.w + (leftEdge ? -delta : delta)));
+      win.style.width = width + "px";
+      if (leftEdge) win.style.left = (from.left + from.w - width) + "px";
+    });
+    var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); };
+    edge.addEventListener("pointerup", end);
+    edge.addEventListener("pointercancel", end);
+  });
+
   // The status line is translated text: rewrite it when the language changes.
   if (window.MutationObserver) new MutationObserver(function () { if (tiles.length) update(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();

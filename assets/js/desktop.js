@@ -58,6 +58,38 @@
   var onWide = function () { if (!wide.matches) openProfile(); };
   if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);
 
+  /* Edges of the profile window: dragging either side changes its width around its
+     centre; a double click goes back to the default. The window stays in the page
+     flow, so it has no height to drag. */
+  var edgeL = $("termEdgeL"), edgeR = $("termEdgeR");
+  function placeEdges() {
+    if (!edgeL || !edgeR || !term.offsetParent) return;
+    var r = term.getBoundingClientRect();
+    edgeL.style.left = r.left + "px";
+    edgeR.style.left = r.right + "px";
+  }
+  function bindEdge(edge) {
+    if (!edge) return;
+    var active = false;
+    edge.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0) return;
+      active = true; edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
+    });
+    edge.addEventListener("pointermove", function (e) {
+      if (!active) return;
+      var centre = 64 + (document.documentElement.clientWidth - 64) / 2;
+      var width = Math.max(900, Math.round(Math.abs(e.clientX - centre) * 2));
+      root.style.setProperty("--term-w", width + "px");
+      placeEdges();
+    });
+    var end = function () { if (!active) return; active = false; edge.classList.remove("is-dragging"); refresh(); };
+    edge.addEventListener("pointerup", end);
+    edge.addEventListener("pointercancel", end);
+    edge.addEventListener("dblclick", function () { root.style.removeProperty("--term-w"); refresh(); });
+  }
+  bindEdge(edgeL); bindEdge(edgeR);
+  window.addEventListener("resize", placeEdges);
+
   /* Idle screen clock: Paris time, date in the page language. */
   function tick() {
     var lang = root.lang || "en";
