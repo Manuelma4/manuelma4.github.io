@@ -1008,7 +1008,7 @@ section[id] { scroll-margin-top: 72px; }
   .tb:hover, .tb:focus-visible { background: var(--border); color: var(--ink); }
   #termClose:hover, #termClose:focus-visible, .win-close:hover, .win-close:focus-visible { background: #b8443a; color: #fff; }
   .tb i { position: relative; width: 26px; height: 22px; }
-  .term-bar-btns i::before, .term-bar-btns i::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; }
+  .tb i::before, .tb i::after { content: ""; position: absolute; left: 50%; top: 50%; background: currentColor; }
   .tb-min::before { width: 9px; height: 1.5px; transform: translate(-50%, 3px); }
   .tb-max::before { width: 8px; height: 8px; background: none !important; border: 1.5px solid currentColor; transform: translate(-50%, -50%); }
   .tb-close::before, .tb-close::after { width: 11px; height: 1.5px; transform: translate(-50%, -50%) rotate(45deg); }

@@ -92,9 +92,8 @@
 
   /* Small windows (the games): opened from a desktop icon, dragged by the title bar,
      resized by the side edges, closed by the button or Escape. */
-  var winCount = 0;
   window.deskWindow = function (win, btn, onOpen) {
-    var bar = win.querySelector(".win-bar"), placed = false, drag = null, slot = winCount++;
+    var bar = win.querySelector(".win-bar"), placed = false, drag = null;
     function place(x, y) {
       x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(112, x));
       y = Math.max(64, Math.min(window.innerHeight - win.offsetHeight - 8, y));
@@ -105,9 +104,12 @@
     }
     function open() {
       if (win.hidden) {
+        // Each new window opens a step down and to the left of the ones already open,
+        // so their title bars and close buttons stay in view.
+        var others = document.querySelectorAll(".win:not([hidden])").length;
         win.hidden = false;
         btn.classList.add("is-running");
-        if (!placed) { placed = true; place(window.innerWidth - 56 - (slot + 1) * win.offsetWidth - slot * 16, 104 + slot * 28); }
+        if (!placed) { placed = true; place(window.innerWidth - win.offsetWidth - 56 - others * 56, 104 + others * 52); }
         else place(win.offsetLeft, win.offsetTop);
       }
       front();
