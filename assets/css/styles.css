@@ -1074,6 +1074,28 @@ section[id] { scroll-margin-top: 72px; }
   .win-bar.is-dragging { cursor: grabbing; }
   .win-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win-body { padding: 16px 18px 14px; }
+  .win-btns { display: flex; flex-shrink: 0; }
+  .desk-on .win.is-max:not([hidden]) { left: 112px !important; top: 64px !important; width: calc(100vw - 120px) !important; height: calc(100vh - 72px); }
+  .win.is-max .win-bar { cursor: default; }
+  .win.is-max .win-edge { display: none; }
+  .win.is-max .win-body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100% - 40px); }
+  .win.is-max .win-body > * { width: min(100%, calc(100vh - 330px)); }
+  /* Terminal */
+  .desk-on .win-shell:not([hidden]) { width: 620px; }
+  .shell-body { display: flex; flex-direction: column; height: 400px; padding: 12px 14px; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; cursor: text; }
+  .win.is-max .shell-body { align-items: stretch; justify-content: flex-start; }
+  .win.is-max .shell-body > * { width: auto; }
+  .shell-out { flex: 1; min-height: 0; overflow-y: auto; overscroll-behavior: contain; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-2); scrollbar-width: thin; }
+  .shell-out .sh-cmd { color: var(--ink); font-weight: 600; }
+  .shell-out .sh-ps, .shell-ps { color: var(--primary); font-weight: 600; }
+  .shell-out .sh-dir { color: var(--primary); font-weight: 600; }
+  .shell-out .sh-exe { color: var(--accent); font-weight: 600; }
+  .shell-out .sh-err { color: #c9584d; }
+  .shell-out .sh-dim { color: var(--muted); }
+  .shell-out a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
+  .shell-line { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
+  .shell-ps { flex-shrink: 0; white-space: nowrap; }
+  .shell-line input { flex: 1; min-width: 0; min-height: 28px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; caret-color: var(--primary); }
   /* compact.sh */
   .cp-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; background: var(--surface-2); border-radius: var(--radius-m); touch-action: none; }
   .cp-board:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }

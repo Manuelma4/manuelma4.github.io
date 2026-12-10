@@ -121,12 +121,21 @@
     }
     btn.addEventListener("click", function () { if (win.hidden) open(); else close(); });
     win.querySelector(".win-close").addEventListener("click", close);
+    // Big or small: the maximise button fills the desktop area and gives it back.
+    var maxBtn = win.querySelector(".win-max");
+    if (maxBtn) maxBtn.addEventListener("click", function () {
+      var max = win.classList.toggle("is-max");
+      maxBtn.setAttribute("aria-pressed", max ? "true" : "false");
+      if (!max) place(win.offsetLeft, win.offsetTop);
+      if (onOpen) onOpen();
+    });
+    bar.addEventListener("dblclick", function (e) { if (maxBtn && !(e.target.closest && e.target.closest("button"))) maxBtn.click(); });
     win.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
     win.addEventListener("pointerdown", front);
     window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) place(win.offsetLeft, win.offsetTop); });
 
     bar.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0 || (e.target.closest && e.target.closest("button"))) return;
+      if (e.button !== 0 || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
       drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
       bar.setPointerCapture(e.pointerId);
       bar.classList.add("is-dragging");
@@ -146,7 +155,7 @@
       edge.addEventListener("pointermove", function (e) {
         if (!from) return;
         var delta = e.clientX - from.x, leftEdge = edge.getAttribute("data-edge") === "l";
-        var width = Math.min(640, Math.max(300, from.w + (leftEdge ? -delta : delta)));
+        var width = Math.min(960, Math.max(300, from.w + (leftEdge ? -delta : delta)));
         win.style.width = width + "px";
         if (leftEdge) win.style.left = (from.left + from.w - width) + "px";
       });
