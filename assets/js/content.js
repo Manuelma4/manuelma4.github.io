@@ -63,7 +63,7 @@ window.SITE = {
       about_lede: "Ingeniero de software colombiano en París: backend, ingeniería de datos e IA aplicada, con una segunda mirada desde la economía digital.",
       work_eyebrow: "Casos de estudio",
       work_title: "Aplicaciones y plataformas que he diseñado y hecho evolucionar",
-      work_lede: "Nueve casos, cada uno con la arquitectura que pedía su problema. Abre uno para ver su diagrama, su stack y sus atributos de calidad.",
+      work_lede: "Diez casos, cada uno con la arquitectura que pedía su problema. Abre uno para ver su diagrama, su stack y sus atributos de calidad.",
       work_kind_professional: "Profesional",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
@@ -198,7 +198,7 @@ window.SITE = {
       about_lede: "A Colombian software engineer in Paris: backend, data engineering and applied AI, with a second lens from digital economics.",
       work_eyebrow: "Case studies",
       work_title: "Applications and platforms I've designed and evolved",
-      work_lede: "Nine cases, each with the architecture its problem called for. Open one to see its diagram, stack and quality attributes.",
+      work_lede: "Ten cases, each with the architecture its problem called for. Open one to see its diagram, stack and quality attributes.",
       work_kind_professional: "Professional",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
@@ -333,7 +333,7 @@ window.SITE = {
       about_lede: "Ingénieur logiciel colombien à Paris : backend, data engineering et IA appliquée, avec un second regard venu de l'économie numérique.",
       work_eyebrow: "Études de cas",
       work_title: "Applications et plateformes que j'ai conçues et fait évoluer",
-      work_lede: "Neuf cas, chacun avec l'architecture que son problème demandait. Ouvrez-en un pour voir son schéma, sa stack et ses attributs de qualité.",
+      work_lede: "Dix cas, chacun avec l'architecture que son problème demandait. Ouvrez-en un pour voir son schéma, sa stack et ses attributs de qualité.",
       work_kind_professional: "Professionnel",
       work_fig: "Fig.",
       work_cicd: "CI/CD",
@@ -1120,6 +1120,107 @@ window.SITE = {
           { label: { es: "Puerta visual", en: "Visual gate", fr: "Porte visuelle" }, sub: { es: "Playwright · 4 anchos", en: "Playwright · 4 widths", fr: "Playwright · 4 largeurs" } },
           { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "commit exacto · dump BD", en: "exact commit · DB dump", fr: "commit exact · dump BD" } },
           { label: "Rollback", sub: { es: "release conservada", en: "retained release", fr: "release conservée" } }
+        ]
+      }
+    },
+    {
+      id: "timelapse",
+      title: "Timelapse",
+      tagline: {
+        es: "Cámaras de obra y fisurómetros: una aplicación PHP heredada reescrita como un solo ejecutable Rust, sin cambiar lo que los equipos instalados esperan del servidor",
+        en: "Site cameras and crack meters: an inherited PHP application rewritten as a single Rust executable, without changing what the installed devices expect from the server",
+        fr: "Caméras de chantier et fissuromètres : une application PHP héritée réécrite en un seul exécutable Rust, sans changer ce que les boîtiers installés attendent du serveur"
+      },
+      org: "MODUO Ingénierie",
+      year: "2026",
+      kind: "professional",
+      summary: {
+        es: "El seguimiento de obra de MODUO: cajas con cámara que fotografían una obra a intervalos regulares y fisurómetros que miden la apertura de una fisura. El servidor recibe fotos y medidas, las trata, alerta por correo y las presenta a los equipos y a los clientes. Retomé la aplicación Symfony original, hecha por un proveedor externo, y la reescribí por tramos: un servidor Rust (axum, sqlx) y una interfaz React, en producción desde diciembre de 2026. También retomé el software de las cajas, que funcionan con una Raspberry Pi, una placa de encendido de terceros y un módem 4G.",
+        en: "MODUO's site monitoring: camera boxes that photograph a construction site at regular intervals and crack meters that measure how far a crack has opened. The server receives photos and readings, processes them, alerts by email and presents them to teams and clients. I took over the original Symfony application, built by an external provider, and rewrote it slice by slice: a Rust server (axum, sqlx) and a React interface, in production since December 2026. I also took over the software of the boxes, which run on a Raspberry Pi, a third-party wake-up board and a 4G modem.",
+        fr: "Le suivi de chantier de MODUO : des boîtiers caméra qui photographient un chantier à intervalle régulier et des fissuromètres qui mesurent l'ouverture d'une fissure. Le serveur reçoit photos et relevés, les traite, alerte par courriel et les présente aux équipes et aux clients. J'ai repris l'application Symfony d'origine, réalisée par un prestataire externe, et je l'ai réécrite par tranches : un serveur Rust (axum, sqlx) et une interface React, en production depuis décembre 2026. J'ai aussi repris le logiciel des boîtiers, qui fonctionnent avec une Raspberry Pi, une carte de réveil tierce et un modem 4G."
+      },
+      points: {
+        es: [
+          "Punto de partida: una aplicación Symfony 5.4 con 59 rutas, unas 8.300 líneas de PHP y 44 plantillas Twig, una API para las cajas, tareas planificadas y un tratamiento de fotos en Python. Destino: un único ejecutable Rust que sirve la API y los archivos y cuyas subórdenes son las tareas planificadas, más una interfaz React y TypeScript.",
+          "Reescritura por tramos con bancos de paridad: cada tramo solo se aceptó cuando el servidor Rust devolvía el mismo código HTTP, el mismo cuerpo exacto y las mismas filas en la base que la aplicación PHP en modo producción. 34 casos de cajas idénticos, 52 pruebas de cuentas, 36 de galería y exportaciones, y lecturas iguales para seis perfiles de cuenta (dic. 2026).",
+          "Contrato con el terreno congelado: las cajas instaladas no se pueden actualizar a distancia, así que sus rutas se conservaron tal cual, fuera de la API versionada. Las pantallas usan una API nueva /api/v1 con un contrato OpenAPI generado a partir de las estructuras Rust; una prueba rechaza cualquier ruta que no figure en él.",
+          "Lado embebido: la placa de terceros (ESP8266) despierta la caja, alimenta la Raspberry Pi y corta la corriente unos cuatro minutos después. Rehíce el script de la Raspberry para ese margen: hora tomada de la cabecera Date del servidor porque no hay reloj con pila, envío foto por foto empezando por las más antiguas, borrado solo tras el acuse y ninguna foto perdida si la cámara falla o no hay red. Validado en seis escenarios con hardware simulado.",
+          "Actualización sin acceso remoto: un kit prepara la tarjeta SD desde Windows escribiendo solo en la partición de arranque, y la Raspberry instala el nuevo script por sí misma en el siguiente arranque, una sola vez. El tratamiento de fotos original (corrección del objetivo y desenfoque de personas con YOLOv5) se conservó y lo invoca el servidor."
+        ],
+        en: [
+          "Starting point: a Symfony 5.4 application with 59 routes, about 8,300 lines of PHP and 44 Twig templates, an API for the boxes, scheduled tasks and photo processing in Python. Target: a single Rust executable that serves the API and the files and whose subcommands are the scheduled tasks, plus a React and TypeScript interface.",
+          "Slice-by-slice rewrite with parity benches: a slice was accepted only when the Rust server returned the same HTTP code, the same exact body and the same database rows as the PHP application in production mode. 34 identical device cases, 52 account tests, 36 gallery and export tests, and matching reads for six account profiles (Dec 2026).",
+          "A frozen contract with the field: installed boxes cannot be updated remotely, so their routes were kept exactly as they were, outside the versioned API. The screens use a new /api/v1 API with an OpenAPI contract generated from the Rust structs; a test rejects any route missing from it.",
+          "Embedded side: the third-party board (ESP8266) wakes the box, powers the Raspberry Pi and cuts the power about four minutes later. I reworked the Raspberry script for that window: time taken from the server's Date header because there is no battery-backed clock, photos sent one at a time starting with the oldest, deleted only after acknowledgement, and no photo lost when the camera fails or the network is down. Validated in six scenarios on simulated hardware.",
+          "Updates without remote access: a kit prepares the SD card from Windows by writing only to the boot partition, and the Raspberry installs the new script by itself at the next boot, once. The original photo processing (lens correction and person blurring with YOLOv5) was kept and is called by the server."
+        ],
+        fr: [
+          "Point de départ : une application Symfony 5.4 de 59 routes, environ 8 300 lignes de PHP et 44 gabarits Twig, une API pour les boîtiers, des tâches planifiées et un traitement des photos en Python. Cible : un seul exécutable Rust qui sert l'API et les fichiers et dont les sous-commandes sont les tâches planifiées, plus une interface React et TypeScript.",
+          "Réécriture par tranches avec bancs de parité : une tranche n'a été acceptée que lorsque le serveur Rust rendait le même code HTTP, le même corps exact et les mêmes lignes en base que l'application PHP en mode production. 34 cas de boîtiers identiques, 52 essais de comptes, 36 de galerie et d'exports, et des lectures identiques pour six profils de compte (déc. 2026).",
+          "Contrat figé avec le terrain : les boîtiers installés ne se mettent pas à jour à distance, leurs routes ont donc été gardées à l'identique, hors de l'API versionnée. Les écrans utilisent une nouvelle API /api/v1 dont le contrat OpenAPI est produit à partir des structures Rust ; un test refuse toute route qui n'y figure pas.",
+          "Côté embarqué : la carte tierce (ESP8266) réveille le boîtier, alimente la Raspberry Pi et coupe le courant environ quatre minutes plus tard. J'ai repris le script de la Raspberry pour cette fenêtre : heure lue dans l'en-tête Date du serveur faute d'horloge à pile, envoi photo par photo en commençant par les plus anciennes, effacement seulement après accusé de réception, et aucune photo perdue si la caméra tombe en panne ou si le réseau manque. Validé sur six scénarios avec matériel simulé.",
+          "Mise à jour sans accès distant : un kit prépare la carte SD depuis Windows en n'écrivant que sur la partition de démarrage, et la Raspberry installe elle-même le nouveau script au démarrage suivant, une seule fois. Le traitement des photos d'origine (redressement de l'objectif et floutage des personnes avec YOLOv5) a été conservé et le serveur l'appelle."
+        ]
+      },
+      stack: ["Rust", "axum", "sqlx", "tokio", "MariaDB", "React", "TypeScript", "Vite", "Python", "YOLOv5", "Raspberry Pi", "OpenAPI", "Docker", "GitHub Actions"],
+      qualities: [
+        { key: "testability", text: { es: "Bancos que reproducen las mismas llamadas en PHP y en Rust y comparan código HTTP, cuerpo y filas escritas; las exportaciones CSV se comparan byte por byte.", en: "Benches replay the same calls on PHP and on Rust and compare HTTP code, body and written rows; CSV exports are compared byte for byte.", fr: "Des bancs rejouent les mêmes appels sur PHP et sur Rust et comparent code HTTP, corps et lignes écrites ; les exports CSV sont comparés octet pour octet." } },
+        { key: "availability", text: { es: "Las rutas de las cajas no cambian, y una caja sin red o con la cámara averiada guarda sus fotos y las envía en el siguiente despertar.", en: "Device routes do not change, and a box with no network or a failed camera keeps its photos and sends them at the next wake-up.", fr: "Les routes des boîtiers ne changent pas, et un boîtier sans réseau ou à la caméra en panne garde ses photos et les envoie au réveil suivant." } },
+        { key: "maintainability", text: { es: "Un ejecutable sustituye a PHP, Twig, Composer y Webpack; el contrato OpenAPI se genera del código y la CI comprueba que sigue al día.", en: "One executable replaces PHP, Twig, Composer and Webpack; the OpenAPI contract is generated from the code and CI checks it is up to date.", fr: "Un exécutable remplace PHP, Twig, Composer et Webpack ; le contrat OpenAPI est produit à partir du code et la CI vérifie qu'il est à jour." } },
+        { key: "security", text: { es: "Una prueba recorre el enrutador completo: toda ruta /api/v1 rechaza una petición sin sesión salvo las declaradas públicas, así que una ruta nueva queda cubierta sin tocar la prueba.", en: "A test walks the full router: every /api/v1 route refuses a request without a session unless it is declared public, so a new route is covered without touching the test.", fr: "Un test parcourt le routeur complet : toute route /api/v1 refuse une requête sans session sauf celles déclarées publiques, une nouvelle route est donc couverte sans toucher au test." } },
+        { key: "operability", text: { es: "Las contraseñas guardadas por un servidor abren sesión en el otro, lo que mantuvo posible la vuelta atrás durante la migración; la imagen solo se construye si pasan formato, lint, pruebas y tipos.", en: "Passwords stored by one server open a session on the other, which kept rollback possible during the migration; the image only builds if formatting, lint, tests and types pass.", fr: "Les mots de passe enregistrés par un serveur ouvrent une session chez l'autre, ce qui a gardé le retour arrière possible pendant la migration ; l'image ne se construit que si mise en forme, lint, tests et types passent." } }
+      ],
+      diagram: {
+        cols: 6,
+        rows: 3,
+        style: { es: "Un ejecutable Rust · contrato de equipos congelado", en: "One Rust executable · frozen device contract", fr: "Un exécutable Rust · contrat des boîtiers figé" },
+        styleIcon: "box",
+        caption: {
+          es: "A la izquierda, el terreno: cajas y fisurómetros llaman a rutas que no cambiaron. En el centro, el ejecutable Rust: rutas de equipos, API de las pantallas y tareas planificadas. Arriba a la izquierda, el banco que comparó cada tramo con la aplicación PHP original.",
+          en: "Left: the field, where boxes and crack meters call routes that did not change. Centre: the Rust executable, with device routes, the screen API and scheduled tasks. Top left: the bench that compared each slice with the original PHP application.",
+          fr: "À gauche, le terrain : boîtiers et fissuromètres appellent des routes qui n'ont pas changé. Au centre, l'exécutable Rust : routes des boîtiers, API des écrans et tâches planifiées. En haut à gauche, le banc qui a comparé chaque tranche à l'application PHP d'origine."
+        },
+        groups: [
+          { col: 0, row: 0, colSpan: 2, rowSpan: 1, tone: "accent", icon: "refresh", label: { es: "Migración · paridad con PHP", en: "Migration · parity with PHP", fr: "Migration · parité avec PHP" } },
+          { col: 0, row: 1, colSpan: 1, rowSpan: 2, tone: "neutral", icon: "layers", label: { es: "Terreno", en: "Field", fr: "Terrain" } },
+          { col: 1, row: 1, colSpan: 3, rowSpan: 1, tone: "primary", icon: "box", label: { es: "Un ejecutable Rust", en: "One Rust executable", fr: "Un exécutable Rust" } }
+        ],
+        nodes: [
+          { id: "php", col: 0, row: 0, kind: "external", label: { es: "App PHP original", en: "Original PHP app", fr: "Application PHP d'origine" }, sub: { es: "Symfony · referencia", en: "Symfony · reference", fr: "Symfony · référence" } },
+          { id: "bench", col: 1, row: 0, kind: "check", tech: "Python", label: { es: "Banco de paridad", en: "Parity bench", fr: "Banc de parité" }, sub: { es: "código · cuerpo · filas", en: "code · body · rows", fr: "code · corps · lignes" } },
+          { id: "ui", col: 2, row: 0, kind: "client", tech: "TypeScript", label: { es: "Interfaz React", en: "React interface", fr: "Interface React" }, sub: { es: "proyectos · cámaras · medidas", en: "projects · cameras · readings", fr: "projets · caméras · mesures" } },
+          { id: "people", col: 3, row: 0, kind: "people", label: { es: "Equipos y clientes", en: "Teams and clients", fr: "Équipes et clients" }, sub: { es: "seguimiento de obra", en: "site monitoring", fr: "suivi de chantier" } },
+          { id: "cam", col: 0, row: 1, kind: "worker", tech: "Python", label: { es: "Caja con cámara", en: "Camera box", fr: "Boîtier caméra" }, sub: { es: "Raspberry Pi · placa · 4G", en: "Raspberry Pi · board · 4G", fr: "Raspberry Pi · carte · 4G" } },
+          { id: "routes", col: 1, row: 1, kind: "gateway", tech: "Rust", label: { es: "Rutas de equipos", en: "Device routes", fr: "Routes des boîtiers" }, sub: { es: "idénticas al original", en: "identical to the original", fr: "identiques à l'origine" } },
+          { id: "server", col: 2, row: 1, kind: "service", primary: true, tech: "Rust", label: { es: "Servidor timelapse", en: "timelapse server", fr: "Serveur timelapse" }, sub: { es: "axum · sqlx · /api/v1", en: "axum · sqlx · /api/v1", fr: "axum · sqlx · /api/v1" } },
+          { id: "tasks", col: 3, row: 1, kind: "worker", tech: "Rust", label: { es: "Tareas planificadas", en: "Scheduled tasks", fr: "Tâches planifiées" }, sub: { es: "batería · fotos · exportaciones", en: "battery · photos · exports", fr: "batterie · photos · exports" } },
+          { id: "py", col: 4, row: 1, kind: "worker", tech: "Python", label: { es: "Tratamiento de fotos", en: "Photo processing", fr: "Traitement des photos" }, sub: { es: "objetivo · desenfoque YOLOv5", en: "lens · YOLOv5 blurring", fr: "objectif · floutage YOLOv5" } },
+          { id: "files", col: 5, row: 1, kind: "storage", label: { es: "Fotos y exportaciones", en: "Photos and exports", fr: "Photos et exports" }, sub: { es: "galería · ZIP · CSV", en: "gallery · ZIP · CSV", fr: "galerie · ZIP · CSV" } },
+          { id: "crack", col: 0, row: 2, kind: "ops", label: { es: "Fisurómetro", en: "Crack meter", fr: "Fissuromètre" }, sub: { es: "apertura de fisura", en: "crack opening", fr: "ouverture de fissure" } },
+          { id: "db", col: 2, row: 2, kind: "store", label: "MariaDB", sub: { es: "esquema conservado", en: "schema kept", fr: "schéma conservé" } },
+          { id: "mail", col: 3, row: 2, kind: "output", label: { es: "Alertas por correo", en: "Email alerts", fr: "Alertes par courriel" }, sub: { es: "umbral · batería", en: "threshold · battery", fr: "seuil · batterie" } }
+        ],
+        edges: [
+          { from: "bench", to: "php", sides: "lr", dashed: true, label: { es: "referencia", en: "reference", fr: "référence" } },
+          { from: "bench", to: "routes", sides: "bt", dashed: true },
+          { from: "people", to: "ui", sides: "lr" },
+          { from: "ui", to: "server", sides: "bt", label: "REST · OpenAPI" },
+          { from: "cam", to: "routes", label: { es: "ping · fotos", en: "ping · photos", fr: "ping · photos" } },
+          { from: "crack", to: "routes", sides: "rb", label: { es: "medidas", en: "readings", fr: "relevés" } },
+          { from: "routes", to: "server" },
+          { from: "server", to: "db", sides: "bt", label: "sqlx" },
+          { from: "server", to: "tasks", dashed: true, label: { es: "subórdenes", en: "subcommands", fr: "sous-commandes" } },
+          { from: "tasks", to: "py", label: { es: "invoca", en: "calls", fr: "appelle" } },
+          { from: "py", to: "files", label: { es: "fotos tratadas", en: "processed photos", fr: "photos traitées" } },
+          { from: "tasks", to: "mail", sides: "bt", label: { es: "alertas", en: "alerts", fr: "alertes" } }
+        ],
+        pipeline: [
+          { label: "Git", sub: "dev → main · PR" },
+          { label: "Build", sub: "fmt · clippy · tests · tsc" },
+          { label: { es: "Contrato", en: "Contract", fr: "Contrat" }, sub: { es: "OpenAPI al día", en: "OpenAPI up to date", fr: "OpenAPI à jour" } },
+          { label: { es: "Integración", en: "Integration", fr: "Intégration" }, sub: { es: "MariaDB desechable", en: "throwaway MariaDB", fr: "MariaDB jetable" } },
+          { label: { es: "Despliegue", en: "Deploy", fr: "Déploiement" }, sub: { es: "merge a main", en: "merge to main", fr: "merge vers main" } },
+          { label: "Rollback", sub: { es: "workflow dedicado", en: "dedicated workflow", fr: "workflow dédié" } }
         ]
       }
     },
