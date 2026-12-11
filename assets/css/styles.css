@@ -1061,6 +1061,18 @@ section[id] { scroll-margin-top: 72px; }
   :root[data-theme="dark"][lang="es"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-es.svg"); }
   :root[lang="fr"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-fr.svg"); }
   :root[data-theme="dark"][lang="fr"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-fr.svg"); }
+  /* Once globe.js draws the Earth itself, the sky comes without its still globe. */
+  .wallpaper .globe { position: absolute; display: none; pointer-events: none; }
+  .desk-on.globe-on.wp-2 .wallpaper .globe { display: block; }
+  .desk-on.globe-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-en-bg.svg"); }
+  :root[data-theme="dark"].desk-on.globe-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-en-bg.svg"); }
+  :root[lang="es"].desk-on.globe-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-es-bg.svg"); }
+  :root[data-theme="dark"][lang="es"].desk-on.globe-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-es-bg.svg"); }
+  :root[lang="fr"].desk-on.globe-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-fr-bg.svg"); }
+  :root[data-theme="dark"][lang="fr"].desk-on.globe-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-fr-bg.svg"); }
+  .desk-on.globe-hover body, .desk-on.globe-hover .desk-idle { cursor: grab; }
+  .desk-on.globe-drag body, .desk-on.globe-drag .desk-idle { cursor: grabbing; user-select: none; }
+  .desk-on.globe-on .desk-idle { touch-action: pinch-zoom; }
   .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg?v=2"); }
   :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg?v=2"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }

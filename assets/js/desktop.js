@@ -84,10 +84,12 @@
   // The dock offers the CV of the current language: the hero button already knows which.
   on("dockCv", function () { var cv = $("heroCvBtn"); if (cv && cv.href) this.href = cv.href; });
   // Wallpapers: the button goes round them; the choice is remembered.
-  var WALLPAPERS = 3, FIRST = 3, wallpaper = FIRST; // the circuit board comes first
+  var WALLPAPERS = 3, FIRST = 3, globeAsked = false, wallpaper = FIRST; // the circuit board comes first
   function setWallpaper(n) {
     wallpaper = n >= 1 && n <= WALLPAPERS ? n : FIRST;
     for (var k = 1; k <= WALLPAPERS; k++) root.classList.toggle("wp-" + k, k === wallpaper);
+    // The sky is the one wallpaper with something to turn: its script comes only when asked for.
+    if (wallpaper === 2 && !globeAsked) { globeAsked = true; var s = document.createElement("script"); s.src = "assets/js/globe.js?v=1"; s.async = true; document.head.appendChild(s); }
   }
   on("dockWallpaper", function () {
     setWallpaper(wallpaper % WALLPAPERS + 1);
