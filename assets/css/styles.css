@@ -1049,12 +1049,12 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on body { background-color: var(--desk); background-image: none; }
   .desk-on .wallpaper { display: block; position: fixed; inset: 0; z-index: -1; background: var(--desk) center / cover no-repeat; }
   /* The map and the sky carry words: one file per language (English when unknown). */
-  .desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-en.svg"); }
-  :root[data-theme="dark"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-en.svg"); }
-  :root[lang="es"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-es.svg"); }
-  :root[data-theme="dark"][lang="es"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-es.svg"); }
-  :root[lang="fr"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-fr.svg"); }
-  :root[data-theme="dark"][lang="fr"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-fr.svg"); }
+  .desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-en.svg?v=2"); }
+  :root[data-theme="dark"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-en.svg?v=2"); }
+  :root[lang="es"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-es.svg?v=2"); }
+  :root[data-theme="dark"][lang="es"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-es.svg?v=2"); }
+  :root[lang="fr"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-fr.svg?v=2"); }
+  :root[data-theme="dark"][lang="fr"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-fr.svg?v=2"); }
   .desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-en.svg"); }
   :root[data-theme="dark"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-en.svg"); }
   :root[lang="es"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-es.svg"); }
