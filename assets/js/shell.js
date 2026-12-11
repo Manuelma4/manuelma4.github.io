@@ -13,8 +13,32 @@
   var dockBtn = document.getElementById("dockShell");
   if (!SITE || !win || !out || !input || !form || !dockBtn || !window.deskWindow) return;
 
-  var cwd = [], history = [], cursor = 0, greeted = false;
-  var COMMANDS = ["help", "ls", "cd", "cat", "open", "tree", "pwd", "whoami", "date", "history", "clear", "git", "lang", "theme", "echo", "exit"];
+  var cwd = [], history = [], cursor = 0, greeted = false, born = Date.now();
+  var COMMANDS = ["help", "ls", "cd", "cat", "open", "tree", "grep", "man", "neofetch", "files", "settings", "pwd", "whoami", "date", "history", "clear", "git", "lang", "theme", "echo", "exit"];
+  // man: how each command is written, and what it does.
+  var MAN = {
+    help: ["help", "List the commands."],
+    ls: ["ls [path]", "List what a folder holds. Folders end with a slash; programs are in colour."],
+    cd: ["cd [folder]", "Enter a folder. cd .. goes up one level, cd alone goes back to ~."],
+    cat: ["cat <file>", "Print a file. Headings, keys and links are coloured."],
+    open: ["open <file>", "Show the file in the profile, open its link, or start the program."],
+    tree: ["tree [folder]", "Print a folder and everything under it."],
+    grep: ["grep <text> [path]", "Search the files under a path, the current folder by default. Case is ignored."],
+    man: ["man <command>", "Explain a command."],
+    neofetch: ["neofetch", "A summary of this site and of the screen it is shown on."],
+    files: ["files", "Open the file explorer: the same tree, with the mouse."],
+    settings: ["settings", "Open the settings: wallpaper, theme, language, top bar, sound."],
+    pwd: ["pwd", "Print the current folder."],
+    whoami: ["whoami", "Print whose site this is."],
+    date: ["date", "Print the date and time in Paris."],
+    history: ["history", "List the commands typed in this terminal."],
+    clear: ["clear", "Empty the screen. Ctrl + L does the same."],
+    git: ["git remote -v | git status", "Show where the source of this site lives."],
+    lang: ["lang es|en|fr", "Switch the language of the page. The terminal itself stays in English."],
+    theme: ["theme", "Switch between the light and the dark theme."],
+    echo: ["echo <text>", "Print the text back."],
+    exit: ["exit", "Close the terminal."]
+  };
 
   function lang() { var l = document.documentElement.lang; return SITE.ui[l] ? l : "en"; }
   function t(key) { return SITE.ui.en[key] || key; }
@@ -112,6 +136,61 @@
     });
   }
 
+  // cat in colour: headings, "key: value" lines and links.
+  function colour(lines) {
+    return lines.map(function (line) {
+      if (/^#+ /.test(line)) return '<span class="sh-h">' + esc(line) + "</span>";
+      var key = /^([a-z][a-z ]{1,14}): (.*)$/.exec(line);
+      if (key && !/^https?$/.test(key[1])) return '<span class="sh-key">' + esc(key[1]) + ":</span> " + linkify(key[2]);
+      return linkify(line);
+    }).join("\n");
+  }
+  function walk(node, path, each) {
+    names(node).forEach(function (name) {
+      var child = node.dir[name], here = path.concat([name]);
+      if (child.dir) walk(child, here, each); else each(child, here);
+    });
+  }
+  function grep(text, from) {
+    var found = resolve(from || "."), needle = text.toLowerCase(), hits = 0, shown = 0, MAX = 30;
+    if (!found) { err("grep", from, "shell_nofile"); return; }
+    function scan(node, path) {
+      (node.lines || []).forEach(function (line) {
+        var at = line.toLowerCase().indexOf(needle);
+        if (at < 0) return;
+        hits++;
+        if (shown >= MAX) return;
+        shown++;
+        print('<span class="sh-dir">' + esc(path.join("/")) + '</span><span class="sh-dim">:</span> ' + esc(line.slice(0, at)) + '<mark class="sh-hit">' + esc(line.slice(at, at + needle.length)) + "</mark>" + esc(line.slice(at + needle.length)));
+      });
+    }
+    if (found.node.dir) walk(found.node, found.parts.slice(cwd.length), scan); else scan(found.node, [from]);
+    if (!hits) print('<span class="sh-dim">no match for "' + esc(text) + '"</span>');
+    else if (hits > shown) print('<span class="sh-dim">… and ' + (hits - shown) + " more lines</span>");
+  }
+  function neofetch() {
+    var files = 0, folders = 0, root = document.documentElement, wp = /\bwp-(\d)\b/.exec(root.className);
+    (function count(node) { names(node).forEach(function (n) { if (node.dir[n].dir) { folders++; count(node.dir[n]); } else files++; }); })(build());
+    var up = Math.max(0, Math.round((Date.now() - born) / 60000));
+    var info = [
+      '<span class="sh-ps">manuel@SWE</span>',
+      '<span class="sh-dim">----------</span>',
+      "<b>Name</b>       " + esc(SITE.meta.name),
+      "<b>Role</b>       " + esc(L(SITE.meta.role)),
+      "<b>Location</b>   " + esc(L(SITE.meta.location)),
+      "<b>Site</b>       HTML, CSS and JavaScript, no build step",
+      "<b>Shell</b>      shell.js (it only reads; nothing is executed)",
+      "<b>Files</b>      " + files + " in " + folders + " folders",
+      "<b>Languages</b>  es · en · fr (now " + lang() + ")",
+      "<b>Look</b>       " + (root.getAttribute("data-theme") || "light") + " theme, " + (["", "azufral", "sky", "circuit"][wp ? +wp[1] : 3] || "circuit") + " wallpaper",
+      "<b>Screen</b>     " + window.innerWidth + "×" + window.innerHeight,
+      "<b>Uptime</b>     " + (up < 1 ? "less than a minute" : up + " min") + " in this tab",
+      '<span class="sh-sw sh-sw1"></span><span class="sh-sw sh-sw2"></span><span class="sh-sw sh-sw3"></span><span class="sh-sw sh-sw4"></span><span class="sh-sw sh-sw5"></span>'
+    ];
+    var art = ["  __  __ ", " |  \\/  |", " | \\  / |", " | |\\/| |", " | |  | |", " |_|  |_|", "         "];
+    print(info.map(function (line, i) { return '<span class="sh-art">' + (art[i] || art[6]) + "</span>   " + line; }).join("\n"));
+  }
+
   function prompt() { return "manuel@SWE:~" + (cwd.length ? "/" + cwd.join("/") : "") + "$"; }
   function refreshPrompt() {
     document.getElementById("shellPs").textContent = prompt();
@@ -137,7 +216,6 @@
     var args = line.trim().split(/\s+/), cmd = args.shift(), rest = args.filter(function (a) { return a.charAt(0) !== "-"; });
     var found, node;
     if (!cmd) return;
-    if (cmd === "man") cmd = "help";
     if (cmd.indexOf("./") === 0 || /\.sh$/.test(cmd)) {
       found = resolve(cmd);
       if (found && found.node.exe) { print(esc(t("shell_opening") + " " + cmd.replace(/^\.\//, "") + "…")); launch(found.node); }
@@ -146,6 +224,18 @@
     }
     switch (cmd) {
       case "help": print(esc(t("shell_help"))); break;
+      case "man":
+        if (!rest[0]) print(esc(t("shell_usage") + ": man <command>") + '\n<span class="sh-dim">' + esc(COMMANDS.join("  ")) + "</span>");
+        else if (!MAN[rest[0]]) err("man", rest[0], "shell_notfound");
+        else print('<span class="sh-h">' + esc(rest[0].toUpperCase()) + "</span>\n    " + esc(MAN[rest[0]][0]) + "\n\n    " + esc(MAN[rest[0]][1]));
+        break;
+      case "grep":
+        if (!rest[0]) print(esc(t("shell_usage") + ": grep <text> [path]")); else grep(rest[0], rest[1]);
+        break;
+      case "neofetch": neofetch(); break;
+      case "files": case "settings":
+        if (window.deskApp) { print(esc(t("shell_opening") + " " + cmd + "…")); window.deskApp(cmd); } else err(cmd, "", "shell_notfound");
+        break;
       case "pwd": print("~" + (cwd.length ? "/" + esc(cwd.join("/")) : "")); break;
       case "whoami": print(esc(SITE.meta.name) + "\n" + esc(L(SITE.meta.role))); break;
       case "date": print(esc(new Date().toLocaleString("en", { timeZone: "Europe/Paris", dateStyle: "full", timeStyle: "short" }) + " (Paris)")); break;
@@ -188,7 +278,7 @@
         else if (node.dir) err("cat", rest[0], "shell_isdir");
         else if (node.exe) print('<span class="sh-dim">#!/bin/sh — ./' + esc(found.parts[found.parts.length - 1]) + "</span>");
         else {
-          print(linkify(node.lines.join("\n")));
+          print(colour(node.lines));
           if (node.target) print('<span class="sh-dim">→ ' + esc(t("shell_more") + " " + rest[0]) + "</span>");
         }
         break;
@@ -206,22 +296,57 @@
     }
   }
 
-  function complete() {
-    var value = input.value, cut = value.lastIndexOf(" ") + 1, word = value.slice(cut), options;
+  // What could follow the last word: commands for the first one, names of the tree after it.
+  function candidates(value) {
+    var cut = value.lastIndexOf(" ") + 1, word = value.slice(cut), options;
     if (cut === 0 && word.indexOf("/") < 0) options = COMMANDS.filter(function (c) { return c.indexOf(word) === 0; }).map(function (c) { return c + " "; });
+    else if (/^man\s+$/.test(value.slice(0, cut))) options = COMMANDS.filter(function (c) { return c.indexOf(word) === 0; });
     else {
       var slash = word.lastIndexOf("/") + 1, base = word.slice(slash), found = resolve(word.slice(0, slash) || ".");
-      if (!found || !found.node.dir) return;
+      if (!found || !found.node.dir) return null;
       options = names(found.node).filter(function (n) { return n.indexOf(base) === 0; }).map(function (n) { return word.slice(0, slash) + n + (found.node.dir[n].dir ? "/" : " "); });
     }
-    if (!options.length) return;
-    if (options.length === 1) { input.value = value.slice(0, cut) + options[0]; return; }
+    if (!options.length) return null;
     var prefix = options[0];
     options.forEach(function (o) { while (o.indexOf(prefix) !== 0) prefix = prefix.slice(0, -1); });
-    input.value = value.slice(0, cut) + prefix.replace(/ $/, "");
-    print('<span class="sh-dim">' + esc(options.map(function (o) { return o.trim(); }).join("   ")) + "</span>");
-    out.scrollTop = out.scrollHeight;
+    return { cut: cut, options: options, prefix: options.length === 1 ? prefix : prefix.replace(/ $/, "") };
   }
+  function complete() {
+    var value = input.value, c = candidates(value);
+    if (!c) return;
+    input.value = value.slice(0, c.cut) + c.prefix;
+    if (c.options.length > 1) {
+      print('<span class="sh-dim">' + esc(c.options.map(function (o) { return o.trim(); }).join("   ")) + "</span>");
+      out.scrollTop = out.scrollHeight;
+    }
+    hint();
+  }
+  /* The suggestion shown in grey after the cursor: the last command typed that starts
+     the same way, or else the one way the word can be completed. → accepts it. */
+  var ghost = document.createElement("span");
+  ghost.className = "shell-ghost"; ghost.setAttribute("aria-hidden", "true"); form.appendChild(ghost);
+  function suggest(value) {
+    if (!value.trim()) return "";
+    for (var i = history.length - 1; i >= 0; i--) if (history[i].length > value.length && history[i].indexOf(value) === 0) return history[i];
+    var c = candidates(value), full = c ? value.slice(0, c.cut) + c.prefix.replace(/ $/, "") : "";
+    return full.length > value.length ? full : "";
+  }
+  function hint() {
+    var value = input.value, s = input.selectionStart === value.length && input.scrollWidth <= input.clientWidth + 1 ? suggest(value) : "";
+    ghost.textContent = "";
+    if (!s) { ghost.hidden = true; return; }
+    var typed = document.createElement("span"), rest = document.createElement("span");
+    typed.textContent = value; typed.className = "shell-ghost-typed"; rest.textContent = s.slice(value.length); rest.className = "shell-ghost-rest";
+    ghost.appendChild(typed); ghost.appendChild(rest);
+    var cs = window.getComputedStyle(input);
+    ghost.style.left = input.offsetLeft + "px"; ghost.style.top = input.offsetTop + "px"; ghost.style.height = input.offsetHeight + "px"; ghost.style.fontSize = cs.fontSize;
+    ghost.hidden = false; ghost.setAttribute("data-full", s);
+  }
+  function accept() { if (ghost.hidden) return false; input.value = ghost.getAttribute("data-full"); hint(); return true; }
+  ghost.addEventListener("click", function () { accept(); input.focus({ preventScroll: true }); });
+  input.addEventListener("input", hint);
+  input.addEventListener("blur", function () { ghost.hidden = true; });
+  input.addEventListener("focus", hint);
 
   form.addEventListener("submit", function (e) {
     e.preventDefault();
@@ -230,11 +355,14 @@
     print('<span class="sh-ps">' + esc(prompt()) + '</span> <span class="sh-cmd">' + esc(line) + "</span>");
     if (line.trim()) { history.push(line.trim()); cursor = history.length; run(line); }
     out.scrollTop = out.scrollHeight;
+    hint();
   });
   input.addEventListener("keydown", function (e) {
+    if (e.altKey) return; // Alt + Shift + arrows move the window
     if (e.key === "Tab") { e.preventDefault(); complete(); }
-    else if (e.key === "ArrowUp") { e.preventDefault(); if (cursor > 0) input.value = history[--cursor]; }
-    else if (e.key === "ArrowDown") { e.preventDefault(); cursor = Math.min(history.length, cursor + 1); input.value = history[cursor] || ""; }
+    else if ((e.key === "ArrowRight" || e.key === "End") && input.selectionStart === input.value.length) { if (accept()) e.preventDefault(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); if (cursor > 0) input.value = history[--cursor]; hint(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); cursor = Math.min(history.length, cursor + 1); input.value = history[cursor] || ""; hint(); }
     else if (e.key === "l" && e.ctrlKey) { e.preventDefault(); out.innerHTML = ""; }
   });
   document.getElementById("shellBody").addEventListener("click", function (e) {

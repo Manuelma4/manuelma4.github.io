@@ -1256,6 +1256,18 @@ section[id] { scroll-margin-top: 72px; }
   .shell-out .sh-exe { color: var(--accent); font-weight: 600; }
   .shell-out .sh-err { color: #c9584d; }
   .shell-out .sh-dim { color: var(--muted); }
+  .shell-out .sh-h { color: var(--accent); font-weight: 700; }
+  .shell-out .sh-key { color: var(--primary); }
+  .shell-out .sh-hit { padding: 0 1px; border-radius: 3px; background: var(--accent-tint); color: var(--ink); font-weight: 700; }
+  .shell-out .sh-art { color: var(--primary); font-weight: 700; }
+  .shell-out b { color: var(--accent); font-weight: 600; }
+  .shell-out .sh-sw { display: inline-block; width: 22px; height: 12px; vertical-align: middle; }
+  .sh-sw1 { background: var(--primary); } .sh-sw2 { background: var(--accent); } .sh-sw3 { background: #c9584d; } .sh-sw4 { background: var(--ink-2); } .sh-sw5 { background: var(--border-strong); }
+  .shell-line { position: relative; }
+  .shell-ghost { position: absolute; display: flex; align-items: center; max-width: 100%; overflow: hidden; white-space: pre; pointer-events: none; }
+  .shell-ghost[hidden] { display: none; }
+  .shell-ghost-typed { visibility: hidden; }
+  .shell-ghost-rest { color: var(--muted); opacity: .75; pointer-events: auto; cursor: pointer; }
   .shell-out a { color: var(--primary); text-decoration: underline; text-underline-offset: 2px; }
   .shell-line { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
   .shell-ps { flex-shrink: 0; white-space: nowrap; }

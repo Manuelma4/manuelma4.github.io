@@ -325,7 +325,7 @@ window.SITE = {
       shell_file: "terminal",
       shell_input: "Command",
       shell_welcome: "This site as a repository. Type help for the commands; Tab completes names.",
-      shell_help: "ls [path]        list files and folders\ncd <folder>      enter a folder (cd .. goes up, cd goes back to ~)\ncat <file>       print a file\nopen <file>      open it in the profile, or open its link\ntree             print the whole tree\ngit remote -v    link to the repository\nwhoami · pwd · date · history · clear\nlang es|en|fr    switch language\ntheme            switch between light and dark\n./pipeline.sh · ./bs48.sh    open a game\nexit             close the terminal",
+      shell_help: "ls [path]        list files and folders\ncd <folder>      enter a folder (cd .. goes up, cd goes back to ~)\ncat <file>       print a file\nopen <file>      open it in the profile, or open its link\ntree             print the whole tree\ngrep <text>      search every file\nman <command>    explain a command\nneofetch         about this site\nfiles · settings open those windows\ngit remote -v    link to the repository\nwhoami · pwd · date · history · clear\nlang es|en|fr    switch language\ntheme            switch between light and dark\n./pipeline.sh · ./bs48.sh    open a game\nexit             close the terminal\n\nTab completes; → accepts the grey suggestion after the cursor.",
       shell_notfound: "command not found. Try help",
       shell_nofile: "no such file or directory",
       shell_isdir: "is a directory: use ls or cd",

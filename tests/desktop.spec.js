@@ -169,6 +169,27 @@ test("terminal: English in every language", async ({ page }) => {
   await expect(page.locator("#bsWin")).toBeVisible();
 });
 
+test("terminal: man, grep, neofetch and the suggestion after the cursor", async ({ page }) => {
+  const errors = await open(page);
+  await page.locator("#dockShell").click();
+  const input = page.locator("#shellInput"), out = page.locator("#shellOut");
+  const run = async (line) => { await input.fill(line); await input.press("Enter"); };
+  await run("man grep");
+  await expect(out).toContainText("grep <text> [path]");
+  await run("grep databricks certifications");
+  await expect(out.locator("mark.sh-hit").first()).toHaveText(/databricks/i);
+  await run("grep zzzzzz");
+  await expect(out).toContainText('no match for "zzzzzz"');
+  await run("neofetch");
+  await expect(out).toContainText("no build step");
+  await run("cat skills.md");
+  await input.pressSequentially("cat sk");
+  await expect(page.locator(".shell-ghost-rest")).toHaveText("ills.md");
+  await input.press("ArrowRight");
+  await expect(input).toHaveValue("cat skills.md");
+  expect(errors).toEqual([]);
+});
+
 test("a program opened from a full-screen terminal comes in front of it", async ({ page }) => {
   const errors = await open(page);
   await page.click("#dockShell");
