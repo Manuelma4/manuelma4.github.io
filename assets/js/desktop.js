@@ -55,6 +55,17 @@
     this.setAttribute("aria-pressed", max ? "true" : "false");
     refresh();
   });
+  // The top bar goes away and comes back like a taskbar (not on phones: it holds the menu).
+  function setBar(hidden) {
+    hidden = !!hidden && !phone.matches;
+    root.classList.toggle("bar-hidden", hidden);
+    try { localStorage.setItem("barHidden", hidden ? "1" : "0"); } catch (e) { /* private mode */ }
+    refresh();
+  }
+  on("barHide", function () { setBar(true); var s = $("barShow"); if (s) s.focus({ preventScroll: true }); });
+  on("barShow", function () { setBar(false); var h = $("barHide"); if (h) h.focus({ preventScroll: true }); });
+  try { if (localStorage.getItem("barHidden") === "1" && !phone.matches) root.classList.add("bar-hidden"); } catch (e) { /* private mode */ }
+  function barH() { return root.classList.contains("bar-hidden") ? 0 : 56; }
   on("termHint", function () { var shell = $("dockShell"); if (shell && !shell.classList.contains("is-running")) shell.click(); });
   on("deskReopen", function () { openProfile(); dockProfile.focus({ preventScroll: true }); });
   on("dockProfile", function () {
@@ -78,6 +89,7 @@
   // Maximised belongs to one layout: drop it when the layout changes.
   var onWide = function () {
     root.classList.remove("desk-max");
+    if (phone.matches) root.classList.remove("bar-hidden");
     Array.prototype.forEach.call(document.querySelectorAll(".win.is-max .win-max"), function (b) { b.click(); });
     refresh();
   };
@@ -100,7 +112,7 @@
     edgeR.style.left = r.right + "px";
     corners.forEach(function (c) {
       c.node.style.left = (c.left ? r.left : r.right) + "px";
-      if (c.top) c.node.style.top = Math.max(56, r.top) + "px";
+      if (c.top) c.node.style.top = Math.max(barH(), r.top) + "px";
     });
   }
   function bindEdge(edge) {
@@ -159,7 +171,7 @@
       if (phone.matches) return; // a sheet: CSS places it
       // Keep clear of the dock: a column on the left when wide, a bar at the bottom otherwise.
       x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(wide.matches ? 112 : 8, x));
-      y = Math.max(64, Math.min(window.innerHeight - win.offsetHeight - (wide.matches ? 8 : 80), y));
+      y = Math.max(barH() + 8, Math.min(window.innerHeight - win.offsetHeight - (wide.matches ? 8 : 80), y));
       win.style.left = x + "px"; win.style.top = y + "px";
     }
     function front() {
@@ -245,7 +257,7 @@
           if (L) win.style.left = (from.left + from.w - width) + "px";
         }
         if (T || B) {
-          var maxH = T ? from.top + from.h - 64 : window.innerHeight - from.top - (wide.matches ? 8 : 80);
+          var maxH = T ? from.top + from.h - barH() - 8 : window.innerHeight - from.top - (wide.matches ? 8 : 80);
           var height = Math.min(maxH, Math.max(200, from.h + (T ? -dy : dy)));
           win.style.height = height + "px";
           win.style.setProperty("--win-h", height + "px");

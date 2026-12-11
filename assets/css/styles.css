@@ -1064,6 +1064,18 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg"); }
   :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
+  /* The top bar can be put away like a taskbar: a tab at the top edge brings it back. */
+  .desk-on .navbar { transition: transform var(--dur-base) ease, visibility 0s, box-shadow var(--dur-base) ease, background-color var(--dur-base) ease; }
+  .desk-on .bar-toggle { display: inline-flex; align-items: center; justify-content: center; width: 32px; height: 40px; margin-left: 4px; border: 0; border-radius: var(--radius-m); background: none; color: var(--muted); cursor: pointer; }
+  .desk-on .bar-toggle:hover { color: var(--ink); background: var(--surface-2); }
+  .desk-on.bar-hidden .navbar { transform: translateY(-100%); visibility: hidden; transition: transform var(--dur-base) ease, visibility 0s var(--dur-base); }
+  .desk-on.bar-hidden .bar-show { display: flex; align-items: center; justify-content: center; position: fixed; top: 0; left: 50%; z-index: 97; width: 64px; height: 18px; margin-left: -32px; padding: 0; border: 1px solid var(--border-strong); border-top: 0; border-radius: 0 0 10px 10px; background: var(--surface); color: var(--muted); cursor: pointer; opacity: .75; transition: height var(--dur-quick) ease, opacity var(--dur-quick) ease; }
+  .desk-on.bar-hidden .bar-show::before { content: ""; position: absolute; inset: -4px -16px -14px; }
+  .desk-on.bar-hidden .bar-show:hover, .desk-on.bar-hidden .bar-show:focus-visible { height: 24px; opacity: 1; color: var(--primary); }
+  .desk-on.bar-hidden .term-bar { top: 0; }
+  .desk-on.bar-hidden.desk-max .term { margin-top: 0; }
+  .desk-on.bar-hidden .win.is-max:not([hidden]) { top: 0 !important; height: 100vh !important; }
+  @media (max-width: 759.98px), (max-height: 520px) and (pointer: coarse) { .desk-on .bar-toggle { display: none; } }
   .dock-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; padding: 8px 4px 6px; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--ink); cursor: pointer; transition: background-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
   .dk-icon { width: 48px; height: 48px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
   .dock-item:hover, .dock-item:focus-visible { background: color-mix(in srgb, var(--primary) 16%, transparent); }
@@ -1091,7 +1103,7 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on.desk-max .term { width: 100%; margin: 56px 0 0 0; border-radius: 0; box-shadow: none; }
   .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 104px; text-align: center; animation: win-in var(--dur-base) ease-out; }
 }
-.win, .stickers, .term-edge { display: none; }
+.win, .stickers, .term-edge, .bar-toggle, .bar-show { display: none; }
 @media screen {
   /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
   @media (min-width: 1200px) { .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
