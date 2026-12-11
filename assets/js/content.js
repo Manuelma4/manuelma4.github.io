@@ -2812,7 +2812,7 @@ window.SITE = {
     {
       icon: "brain",
       name: { es: "IA y machine learning", en: "AI & Machine Learning", fr: "IA et machine learning" },
-      items: ["RAG", "AI Agents", "Model Context Protocol (MCP)", "Claude", "Claude Code", "Azure OpenAI Service", "Azure AI Search", "Ollama", "ChromaDB", "RAG Evaluation", "Hybrid Retrieval", "PyTorch", "Scikit-learn"],
+      items: ["RAG", "AI Agents", "Model Context Protocol (MCP)", "Claude", "Claude Code", "Azure OpenAI Service", "Azure AI Search", "Ollama", "ChromaDB", "RAG Evaluation", "Hybrid Retrieval", "PyTorch", "Hugging Face", "CUDA", "Scikit-learn"],
       familiar: ["Qdrant", "TensorFlow"]
     },
     {
