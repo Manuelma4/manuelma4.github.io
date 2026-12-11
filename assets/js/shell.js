@@ -164,7 +164,8 @@
         print('<span class="sh-dir">' + esc(path.join("/")) + '</span><span class="sh-dim">:</span> ' + esc(line.slice(0, at)) + '<mark class="sh-hit">' + esc(line.slice(at, at + needle.length)) + "</mark>" + esc(line.slice(at + needle.length)));
       });
     }
-    if (found.node.dir) walk(found.node, found.parts.slice(cwd.length), scan); else scan(found.node, [from]);
+    var under = found.parts.slice(0, cwd.length).join("/") === cwd.join("/"); // below the current folder: paths from here; else from ~
+    if (found.node.dir) walk(found.node, under ? found.parts.slice(cwd.length) : ["~"].concat(found.parts), scan); else scan(found.node, [from]);
     if (!hits) print('<span class="sh-dim">no match for "' + esc(text) + '"</span>');
     else if (hits > shown) print('<span class="sh-dim">… and ' + (hits - shown) + " more lines</span>");
   }
@@ -226,7 +227,7 @@
       case "help": print(esc(t("shell_help"))); break;
       case "man":
         if (!rest[0]) print(esc(t("shell_usage") + ": man <command>") + '\n<span class="sh-dim">' + esc(COMMANDS.join("  ")) + "</span>");
-        else if (!MAN[rest[0]]) err("man", rest[0], "shell_notfound");
+        else if (!Object.prototype.hasOwnProperty.call(MAN, rest[0])) err("man", rest[0], "shell_notfound");
         else print('<span class="sh-h">' + esc(rest[0].toUpperCase()) + "</span>\n    " + esc(MAN[rest[0]][0]) + "\n\n    " + esc(MAN[rest[0]][1]));
         break;
       case "grep":
@@ -343,6 +344,7 @@
     ghost.hidden = false; ghost.setAttribute("data-full", s);
   }
   function accept() { if (ghost.hidden) return false; input.value = ghost.getAttribute("data-full"); hint(); return true; }
+  ghost.addEventListener("mousedown", function (e) { e.preventDefault(); }); // the input keeps the focus, so the suggestion is still there for the click
   ghost.addEventListener("click", function () { accept(); input.focus({ preventScroll: true }); });
   input.addEventListener("input", hint);
   input.addEventListener("blur", function () { ghost.hidden = true; });

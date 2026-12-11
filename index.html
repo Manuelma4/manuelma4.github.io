@@ -79,7 +79,7 @@
     var wp = 0;
     try { wp = +localStorage.getItem("wallpaper"); } catch (e) {}
     document.documentElement.classList.add("desk-on", "wp-" + (wp >= 1 && wp <= 3 ? wp : 3));
-    window.addEventListener("load", function () { if (!window.deskWindow) document.documentElement.classList.remove("desk-on"); });
+    window.addEventListener("load", function () { if (!window.deskReady) document.documentElement.classList.remove("desk-on"); });
   }
   // <main> ships prerendered in English. For a Spanish or French visitor, keep it
   // hidden until app.js has rendered their language (same detection as app.js),
@@ -369,6 +369,9 @@
 
 
 
+
+
+
   <!-- ABOUT -->
   <section id="about">
     <div class="container">
@@ -557,8 +560,8 @@
 <script src="assets/js/content.js?v=53" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
 <script src="assets/js/app.js?v=34" defer></script>
-<script src="assets/js/desktop.js?v=21" defer></script>
-<script src="assets/js/shell.js?v=7" defer></script>
+<script src="assets/js/desktop.js?v=22" defer></script>
+<script src="assets/js/shell.js?v=8" defer></script>
 <script src="assets/js/pipeline.js?v=3" defer></script>
 <script src="assets/js/bs48.js?v=4" defer></script>
 </body>

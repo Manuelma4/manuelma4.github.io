@@ -216,6 +216,7 @@
     var bar = win.querySelector(".win-bar"), placed = false, drag = null;
     // Where a window was left and how big is remembered; which ones are open, only until the tab is closed.
     function remember() {
+      if (before) return; // a half of the screen is not its own size
       if (passing || phone.matches || win.hidden || win.classList.contains("is-max")) return;
       var all = load(local, "deskWins", {});
       all[win.id] = { l: win.offsetLeft, t: win.offsetTop, w: win.style.width ? win.offsetWidth : 0, h: win.classList.contains("has-h") ? win.offsetHeight : 0 };
@@ -443,8 +444,9 @@
   document.addEventListener("keydown", function (e) {
     if (!e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey || phone.matches) return;
     var key = e.key.length === 1 && /[a-z]/i.test(e.key) ? e.key.toLowerCase() : /^Key[A-Z]$/.test(e.code || "") && e.key.length === 1 ? e.code.slice(3).toLowerCase() : e.key;
-    var a = frontWin(), max = $("termMax"), field = e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
-    if (/^Arrow/.test(key) && field && /Mac|iP/.test(navigator.platform || "")) return; // there it selects by word
+    var a = frontWin(), max = wide.matches ? $("termMax") : null, field = e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+    if (field && /Mac|iP/.test(navigator.platform || "")) return; // there Option + Shift selects by word and types characters
+    if (root.classList.contains("has-palette") || document.querySelector("dialog[open]")) return; // something modal is in front
     if (key === "ArrowLeft" || key === "ArrowRight") { if (!a) return; a.snap(key === "ArrowLeft" ? "left" : "right"); }
     else if (key === "ArrowUp") { if (a) a.snap("top"); else if (max && !isClosed() && !root.classList.contains("desk-max")) max.click(); else return; }
     else if (key === "ArrowDown") { if (a) a.restore(); else if (max && root.classList.contains("desk-max")) max.click(); else return; }
@@ -472,14 +474,18 @@
     document.head.appendChild(s);
   }
   window.deskApp = app;
-  on("dockFiles", function () { if (!window.deskApps) app("files"); });
+  on("dockFiles", function () { if (!$("filesWin")) app("files"); }); // once it is built, the window answers its own icon
 
   /* Stickers are moved with the mouse and stay where they are left, in this browser.
      They sit behind the page, so the pointer never reaches them: a press counts when
      it lands on the bare desktop, over one of them. */
   var stickerBox = document.querySelector(".stickers"), stickers = stickerBox ? Array.prototype.slice.call(stickerBox.querySelectorAll(".sticker")) : [];
-  var movedTo = load(local, "stickers", {}), sdrag = null;
+  var movedTo = {}, sdrag = null;
   function stickerName(el) { return (/\bst-([\w-]+)/.exec(el.className) || [])[1]; }
+  (function () { // only what this page could have written is kept
+    var kept = load(local, "stickers", {});
+    stickers.forEach(function (el) { var n = stickerName(el), at = kept[n]; if (Array.isArray(at) && at.length === 2 && isFinite(at[0]) && isFinite(at[1])) movedTo[n] = [+at[0], +at[1]]; });
+  })();
   function placeStickers() {
     if (!stickerBox || !stickerBox.offsetWidth) return;
     var W = stickerBox.offsetWidth, H = stickerBox.offsetHeight;
@@ -506,7 +512,7 @@
     else if (keep && /^cert-/.test(stickerName(el))) app("cert", stickerName(el)); // a click on a badge shows the certificate
   }
   document.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0 || e.pointerType === "touch") return;
+    if (e.button !== 0 || e.ctrlKey || e.pointerType === "touch") return; // Ctrl + click is the right click of a Mac
     var el = stickerAt(e);
     if (!el) return;
     var r = el.getBoundingClientRect(), b = stickerBox.getBoundingClientRect(), at = movedTo[stickerName(el)] || [0, 0];
@@ -583,6 +589,7 @@
     var first = menu.querySelector("button"); if (first) first.focus({ preventScroll: true });
   }
   document.addEventListener("contextmenu", function (e) {
+    dropSticker(false);
     if (phone.matches || !bare(e.target)) { closeMenu(); return; }
     e.preventDefault(); openMenu(e.clientX, e.clientY);
   });
@@ -614,5 +621,9 @@
   root.classList.add("desk-on");
   refresh();
   // The lazy windows left open before a reload come back too.
-  if (!phone.matches) load(session, "deskOpen", []).forEach(function (id) { if (id === "filesWin") app("files"); else if (id === "setWin") app("settings"); });
+  // (once every script has run: the files window reads the terminal's tree)
+  window.addEventListener("load", function () {
+    if (!phone.matches) load(session, "deskOpen", []).forEach(function (id) { if (id === "filesWin") app("files"); else if (id === "setWin") app("settings"); });
+  });
+  window.deskReady = true;
 })();

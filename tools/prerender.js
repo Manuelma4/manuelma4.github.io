@@ -61,6 +61,7 @@ server.listen(0, async () => {
       cards[lang] = await page.evaluate(() => document.querySelector("#home .hero-card").innerHTML.trim());
     }
     const HERO_END = "</section>";
+    if (!/id="home"/.test((main.match(/<section[^>]*>/) || [""])[0]) || main.indexOf(HERO_END) < 0) throw new Error("the first card is expected to be the first <section> of <main>");
     const cut = main.indexOf(HERO_END) + HERO_END.length;
     const extra = Object.keys(cards).map(l => `<template id="heroCard-${l}">${cards[l]}</template>`).join("\n") + "\n" +
       `<script>(function(){var r=document.documentElement,l=r.getAttribute("data-want"),t=l&&document.getElementById("heroCard-"+l),c=document.querySelector("#home .hero-card");if(t&&c){c.innerHTML=t.innerHTML;r.classList.add("hero-ready");}})();</script>`;

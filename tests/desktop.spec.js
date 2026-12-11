@@ -5,12 +5,14 @@ const WIDE = { width: 1440, height: 900 };
 const box = (page, sel) => page.locator(sel).evaluate((n) => { const r = n.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
 const wallpaper = (page) => page.locator(".wallpaper").evaluate((n) => getComputedStyle(n).backgroundImage.replace(/.*wallpaper-/, "").replace(/\.svg.*/, ""));
 const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+// desk-on is set before the scripts load: the desktop is ready when desktop.js has run to its end.
+const ready = (page) => page.waitForFunction(() => window.deskReady === true);
 async function open(page, size) {
   const errors = [];
   page.on("pageerror", (e) => errors.push(e.message));
   await page.setViewportSize(size || WIDE);
   await page.goto("/");
-  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  await ready(page);
   return errors;
 }
 async function drag(page, sel, to, grabX) {
@@ -281,7 +283,7 @@ test("stickers: moved with the mouse, kept after a reload, put back from the men
   expect(Math.abs(b.x - a.x - 40)).toBeLessThanOrEqual(2);
   expect(Math.abs(b.y - a.y - 180)).toBeLessThanOrEqual(2);
   await page.reload();
-  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  await ready(page);
   expect(await centre(page, ".st-tuquerres")).toEqual(b);
   await page.mouse.click(220, 600, { button: "right" });
   await page.locator(".desk-menu-item").last().click();
@@ -309,7 +311,7 @@ test("windows: place and size are remembered, the open ones come back after a re
   expect(await box(page, "#shellWin")).toEqual(left);
   await page.locator("#shellWin .win-close").click();
   await page.reload();
-  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  await ready(page);
   await expect(page.locator("#shellWin")).toBeHidden();
   await page.locator("#dockShell").click();
   expect(await box(page, "#shellWin")).toEqual(left);
@@ -343,6 +345,26 @@ test("files: the tree of the terminal, with the mouse", async ({ page }) => {
   await expect(page.locator("#filesWin .fx-text")).toContainText("#");
   await page.locator("#filesWin .fx-acts button").click();
   await expect(page).toHaveURL(/#work-/);
+  expect(errors).toEqual([]);
+});
+
+test("settings first, then files; closing settings gives the focus back", async ({ page }) => {
+  const errors = await open(page);
+  await page.locator("#dockShell").click();
+  await page.locator("#shellInput").fill("settings");
+  await page.locator("#shellInput").press("Enter");
+  await expect(page.locator("#setWin")).toBeVisible();
+  await page.locator('#setWin [data-v="fr"]').focus();
+  await page.keyboard.press("Enter");
+  await expect(page.locator('#setWin [data-v="fr"]')).toBeFocused();
+  await page.keyboard.press("Escape");
+  await expect(page.locator("#setWin")).toBeHidden();
+  await expect(page.locator("#shellInput")).toBeFocused();
+  await page.locator("#dockFiles").click();
+  await expect(page.locator("#filesWin")).toBeVisible();
+  await page.locator("#shellInput").fill("man constructor");
+  await page.locator("#shellInput").press("Enter");
+  await expect(page.locator("#shellOut")).toContainText("man: constructor");
   expect(errors).toEqual([]);
 });
 

@@ -31,11 +31,12 @@ for (const m of read("assets/css/styles.css").matchAll(/url\(\s*["']?([^"')]+)["
 for (const src of SOURCES) for (const m of read(src).matchAll(/["'(]((?:assets\/)[\w./-]+\.(?:png|jpe?g|webp|svg|pdf|json|js|css|woff2|ico))\b/g)) need(m[1], src, ".");
 
 /* ---- In-page links and icons */
-const ids = new Set(Array.from(html.matchAll(/\bid="([^"]+)"/g), (m) => m[1]));
+const page = html.replace(/<template[^]*?<\/template>/g, ""); // inert copies do not count as targets
+const ids = new Set(Array.from(page.matchAll(/(?<![\w-])id="([^"]+)"/g), (m) => m[1]));
 for (const m of html.matchAll(/\bhref="#([^"]+)"/g)) if (!ids.has(m[1])) problems.push("link to #" + m[1] + " has no target in index.html");
 const spriteFile = "assets/img/icons/lucide-1.47.0.svg";
 const symbols = new Set(Array.from(read(spriteFile).matchAll(/\bid="([^"]+)"/g), (m) => m[1]));
-for (const src of SOURCES) for (const m of read(src).matchAll(/lucide-1\.47\.0\.svg#([A-Za-z0-9_-]+)/g)) if (!symbols.has(m[1])) problems.push("icon #" + m[1] + " is not in the sprite  (in " + src + ")");
+for (const src of SOURCES) for (const m of read(src).matchAll(/(?:lucide-1\.47\.0\.svg#|\bsprite\(")([A-Za-z0-9_-]+)/g)) if (!symbols.has(m[1])) problems.push("icon #" + m[1] + " is not in the sprite  (in " + src + ")");
 
 /* ---- Weight of a first visit, compressed. Budgets sit a little above the sizes of
    December 2026: a change that crosses one has to be a decision, not an accident. */
@@ -55,7 +56,9 @@ const BUDGET = {
 const FIRST_VISIT = 300 * KB; // the page, its stylesheet and every script it loads at once
 const rows = [];
 let first = gz("index.html") + gz("assets/css/styles.css");
-for (const m of html.matchAll(/<script src="([^"?]+)[^"]*" defer>/g)) first += gz(m[1]);
+const scripts = Array.from(html.matchAll(/<script\b[^>]*\bsrc="([^"?]+)[^"]*"[^>]*>/g), (m) => m[1]);
+if (scripts.length !== (html.match(/<script\b[^>]*\bsrc=/g) || []).length || !scripts.length) problems.push("could not read every <script src> of index.html");
+for (const src of scripts) first += gz(src);
 for (const f of Object.keys(BUDGET)) {
   const size = gz(f);
   rows.push([f, size, BUDGET[f]]);

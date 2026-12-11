@@ -40,8 +40,11 @@
     win.appendChild(bar); win.appendChild(body);
     ["l", "r"].forEach(function (d) { var e = el("span", "win-edge win-edge-" + d); e.setAttribute("data-edge", d); e.setAttribute("aria-hidden", "true"); win.appendChild(e); });
     term.parentNode.insertBefore(win, term);
-    var api = window.deskWindow(win, btn || button(""), onOpen, passing);
-    return { win: win, body: body, api: api };
+    // A window without an icon gives the focus back to whatever opened it.
+    var f = { win: win, body: body, opener: null };
+    if (!btn) { btn = button(""); btn.focus = function () { if (f.opener && f.opener.isConnected) f.opener.focus({ preventScroll: true }); }; }
+    f.api = window.deskWindow(win, btn, onOpen, passing);
+    return f;
   }
 
   /* ---------------- Files: the terminal's tree, with the mouse ---------------- */
@@ -179,6 +182,7 @@
     var f = made[name] || (made[name] = MAKE[name]());
     if (!f) return;
     if (f.show) f.show(arg);
+    if (f.win.hidden && document.activeElement && document.activeElement !== document.body) f.opener = document.activeElement;
     f.lang = root.lang;
     f.api.open();
     var first = f.body.querySelector("button, a"); if (first && !phone.matches) first.focus({ preventScroll: true });
@@ -188,7 +192,12 @@
     Object.keys(made).forEach(function (k) {
       var f = made[k];
       if (!f || f.win.hidden) return;
-      if (f.lang !== root.lang) { f.lang = root.lang; f.draw(); } else if (f.sync) f.sync();
+      if (f.lang !== root.lang) {
+        // Redrawn in the new language: the focus goes back to the same control.
+        var all = function () { return Array.prototype.slice.call(f.body.querySelectorAll("button, a")); }, at = all().indexOf(document.activeElement);
+        f.lang = root.lang; f.draw();
+        if (at >= 0 && all()[at]) all()[at].focus({ preventScroll: true });
+      } else if (f.sync) f.sync();
     });
   }).observe(root, { attributes: true, attributeFilter: ["class", "data-theme", "lang"] });
   set.take().forEach(function (q) { window.deskApps(q[0], q[1]); });

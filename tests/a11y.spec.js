@@ -13,7 +13,7 @@ async function open(page, size, query) {
   await page.setViewportSize(size);
   await page.emulateMedia({ reducedMotion: "reduce" }); // nothing half-way through a fade when it is measured
   await page.goto("/" + (query || ""));
-  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  await page.waitForFunction(() => window.deskReady === true);
   await expect(page.locator("html")).not.toHaveClass(/i18n-pending/);
 }
 
