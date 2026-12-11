@@ -11,11 +11,11 @@
   var SW = 1920, SH = 1080, GX = 960, GY = 610, GR = 372, PAD = 84, BOX = (GR + PAD) * 2; // the wallpaper's own units
   var HOME = [-40, 24], A = [-77.62, 1.09], B = [2.35, 48.86], RAD = Math.PI / 180;
   var TH = {
-    dark: { line: "92,196,184", warm: "#e9b872", ink: "#9fb4b8", halo: "#06100f", sea0: "#123038", sea1: "#050b0e", air: 0.34, shade: 0.55 },
-    light: { line: "15,107,102", warm: "#b9771c", ink: "#4d5f63", halo: "#e6e3d6", sea0: "#f3f1e8", sea1: "#d3cfbf", air: 0.22, shade: 0.16 }
+    dark: { line: "92,196,184", warm: "#e9b872", ink: "#9fb4b8", halo: "#06100f", sea0: "#123038", sea1: "#050b0e", air: 0.34, shade: 0.55, night: "1,6,9", dusk: 0.42 },
+    light: { line: "15,107,102", warm: "#b9771c", ink: "#4d5f63", halo: "#e6e3d6", sea0: "#f3f1e8", sea1: "#d3cfbf", air: 0.22, shade: 0.16, night: "34,58,70", dusk: 0.16 }
   };
   var lon0 = HOME[0], lat0 = HOME[1], data = null, asked = false, cv = null, ctx = null, scale = 1, left = 0, top = 0;
-  var raf = 0, drag = null, turn = null, on = false, seen = "", swap = null;
+  var raf = 0, drag = null, turn = null, on = false, seen = "", swap = null, dusk0 = 0, clock = 0;
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function wanted() { return root.classList.contains("desk-on") && root.classList.contains("wp-2"); }
@@ -89,6 +89,32 @@
       for (var n = 0; n < ring.length; n += 2) { var c = proj(ring[n] / 10, ring[n + 1] / 10); if (c[2] > 0.02) { if (pen) ctx.lineTo(c[0], c[1]); else ctx.moveTo(c[0], c[1]); pen = true; } else pen = false; }
     });
     ctx.strokeStyle = "rgba(" + t.line + ",.75)"; ctx.lineWidth = 1.1; ctx.lineJoin = "round"; ctx.stroke();
+    /* Night: the half of the Earth the sun is not on at this moment. The sun is over the
+       meridian where it is noon, at the latitude of the season; the edge of the night is
+       the great circle a quarter turn away from it. */
+    var today = new Date(), day = (Date.UTC(today.getUTCFullYear(), today.getUTCMonth(), today.getUTCDate()) - Date.UTC(today.getUTCFullYear(), 0, 0)) / 864e5;
+    q = proj((12 - today.getUTCHours() - today.getUTCMinutes() / 60) * 15, -23.44 * Math.cos(2 * Math.PI * (day + 10) / 365));
+    var sx = (q[0] - GX) / GR, sy = (q[1] - GY) / GR, sz = q[2], sh = Math.sqrt(sx * sx + sy * sy);
+    if (!dusk0) dusk0 = performance.now();
+    var come = calm ? 1 : Math.min(1, (performance.now() - dusk0) / 450); // it comes in softly when the canvas takes over
+    ctx.save();
+    ctx.beginPath(); ctx.arc(GX, GY, GR, 0, 6.2832); ctx.clip();
+    ctx.beginPath();
+    if (sh < 1e-3) { if (sz < 0) ctx.arc(GX, GY, GR, 0, 6.2832); }
+    else {
+      var ux = sy / sh, uy = -sx / sh, wx = sz * uy, wy = -sz * ux; // u: where the edge meets the rim; w: its middle, on the near side
+      for (i = 0; i <= 24; i++) {
+        var th = i * Math.PI / 24, ex = GX + (ux * Math.cos(th) + wx * Math.sin(th)) * GR, ey = GY + (uy * Math.cos(th) + wy * Math.sin(th)) * GR;
+        if (i) ctx.lineTo(ex, ey); else ctx.moveTo(ex, ey);
+      }
+      var a2 = Math.atan2(-uy, -ux), mid = a2 + Math.PI / 2;
+      ctx.arc(GX, GY, GR, a2, Math.atan2(uy, ux), Math.cos(mid) * sx + Math.sin(mid) * sy >= 0); // round the rim, on the side away from the sun
+      ctx.closePath();
+    }
+    ctx.fillStyle = ctx.shadowColor = "rgba(" + t.night + "," + (t.dusk * come).toFixed(3) + ")"; ctx.shadowBlur = 26 * k;
+    ctx.fill();
+    ctx.restore();
+    if (come < 1) kick();
     g = ctx.createRadialGradient(800, 450, 0, 800, 450, 640); g.addColorStop(0.45, "rgba(0,0,0,0)"); g.addColorStop(1, "rgba(0,0,0," + t.shade + ")");
     ctx.beginPath(); ctx.arc(GX, GY, GR, 0, 6.2832); ctx.fillStyle = g; ctx.fill();
     ctx.strokeStyle = "rgba(" + t.line + ",.85)"; ctx.lineWidth = 1.6; ctx.stroke();
@@ -147,10 +173,13 @@
     }
     if (!cv) { cv = document.createElement("canvas"); cv.className = "globe"; cv.setAttribute("aria-hidden", "true"); wall.appendChild(cv); ctx = cv.getContext("2d"); }
     on = true; layout(); kick();
+    // The night moves a quarter of a degree a minute: one frame every ten minutes keeps up with it.
+    if (!clock) clock = window.setInterval(function () { if (on && !document.hidden) kick(); }, 600000);
   }
   function stop() {
     if (!on) return;
-    on = false; drag = null; turn = null;
+    on = false; drag = null; turn = null; dusk0 = 0;
+    if (clock) { window.clearInterval(clock); clock = 0; }
     root.classList.remove("globe-on", "globe-hover", "globe-drag");
     cv.width = cv.height = 0; // give the pixels back
   }
