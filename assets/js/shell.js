@@ -1,6 +1,7 @@
 /* Terminal: the site as a small file tree in its own desktop window (window
-   handling: desktop.js). The tree is built from window.SITE in the page language,
-   so every file shows the same content as the profile. Nothing is executed: the
+   handling: desktop.js). The tree is built from window.SITE. The terminal itself speaks
+   English in every language of the page: commands, file names and messages; what a file
+   holds is the profile's own text, in the page language. Nothing is executed: the
    commands only read that tree, open a section or a link, or switch a setting. */
 (function () {
   "use strict";
@@ -16,12 +17,18 @@
   var COMMANDS = ["help", "ls", "cd", "cat", "open", "tree", "pwd", "whoami", "date", "history", "clear", "git", "lang", "theme", "echo", "exit"];
 
   function lang() { var l = document.documentElement.lang; return SITE.ui[l] ? l : "en"; }
-  function t(key) { return SITE.ui[lang()][key] || SITE.ui.en[key] || key; }
+  function t(key) { return SITE.ui.en[key] || key; }
   function L(v) { return v && typeof v === "object" && !Array.isArray(v) ? (v[lang()] || v.en || "") : (v || ""); }
   function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function slug(s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, ""); }
-  // File names follow the commands shown in the profile: "cat sobre-mi.md" -> sobre-mi.md
-  function nameOf(key) { var p = t(key).split(/[\s\/]+/); return p[p.length - 1]; }
+  // File names follow the commands shown in the English profile: "cat about.md" -> about.md.
+  // The names the Spanish and French profiles show ("sobre-mi.md") still lead to the same file.
+  function lastWord(s) { var p = String(s).split(/[\s\/]+/); return p[p.length - 1]; }
+  function nameOf(key) { return lastWord(t(key)); }
+  var ALIAS = {};
+  ["es", "fr"].forEach(function (l) {
+    Object.keys(SITE.ui[l] || {}).forEach(function (k) { if (k.indexOf("cmd_") === 0 && SITE.ui.en[k]) ALIAS[lastWord(SITE.ui[l][k])] = lastWord(SITE.ui.en[k]); });
+  });
 
   function file(lines, target, href) { return { lines: lines, target: target, href: href }; }
   function folder(children, target) { return { dir: children, target: target }; }
@@ -81,7 +88,11 @@
     });
     var node = build();
     for (var i = 0; i < parts.length; i++) {
-      if (!node.dir || !Object.prototype.hasOwnProperty.call(node.dir, parts[i])) return null;
+      if (!node.dir) return null;
+      if (!Object.prototype.hasOwnProperty.call(node.dir, parts[i])) {
+        if (!Object.prototype.hasOwnProperty.call(ALIAS, parts[i]) || !Object.prototype.hasOwnProperty.call(node.dir, ALIAS[parts[i]])) return null;
+        parts[i] = ALIAS[parts[i]];
+      }
       node = node.dir[parts[i]];
     }
     return { node: node, parts: parts };
@@ -137,7 +148,7 @@
       case "help": print(esc(t("shell_help"))); break;
       case "pwd": print("~" + (cwd.length ? "/" + esc(cwd.join("/")) : "")); break;
       case "whoami": print(esc(SITE.meta.name) + "\n" + esc(L(SITE.meta.role))); break;
-      case "date": print(esc(new Date().toLocaleString(lang(), { timeZone: "Europe/Paris", dateStyle: "full", timeStyle: "short" }) + " (Paris)")); break;
+      case "date": print(esc(new Date().toLocaleString("en", { timeZone: "Europe/Paris", dateStyle: "full", timeStyle: "short" }) + " (Paris)")); break;
       case "echo": print(esc(args.join(" "))); break;
       case "history": print(esc(history.map(function (h, i) { return (i + 1) + "  " + h; }).join("\n"))); break;
       case "clear": out.innerHTML = ""; break;
@@ -167,7 +178,7 @@
       case "cd":
         found = resolve(rest[0] || "~");
         if (!found) err("cd", rest[0], "shell_nofile");
-        else if (!found.node.dir) err("cd", rest[0], "shell_notdir");
+        else if (!found.node.dir) { err("cd", rest[0], "shell_notdir"); print('<span class="sh-dim">' + esc(found.node.exe ? "it is a program: ./" + found.parts.join("/") : "it is a file: cat " + found.parts.join("/") + "  ·  open " + found.parts.join("/")) + "</span>"); }
         else { cwd = found.parts; refreshPrompt(); }
         break;
       case "cat":
@@ -236,6 +247,4 @@
     if (!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) input.focus({ preventScroll: true });
     out.scrollTop = out.scrollHeight;
   });
-  // File names depend on the language: go back to ~ when it changes.
-  if (window.MutationObserver) new MutationObserver(function () { cwd = []; refreshPrompt(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
 })();
