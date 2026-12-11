@@ -63,11 +63,17 @@
   });
   // The dock offers the CV of the current language: the hero button already knows which.
   on("dockCv", function () { var cv = $("heroCvBtn"); if (cv && cv.href) this.href = cv.href; });
+  // Wallpapers: the button goes round them; the choice is remembered.
+  var WALLPAPERS = 5, wallpaper = 1;
+  function setWallpaper(n) {
+    wallpaper = n >= 1 && n <= WALLPAPERS ? n : 1;
+    for (var k = 2; k <= WALLPAPERS; k++) root.classList.toggle("wp-" + k, k === wallpaper);
+  }
   on("dockWallpaper", function () {
-    var second = root.classList.toggle("wp-2");
-    try { localStorage.setItem("wallpaper", second ? "2" : "1"); } catch (e) { /* private mode */ }
+    setWallpaper(wallpaper % WALLPAPERS + 1);
+    try { localStorage.setItem("wallpaper", String(wallpaper)); } catch (e) { /* private mode */ }
   });
-  try { if (localStorage.getItem("wallpaper") === "2") root.classList.add("wp-2"); } catch (e) { /* private mode */ }
+  try { setWallpaper(+localStorage.getItem("wallpaper") || 1); } catch (e) { /* private mode */ }
 
   // Maximised belongs to one layout: drop it when the layout changes.
   var onWide = function () {

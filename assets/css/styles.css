@@ -1051,6 +1051,12 @@ section[id] { scroll-margin-top: 72px; }
   :root[data-theme="dark"].desk-on .wallpaper { background-image: url("../img/wallpaper-ridges-dark.svg"); }
   .desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-light.svg"); }
   :root[data-theme="dark"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-dark.svg"); }
+  .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-light.svg"); }
+  :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-dark.svg"); }
+  .desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-light.svg"); }
+  :root[data-theme="dark"].desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-dark.svg"); }
+  .desk-on.wp-5 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg"); }
+  :root[data-theme="dark"].desk-on.wp-5 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
   .dock-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; padding: 8px 4px 6px; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--ink); cursor: pointer; transition: background-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
   .dk-icon { width: 48px; height: 48px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }
@@ -1183,6 +1189,19 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on .dock-item.is-running::after { bottom: 4px; }
   .desk-on .dock-tip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; min-height: 100dvh; padding: 56px 16px 84px; text-align: center; animation: win-in var(--dur-base) ease-out; }
+}
+/* Below 1200px the profile window covers the wallpaper, so the stickers show when it
+   is closed or minimised: three above the clock, three below. */
+@media screen and (max-width: 1199.98px) and (min-height: 560px) {
+  .desk-on.desk-closed .stickers { display: block; position: fixed; inset: 56px 0 76px 0; z-index: -1; pointer-events: none; }
+  .sticker { position: absolute; height: auto; zoom: .62; filter: drop-shadow(2px 0 0 #f6f5f1) drop-shadow(-2px 0 0 #f6f5f1) drop-shadow(0 2px 0 #f6f5f1) drop-shadow(0 -2px 0 #f6f5f1) drop-shadow(0 6px 8px rgba(0, 0, 0, .4)); }
+  .st-tuquerres { left: 8%; top: 6%; transform: rotate(-5deg); }
+  .st-star-wars { right: 6%; top: 9%; transform: rotate(6deg); }
+  .st-ada { left: 40%; top: 19%; transform: rotate(-4deg); }
+  .st-hunter { left: 8%; bottom: 21%; transform: rotate(-9deg); }
+  .st-knight { left: 43%; bottom: 9%; transform: rotate(6deg); }
+  .st-barca { right: 8%; bottom: 19%; transform: rotate(-7deg); }
+  @media (min-width: 700px) { .st-ada { left: 25%; top: 4%; } .st-knight { left: 27%; bottom: 6%; } }
 }
 /* Phones only: a terminal or a game is a sheet that fills the screen. On a computer,
    however small its browser window, they stay floating windows. */
