@@ -1,6 +1,8 @@
-/* Desktop: on wide screens the profile is a window that can be minimised, maximised
-   and closed, next to a dock. Nothing here is needed to read the page: without this
-   script, or below 1200px, the profile is simply shown. Closing is never remembered. */
+/* Desktop: the profile is a window that can be minimised, maximised and closed, next
+   to a dock. On wide screens the dock is a column of icons and the other windows
+   float; below 1200px the dock is a bar at the bottom and they open as sheets. Nothing
+   here is needed to read the page: without this script, or in print, the profile is
+   simply shown. Closing is never remembered. */
 (function () {
   "use strict";
   var root = document.documentElement;
@@ -11,6 +13,7 @@
   var wide = window.matchMedia("(min-width: 1200px)");
   var dockProfile = document.getElementById("dockProfile");
   var savedY = 0;
+  var sheets = [];
 
   function $(id) { return document.getElementById(id); }
   function on(id, fn) { var n = $(id); if (n) n.addEventListener("click", fn); }
@@ -26,7 +29,7 @@
     refresh();
   }
   function hideProfile(keepRunning) {
-    if (!wide.matches || isClosed()) return;
+    if (isClosed()) return;
     savedY = window.scrollY;
     root.classList.add("desk-closed");
     dockProfile.classList.toggle("is-running", !!keepRunning);
@@ -35,7 +38,13 @@
     var reopen = $("deskReopen");
     if (reopen) reopen.focus({ preventScroll: true });
   }
-  window.deskOpenProfile = openProfile;
+  // On a narrow screen an open sheet covers the profile: put it away first.
+  function closeSheets() {
+    var any = false;
+    sheets.forEach(function (s) { if (s.isOpen()) { any = true; s.close(true); } });
+    return any;
+  }
+  window.deskOpenProfile = function () { if (!wide.matches) closeSheets(); openProfile(); };
 
   on("termMin", function () { hideProfile(true); });
   on("termClose", function () { hideProfile(false); });
@@ -46,7 +55,10 @@
   });
   on("termHint", function () { var shell = $("dockShell"); if (shell && !shell.classList.contains("is-running")) shell.click(); });
   on("deskReopen", function () { openProfile(); dockProfile.focus({ preventScroll: true }); });
-  on("dockProfile", function () { if (isClosed()) openProfile(); else hideProfile(true); });
+  on("dockProfile", function () {
+    if (!wide.matches && closeSheets()) { openProfile(); return; }
+    if (isClosed()) openProfile(); else hideProfile(true);
+  });
   // The dock offers the CV of the current language: the hero button already knows which.
   on("dockCv", function () { var cv = $("heroCvBtn"); if (cv && cv.href) this.href = cv.href; });
   on("dockWallpaper", function () {
@@ -55,8 +67,12 @@
   });
   try { if (localStorage.getItem("wallpaper") === "2") root.classList.add("wp-2"); } catch (e) { /* private mode */ }
 
-  // Leaving the wide layout shows the profile anyway (CSS); drop the state with it.
-  var onWide = function () { if (!wide.matches) openProfile(); };
+  // Maximised is a wide-screen state: drop it when the layout changes.
+  var onWide = function () {
+    root.classList.remove("desk-max");
+    Array.prototype.forEach.call(document.querySelectorAll(".win.is-max .win-max"), function (b) { b.click(); });
+    refresh();
+  };
   if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);
 
   /* Edges of the profile window: dragging either side changes its width around its
@@ -92,10 +108,11 @@
   window.addEventListener("resize", placeEdges);
 
   /* Small windows (the games): opened from a desktop icon, dragged by the title bar,
-     resized by the side edges, closed by the button or Escape. */
+     resized by the edges and corners, closed by the button or Escape. */
   window.deskWindow = function (win, btn, onOpen) {
     var bar = win.querySelector(".win-bar"), placed = false, drag = null;
     function place(x, y) {
+      if (!wide.matches) return; // a sheet: CSS places it
       x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(112, x));
       y = Math.max(64, Math.min(window.innerHeight - win.offsetHeight - 8, y));
       win.style.left = x + "px"; win.style.top = y + "px";
@@ -116,14 +133,21 @@
       front();
       if (onOpen) onOpen();
     }
-    function close() {
+    function close(quiet) {
       if (win.hidden) return;
       win.hidden = true;
       btn.classList.remove("is-running");
-      btn.focus({ preventScroll: true });
+      if (quiet !== true) btn.focus({ preventScroll: true });
     }
-    btn.addEventListener("click", function () { if (win.hidden) open(); else close(); });
-    win.querySelector(".win-close").addEventListener("click", close);
+    function isFront() {
+      return !Array.prototype.some.call(document.querySelectorAll(".win:not([hidden])"), function (w) { return w !== win && +w.style.zIndex > +win.style.zIndex; });
+    }
+    sheets.push({ isOpen: function () { return !win.hidden; }, close: close });
+    // Sheets cover each other: the icon of one that is underneath brings it back up.
+    btn.addEventListener("click", function () {
+      if (win.hidden) open(); else if (!wide.matches && !isFront()) { front(); if (onOpen) onOpen(); } else close();
+    });
+    win.querySelector(".win-close").addEventListener("click", function () { close(); });
     // Big or small: the maximise button fills the desktop area and gives it back.
     var maxBtn = win.querySelector(".win-max");
     if (maxBtn) maxBtn.addEventListener("click", function () {
@@ -132,13 +156,13 @@
       if (!max) place(win.offsetLeft, win.offsetTop);
       if (onOpen) onOpen();
     });
-    bar.addEventListener("dblclick", function (e) { if (maxBtn && !(e.target.closest && e.target.closest("button"))) maxBtn.click(); });
+    bar.addEventListener("dblclick", function (e) { if (maxBtn && wide.matches && !(e.target.closest && e.target.closest("button"))) maxBtn.click(); });
     win.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
     win.addEventListener("pointerdown", front);
     window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) place(win.offsetLeft, win.offsetTop); });
 
     bar.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0 || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
+      if (e.button !== 0 || !wide.matches || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
       drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
       bar.setPointerCapture(e.pointerId);
       bar.classList.add("is-dragging");
@@ -148,24 +172,52 @@
     bar.addEventListener("pointerup", drop);
     bar.addEventListener("pointercancel", drop);
 
-    Array.prototype.forEach.call(win.querySelectorAll(".win-edge"), function (edge) {
-      var from = null;
+    /* Resizing: the two sides, the bottom and the four corners. A side changes the
+       width, the bottom the height, a corner both; the left and top ones also move the
+       window so the opposite edge stays where it is. */
+    ["b", "tl", "tr", "bl", "br"].forEach(function (d) {
+      var h = document.createElement("span");
+      h.className = d.length === 1 ? "win-edge win-edge-b" : "win-corner win-corner-" + d;
+      h.setAttribute("data-edge", d); h.setAttribute("aria-hidden", "true");
+      win.appendChild(h);
+    });
+    Array.prototype.forEach.call(win.querySelectorAll(".win-edge, .win-corner"), function (edge) {
+      var dir = edge.getAttribute("data-edge"), from = null;
+      var L = dir.indexOf("l") >= 0, R = dir.indexOf("r") >= 0, T = dir.indexOf("t") >= 0, B = dir.indexOf("b") >= 0;
       edge.addEventListener("pointerdown", function (e) {
-        if (e.button !== 0) return;
-        from = { x: e.clientX, w: win.offsetWidth, left: win.offsetLeft };
+        if (e.button !== 0 || !wide.matches) return;
+        from = { x: e.clientX, y: e.clientY, w: win.offsetWidth, h: win.offsetHeight, left: win.offsetLeft, top: win.offsetTop };
         edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
       });
       edge.addEventListener("pointermove", function (e) {
         if (!from) return;
-        var delta = e.clientX - from.x, leftEdge = edge.getAttribute("data-edge") === "l";
-        var width = Math.min(960, Math.max(300, from.w + (leftEdge ? -delta : delta)));
-        win.style.width = width + "px";
-        if (leftEdge) win.style.left = (from.left + from.w - width) + "px";
+        var dx = e.clientX - from.x, dy = e.clientY - from.y;
+        if (L || R) {
+          var maxW = L ? from.left + from.w - 112 : window.innerWidth - from.left - 8;
+          var width = Math.min(maxW, Math.max(240, from.w + (L ? -dx : dx)));
+          win.style.width = width + "px";
+          if (L) win.style.left = (from.left + from.w - width) + "px";
+        }
+        if (T || B) {
+          var maxH = T ? from.top + from.h - 64 : window.innerHeight - from.top - 8;
+          var height = Math.min(maxH, Math.max(200, from.h + (T ? -dy : dy)));
+          win.style.height = height + "px";
+          win.style.setProperty("--win-h", height + "px");
+          win.classList.add("has-h");
+          if (T) win.style.top = (from.top + from.h - height) + "px";
+        }
+        if (onOpen && (T || B)) out_scroll();
       });
       var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); };
       edge.addEventListener("pointerup", end);
       edge.addEventListener("pointercancel", end);
+      // Double click on a handle: back to the window's own size.
+      edge.addEventListener("dblclick", function () {
+        win.style.width = ""; win.style.height = ""; win.style.removeProperty("--win-h"); win.classList.remove("has-h");
+        place(win.offsetLeft, win.offsetTop);
+      });
     });
+    function out_scroll() { var o = win.querySelector(".shell-out"); if (o) o.scrollTop = o.scrollHeight; }
     return { open: open, close: close };
   };
 

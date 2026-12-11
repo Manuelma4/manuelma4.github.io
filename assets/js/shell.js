@@ -70,6 +70,7 @@
     root["cv.pdf"] = file([cv], null, cv);
     root["pipeline.sh"] = { exe: "dockGame" };
     root["compact.sh"] = { exe: "dockCompact" };
+    root["bs48.sh"] = { exe: "dockBs" };
     return folder(root);
   }
 
@@ -233,7 +234,7 @@
   window.deskWindow(win, dockBtn, function () {
     if (!greeted) { greeted = true; print(esc(t("shell_welcome"))); print(); run("ls"); }
     refreshPrompt();
-    input.focus({ preventScroll: true });
+    if (!(window.matchMedia && window.matchMedia("(pointer: coarse)").matches)) input.focus({ preventScroll: true });
     out.scrollTop = out.scrollHeight;
   });
   // File names depend on the language: go back to ~ when it changes.
