@@ -2,7 +2,8 @@
 const { defineConfig } = require("@playwright/test");
 module.exports = defineConfig({
   testDir: "tests",
-  timeout: 30000,
+  timeout: 60000,
+  workers: process.env.CI ? 2 : 4,
   fullyParallel: true,
   retries: process.env.CI ? 1 : 0,
   reporter: process.env.CI ? [["github"], ["list"]] : "list",

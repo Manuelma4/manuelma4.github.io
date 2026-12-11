@@ -58,6 +58,8 @@
   // The top bar goes away and comes back like a taskbar (not on phones: it holds the menu).
   function setBar(hidden) {
     hidden = !!hidden && !phone.matches;
+    var links = $("navLinks"), burger = $("navBurger");
+    if (hidden && links && links.classList.contains("is-open") && burger) burger.click(); // the open menu would outlive its bar
     root.classList.toggle("bar-hidden", hidden); root.classList.remove("bar-peek");
     try { localStorage.setItem("barHidden", hidden ? "1" : "0"); } catch (e) { /* private mode */ }
     refresh();
@@ -68,7 +70,7 @@
   document.addEventListener("mousemove", function (e) {
     if (!root.classList.contains("bar-hidden")) return;
     if (e.clientY <= 3) root.classList.add("bar-peek");
-    else if (e.clientY > 76 && root.classList.contains("bar-peek") && !(navbar && navbar.contains(document.activeElement))) root.classList.remove("bar-peek");
+    else if (e.clientY > 76 && root.classList.contains("bar-peek") && !(navbar && navbar.querySelector(":focus-visible"))) root.classList.remove("bar-peek");
   });
   on("barShow", function () { setBar(false); var h = $("barHide"); if (h) h.focus({ preventScroll: true }); });
   try { if (localStorage.getItem("barHidden") === "1" && !phone.matches) root.classList.add("bar-hidden"); } catch (e) { /* private mode */ }
@@ -96,7 +98,8 @@
   // Maximised belongs to one layout: drop it when the layout changes.
   var onWide = function () {
     root.classList.remove("desk-max");
-    if (phone.matches) root.classList.remove("bar-hidden");
+    var barOff = false; try { barOff = localStorage.getItem("barHidden") === "1"; } catch (e) { /* private mode */ }
+    root.classList.toggle("bar-hidden", barOff && !phone.matches); root.classList.remove("bar-peek");
     Array.prototype.forEach.call(document.querySelectorAll(".win.is-max .win-max"), function (b) { b.click(); });
     refresh();
   };
@@ -224,14 +227,16 @@
     function queueFit() { if (fitQueued) return; fitQueued = true; (window.requestAnimationFrame || setTimeout)(fit); }
     if (board && window.ResizeObserver) new ResizeObserver(queueFit).observe(win);
     function place(x, y) {
-      if (phone.matches) return; // a sheet: CSS places it
+      if (phone.matches || win.hidden || win.classList.contains("is-max")) return; // a sheet or a full screen: CSS places it
       // Keep clear of the dock: a column on the left when wide, a bar at the bottom otherwise.
       x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(wide.matches ? 112 : 8, x));
       y = Math.max(barH() + 8, Math.min(window.innerHeight - win.offsetHeight - (wide.matches ? 8 : 80), y));
       win.style.left = x + "px"; win.style.top = y + "px";
     }
     function front() {
-      Array.prototype.forEach.call(document.querySelectorAll(".win"), function (w) { w.style.zIndex = w === win ? 71 : 70; });
+      // A maximised window covers the dock (96); the one in front must still come over it.
+      var over = !!document.querySelector(".win.is-max:not([hidden])");
+      Array.prototype.forEach.call(document.querySelectorAll(".win"), function (w) { w.style.zIndex = w === win ? (over ? 98 : 71) : (w.classList.contains("is-max") ? 96 : 70); });
     }
     function open() {
       if (win.hidden) {
@@ -266,6 +271,7 @@
     if (maxBtn) maxBtn.addEventListener("click", function () {
       var max = win.classList.toggle("is-max");
       maxBtn.setAttribute("aria-pressed", max ? "true" : "false");
+      front();
       fit();
       if (!max) place(win.offsetLeft, win.offsetTop);
       if (onOpen) onOpen();

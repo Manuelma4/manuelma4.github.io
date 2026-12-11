@@ -1164,6 +1164,7 @@ section[id] { scroll-margin-top: 72px; }
   .win.is-side .game-hud { margin-top: 0; flex-wrap: wrap; gap: 8px 14px; }
   .win.has-h:not(.is-max) .shell-body > * { max-width: none; margin-inline: 0; }
   #bsWin.is-max .win-body > * { width: min(100%, calc((100vh - 320px) * .84)); }
+  #bsWin.is-max.is-side .win-body > * { width: auto; }
 }
 @media screen {
   .desk-on .win:not([hidden]) { display: block; position: fixed; z-index: 70; left: 0; top: 0; width: 392px; background: var(--page); border-radius: var(--radius-l); box-shadow: 0 0 0 1px var(--border-strong), 0 28px 60px -24px rgba(0, 0, 0, .6); overflow: clip; animation: win-in var(--dur-base) ease-out; }
@@ -1173,7 +1174,7 @@ section[id] { scroll-margin-top: 72px; }
   .win-body { padding: 16px 18px 14px; }
   .win:not(.has-h):not(.is-max) .win-body { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; }
   .win-btns { display: flex; flex-shrink: 0; }
-  .desk-on .win.is-max:not([hidden]) { left: 0 !important; top: 56px !important; width: 100vw !important; height: calc(100vh - 56px) !important; border-radius: 0; z-index: 96 !important; }
+  .desk-on .win.is-max:not([hidden]) { left: 0 !important; top: 56px !important; width: 100vw !important; height: calc(100vh - 56px) !important; border-radius: 0; }
   .win.is-max .win-bar { cursor: default; }
   .win.is-max .win-edge, .win.is-max .win-corner { display: none; }
   .win.is-max .win-body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100% - 40px); }
@@ -1261,6 +1262,7 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on .win-bar { height: 44px; cursor: default; }
   .desk-on .win-bar .tb { width: 44px; height: 44px; }
   .desk-on .win-body { display: block; height: calc(100% - 44px); overflow-y: auto; overscroll-behavior: contain; }
+  .desk-on .win:not(.has-h):not(.is-max) .win-body { max-height: none; }
   .desk-on .win-body > * { width: auto; max-width: 420px; margin-inline: auto; }
   .desk-on .shell-body { display: flex; height: calc(100% - 44px); overflow: visible; }
   .desk-on .shell-body > * { max-width: none; margin-inline: 0; }

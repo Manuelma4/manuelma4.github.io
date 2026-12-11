@@ -147,6 +147,34 @@ test("terminal: English in every language, old names still work", async ({ page 
   await expect(page.locator("#bsWin")).toBeVisible();
 });
 
+test("a program opened from a full-screen terminal comes in front of it", async ({ page }) => {
+  const errors = await open(page);
+  await page.click("#dockShell");
+  await page.click("#shellWin .win-max");
+  await page.fill("#shellInput", "open ."); await page.press("#shellInput", "Enter");
+  await expect(page.locator("#shellOut")).toContainText("open: .:");
+  await page.fill("#shellInput", "./bs48.sh"); await page.press("#shellInput", "Enter");
+  await expect(page.locator("#bsWin")).toBeVisible();
+  const c = await box(page, "#bsBoard");
+  const top = await page.evaluate(([x, y]) => { const n = document.elementFromPoint(x, y); return n && n.closest(".win") ? n.closest(".win").id : null; }, [c.x + c.w / 2, c.y + c.h / 2]);
+  expect(top).toBe("bsWin");
+  await page.mouse.click(300, 500);
+  await page.click("#shellWin .win-max");
+  const back = await box(page, "#shellWin");
+  expect(back.x).toBeGreaterThan(100);
+  expect(errors).toEqual([]);
+});
+
+test("bs48: the animation rests when nothing moves", async ({ page }) => {
+  await open(page);
+  await page.click("#dockBs");
+  await page.locator("#bsBoard").focus();
+  for (let i = 0; i < 6; i++) { await page.keyboard.press(i % 2 ? "ArrowLeft" : "ArrowRight"); await page.keyboard.press("Space"); await page.waitForTimeout(900); }
+  await page.waitForTimeout(800);
+  const frames = await page.evaluate(() => new Promise((done) => { let n = 0; const real = CanvasRenderingContext2D.prototype.clearRect; CanvasRenderingContext2D.prototype.clearRect = function () { n++; return real.apply(this, arguments); }; setTimeout(() => { CanvasRenderingContext2D.prototype.clearRect = real; done(n); }, 600); }));
+  expect(frames).toBeLessThanOrEqual(2);
+});
+
 test("bs48: a shot from the keyboard plays without errors", async ({ page }) => {
   const errors = await open(page);
   await page.click("#dockBs");

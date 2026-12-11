@@ -199,7 +199,8 @@
         else if (node.exe) launch(node);
         else if (node.href) { print(esc(t("shell_opening")) + " " + linkify(node.href)); window.open(node.href, "_blank", "noopener"); }
         else if (node.target) { print(esc(t("shell_opening") + " " + rest[0] + "…")); goTo(node.target); }
-        else print(linkify(node.lines.join("\n")));
+        else if (node.lines) print(linkify(node.lines.join("\n")));
+        else err("open", rest[0], "shell_isdir");
         break;
       default: err(cmd, "", "shell_notfound");
     }

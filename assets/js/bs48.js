@@ -101,7 +101,9 @@
   }
   function later(fn, ms) { if (calm || !ms) fn(); else window.setTimeout(fn, ms); }
 
+  var game = 0; // a new board cancels the merges still queued for the old one
   function newGame() {
+    game++;
     grid = []; for (var i = 0; i < ROWS * COLS; i++) grid.push(0);
     shift = 0; score = 0; misses = 0; over = false; reached = false; started = true; ball = null; busy = false; fx = []; pops = {}; last = null;
     for (i = 0; i < 4 * COLS; i++) grid[i] = 1 + Math.floor(Math.random() * 3);
@@ -139,7 +141,8 @@
     score += Math.pow(2, up);
     if (up >= TOP) reached = true;
     hud(); kick();
-    later(function () { settle(target, true); }, 170);
+    var mine = game;
+    later(function () { if (mine === game) settle(target, true); }, 170);
   }
   function finish(merged) {
     // Whatever no longer hangs from the ceiling falls.
@@ -226,14 +229,17 @@
     }
     fx = fx.filter(function (f) { return now - f.t0 < f.dur; });
     draw(now);
-    if (ball || fx.length || Object.keys(pops).length) raf = window.requestAnimationFrame(tick); else prev = 0;
+    // A pop whose bubble has since merged or fallen is over: without this the loop never rests.
+    Object.keys(pops).forEach(function (k) { if (!grid[k]) delete pops[k]; });
+    if (raf) return; // landing already asked for the next frame
+    if (!win.hidden && (ball || fx.length || Object.keys(pops).length)) raf = window.requestAnimationFrame(tick); else prev = 0;
   }
   function kick() { if (!raf && !win.hidden) raf = window.requestAnimationFrame(tick); }
   function retrace() { guide = started && !over ? trace(aim) : null; }
   function fit() {
     var w = cv.clientWidth; if (!w) return;
     var dpr = Math.min(3, window.devicePixelRatio || 1), px = Math.round(w * dpr);
-    if (cv.width !== px) { cv.width = px; cv.height = Math.round(px * H / W); }
+    if (cv.width !== px) { cv.width = px; cv.height = Math.round(px * H / W); if (started) draw(performance.now()); } // resizing clears a canvas: paint it again at once
     var cs = window.getComputedStyle(cv);
     function v(name, fallback) { var s = cs.getPropertyValue(name).trim(); return s || fallback; }
     colors = { bg: v("--surface-2", colors.bg), line: v("--border-strong", colors.line), ink: v("--ink", colors.ink), muted: v("--muted", colors.muted), primary: v("--primary", colors.primary) };
