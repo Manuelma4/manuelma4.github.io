@@ -133,7 +133,7 @@
       if (!phone.matches) {
         body.appendChild(el("p", "set-head", ui("set_keys")));
         var keys = el("ul", "set-keys");
-        ["key_snap", "key_max", "key_next", "key_term", "key_set"].forEach(function (k) { keys.appendChild(el("li", "", ui(k))); });
+        ["key_snap", "key_max", "key_min", "key_next", "key_term", "key_set"].forEach(function (k) { keys.appendChild(el("li", "", ui(k))); });
         body.appendChild(keys);
       }
       body.appendChild(el("p", "set-note", ui("set_local")));

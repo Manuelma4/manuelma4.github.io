@@ -348,6 +348,29 @@ test("files: the tree of the terminal, with the mouse", async ({ page }) => {
   expect(errors).toEqual([]);
 });
 
+test("windows: minimised to the dock, back from their icon as they were", async ({ page }) => {
+  const errors = await open(page);
+  await page.locator("#dockShell").click();
+  await page.locator("#shellInput").fill("echo still here");
+  await page.locator("#shellInput").press("Enter");
+  const at = await box(page, "#shellWin");
+  await page.locator("#shellWin .win-min").click();
+  await expect(page.locator("#shellWin")).toBeHidden();
+  await expect(page.locator("#dockShell")).toHaveClass(/is-running/);
+  await expect(page.locator("#dockShell")).toBeFocused();
+  await page.locator("#dockShell").click();
+  await expect(page.locator("#shellWin")).toBeVisible();
+  expect(await box(page, "#shellWin")).toEqual(at);
+  await expect(page.locator("#shellOut")).toContainText("still here");
+  await page.keyboard.press("Alt+Shift+M");
+  await expect(page.locator("#shellWin")).toBeHidden();
+  await page.keyboard.press("Alt+Shift+T");
+  await expect(page.locator("#shellWin")).toBeVisible();
+  await page.locator("#shellWin .win-close").click();
+  await expect(page.locator("#dockShell")).not.toHaveClass(/is-running/);
+  expect(errors).toEqual([]);
+});
+
 test("settings first, then files; closing settings gives the focus back", async ({ page }) => {
   const errors = await open(page);
   await page.locator("#dockShell").click();

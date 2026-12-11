@@ -18,6 +18,7 @@
   var sheets = [];
 
   var wins = [];
+  var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var local = null, session = null;
   try { local = window.localStorage; session = window.sessionStorage; } catch (e) { /* storage is off: nothing is remembered */ }
 
@@ -277,6 +278,7 @@
       Array.prototype.forEach.call(document.querySelectorAll(".win"), function (w) { w.style.zIndex = w === win ? (over ? 98 : 71) : (w.classList.contains("is-max") ? 96 : 70); });
     }
     function open() {
+      if (leaving) { window.clearTimeout(leaving); leaving = 0; win.classList.remove("is-leaving"); }
       if (win.hidden) {
         // Each new window opens a step down and to the left of the ones already open,
         // so their title bars and close buttons stay in view.
@@ -291,11 +293,22 @@
       if (onOpen) onOpen();
     }
     function close(quiet) {
+      if (leaving) { window.clearTimeout(leaving); leaving = 0; win.classList.remove("is-leaving"); }
+      btn.classList.remove("is-running"); // closed for good, minimised or not
       if (win.hidden) return;
       win.hidden = true;
       noteOpen(false);
       btn.classList.remove("is-running");
       if (quiet !== true) btn.focus({ preventScroll: true });
+    }
+    /* Minimised: out of the way but still running. Its icon keeps the mark and brings it
+       back as it was; a window without an icon comes back from wherever it is opened. */
+    var leaving = 0;
+    function minimise() {
+      if (win.hidden || leaving) return;
+      var done = function () { leaving = 0; win.classList.remove("is-leaving"); win.hidden = true; noteOpen(false); btn.focus({ preventScroll: true }); };
+      if (calm) { done(); return; }
+      win.classList.add("is-leaving"); leaving = window.setTimeout(done, 150);
     }
     function isFront() {
       return !Array.prototype.some.call(document.querySelectorAll(".win:not([hidden])"), function (w) { return w !== win && +w.style.zIndex > +win.style.zIndex; });
@@ -306,6 +319,8 @@
       if (win.hidden) open(); else if (phone.matches && !isFront()) { front(); if (onOpen) onOpen(); } else close();
     });
     win.querySelector(".win-close").addEventListener("click", function () { close(); });
+    var minBtn = win.querySelector(".win-min");
+    if (minBtn) minBtn.addEventListener("click", minimise);
     // Big or small: the maximise button fills the desktop area and gives it back.
     var maxBtn = win.querySelector(".win-max");
     if (maxBtn) maxBtn.addEventListener("click", function () {
@@ -424,7 +439,7 @@
     });
     function out_scroll() { var o = win.querySelector(".shell-out"); if (o) o.scrollTop = o.scrollHeight; }
     var api = {
-      win: win, btn: btn, open: open, close: close,
+      win: win, btn: btn, open: open, close: close, minimise: minimise,
       snap: function (z) { if (z !== "top" && win.classList.contains("is-max")) maxBtn.click(); snapTo(z); remember(); },
       restore: function () { if (win.classList.contains("is-max")) maxBtn.click(); else if (unsnap()) { place(win.offsetLeft, win.offsetTop); remember(); } }
     };
@@ -456,6 +471,7 @@
       if (open.length < 2) return;
       open[0].open(); if (open[0].win.focus && !open[0].win.contains(document.activeElement)) { var f = open[0].win.querySelector("input, canvas, button"); if (f) f.focus({ preventScroll: true }); }
     }
+    else if (key === "m") { if (!a) return; a.minimise(); }
     else if (key === "s") app("settings");
     else return;
     e.preventDefault();
