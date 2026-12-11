@@ -1137,6 +1137,8 @@ section[id] { scroll-margin-top: 72px; }
   .st-hunter { left: 5%; bottom: 24%; transform: rotate(-9deg); }
   .st-tuquerres { left: 9%; top: 7%; transform: rotate(-4deg); }
   .st-knight { left: 21%; bottom: 7%; transform: rotate(6deg); }
+  .st-cert-azure { left: 4%; top: 37%; transform: rotate(7deg); }
+  .st-cert-databricks { right: 5%; top: 38%; transform: rotate(-6deg); }
   @media (max-height: 760px) { .sticker { zoom: .72; } }
   @media (max-height: 560px) { .desk-on .stickers { display: none; } }
   .win-edge-r { right: 0; } .win-edge-r::after { left: auto; right: 1px; margin: 0; }
@@ -1245,6 +1247,8 @@ section[id] { scroll-margin-top: 72px; }
   .st-hunter { left: 8%; bottom: 21%; transform: rotate(-9deg); }
   .st-knight { left: 43%; bottom: 9%; transform: rotate(6deg); }
   .st-barca { right: 8%; bottom: 19%; transform: rotate(-7deg); }
+  .st-cert-azure { left: 4%; top: 29%; transform: rotate(7deg); }
+  .st-cert-databricks { right: 4%; top: 29%; transform: rotate(-6deg); }
   @media (min-width: 700px) { .st-ada { left: 25%; top: 4%; } .st-knight { left: 27%; bottom: 6%; } }
 }
 /* Phones only: a terminal or a game is a sheet that fills the screen. On a computer,
