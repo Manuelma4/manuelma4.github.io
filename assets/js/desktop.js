@@ -58,11 +58,18 @@
   // The top bar goes away and comes back like a taskbar (not on phones: it holds the menu).
   function setBar(hidden) {
     hidden = !!hidden && !phone.matches;
-    root.classList.toggle("bar-hidden", hidden);
+    root.classList.toggle("bar-hidden", hidden); root.classList.remove("bar-peek");
     try { localStorage.setItem("barHidden", hidden ? "1" : "0"); } catch (e) { /* private mode */ }
     refresh();
   }
-  on("barHide", function () { setBar(true); var s = $("barShow"); if (s) s.focus({ preventScroll: true }); });
+  // The bar's own button puts it away; while the bar is only looking in, it pins it back.
+  on("barHide", function () { if (root.classList.contains("bar-hidden")) { setBar(false); return; } setBar(true); var s = $("barShow"); if (s) s.focus({ preventScroll: true }); });
+  var navbar = $("navbar");
+  document.addEventListener("mousemove", function (e) {
+    if (!root.classList.contains("bar-hidden")) return;
+    if (e.clientY <= 3) root.classList.add("bar-peek");
+    else if (e.clientY > 76 && root.classList.contains("bar-peek") && !(navbar && navbar.contains(document.activeElement))) root.classList.remove("bar-peek");
+  });
   on("barShow", function () { setBar(false); var h = $("barHide"); if (h) h.focus({ preventScroll: true }); });
   try { if (localStorage.getItem("barHidden") === "1" && !phone.matches) root.classList.add("bar-hidden"); } catch (e) { /* private mode */ }
   function barH() { return root.classList.contains("bar-hidden") ? 0 : 56; }
