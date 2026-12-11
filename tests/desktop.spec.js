@@ -82,6 +82,8 @@ test("profile: full screen and back leaves it where it was, a click on its bar i
   await page.mouse.wheel(0, 900);
   await page.waitForTimeout(300);
   const bar = await page.locator(".term-bar").boundingBox();
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(0);
+  expect(bar.y).toBeLessThanOrEqual(58); // stuck under the top bar
   await page.mouse.move(bar.x + 200, bar.y + 3); await page.mouse.down();
   await page.mouse.move(bar.x + 230, bar.y + 3, { steps: 3 }); await page.mouse.up();
   await expect(page.locator("html")).not.toHaveClass(/desk-max/);
