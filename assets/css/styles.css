@@ -1045,8 +1045,6 @@ section[id] { scroll-margin-top: 72px; }
    here, inside the wide-screen query: on small screens and in print it always shows. */
 .wallpaper, .dock, .desk-idle { display: none; }
 @keyframes win-in { from { opacity: 0; } }
-@keyframes cp-in { from { opacity: 0; transform: scale(.7); } }
-@keyframes cp-pop { 40% { transform: scale(1.1); } }
 @media screen {
   .desk-on body { background-color: var(--desk); background-image: none; }
   .desk-on .wallpaper { display: block; position: fixed; inset: 0; z-index: -1; background: var(--desk) url("../img/wallpaper-ridges-light.svg") center / cover no-repeat; }
@@ -1062,7 +1060,7 @@ section[id] { scroll-margin-top: 72px; }
   .dock-item.is-running::after { content: ""; position: absolute; left: 50%; bottom: 1px; width: 14px; height: 3px; margin-left: -7px; border-radius: 2px; background: var(--primary); }
   .dock-tip { max-width: 100%; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; color: var(--ink); text-shadow: 0 1px 2px var(--desk), 0 0 6px var(--desk); }
   .desk-on.desk-closed .term, .desk-on.desk-closed .back-top { display: none; }
-  .desk-clock { font-family: var(--font-mono); font-size: clamp(64px, 9vw, 124px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
+  .desk-clock { font-family: var(--font-mono); font-size: clamp(44px, min(9vw, 20vh), 124px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
   .desk-date { font-family: var(--font-mono); font-size: 15px; color: var(--ink-2); }
   .desk-note { margin: 22px 0 8px; font-family: var(--font-mono); font-size: 13.5px; color: var(--ink-2); }
   .desk-note .ps { color: var(--primary); font-weight: 600; }
@@ -1072,22 +1070,23 @@ section[id] { scroll-margin-top: 72px; }
   /* Desktop icons: a column of objects on the wallpaper, label under each one. */
   .desk-on .dock { display: flex; flex-direction: column; align-items: center; gap: 10px; position: fixed; left: 0; top: 56px; bottom: 0; width: 104px; padding: 20px 0 16px; z-index: 60; }
   .dock-end { margin-top: auto; }
-  @media (max-height: 800px) { .desk-on .dock { gap: 2px; padding: 10px 0 8px; } .dock-item { gap: 3px; padding: 5px 4px 4px; } .dk-icon { width: 38px; height: 38px; } .dock-tip { font-size: 10.5px; } }
+  @media (max-height: 560px) { .desk-on .dock { gap: 0; padding: 6px 0 4px; overflow-y: auto; scrollbar-width: none; } .dock-item { padding: 4px; } .dk-icon { width: 32px; height: 32px; } .dock-tip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } .desk-on.desk-closed .desk-idle { gap: 4px; } .desk-note { margin: 8px 0 4px; } }
+  @media (max-height: 800px) and (min-height: 560.02px) { .desk-on .dock { gap: 2px; padding: 10px 0 8px; } .dock-item { gap: 3px; padding: 5px 4px 4px; } .dk-icon { width: 38px; height: 38px; } .dock-tip { font-size: 10.5px; } }
   .desk-on .term { width: min(var(--term-w, 1280px), calc(100% - 136px)); margin-left: calc(104px + max(16px, (100% - 104px - var(--term-w, 1280px)) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
   .desk-on.desk-max .dock, .desk-on.desk-max .stickers { display: none; }
   .desk-on.desk-max .term { width: 100%; margin: 56px 0 0 0; border-radius: 0; box-shadow: none; }
   .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 104px; text-align: center; animation: win-in var(--dur-base) ease-out; }
 }
 .win, .stickers, .term-edge { display: none; }
-@media screen and (min-width: 1200px) {
+@media screen {
   /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
-  .desk-on:not(.desk-closed):not(.desk-max) .term-edge { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
+  @media (min-width: 1200px) { .desk-on:not(.desk-closed):not(.desk-max) .term-edge { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; } }
   .term-edge::after, .win-edge::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--primary); opacity: 0; transition: opacity var(--dur-quick) ease; }
   .term-edge:hover::after, .term-edge.is-dragging::after, .win-edge:hover::after, .win-edge.is-dragging::after { opacity: 1; }
   .win-edge { position: absolute; top: 40px; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; }
   .win-edge-l { left: 0; } .win-edge-l::after { left: 1px; margin: 0; }
   /* Stickers: die-cut look made of a white outline and a soft shadow. */
-  .desk-on .stickers { display: block; position: fixed; inset: 56px 0 0 104px; z-index: -1; pointer-events: none; }
+  @media (min-width: 1200px) { .desk-on .stickers { display: block; position: fixed; inset: 56px 0 0 104px; z-index: -1; pointer-events: none; } }
   .sticker { position: absolute; height: auto; filter: drop-shadow(2px 0 0 #f6f5f1) drop-shadow(-2px 0 0 #f6f5f1) drop-shadow(0 2px 0 #f6f5f1) drop-shadow(0 -2px 0 #f6f5f1) drop-shadow(0 8px 10px rgba(0, 0, 0, .4)); }
   .st-star-wars { right: 4%; top: 52px; transform: rotate(6deg); }
   .st-ada { right: 20%; top: 9%; transform: rotate(-5deg); }
@@ -1095,6 +1094,8 @@ section[id] { scroll-margin-top: 72px; }
   .st-hunter { left: 5%; bottom: 24%; transform: rotate(-9deg); }
   .st-tuquerres { left: 9%; top: 7%; transform: rotate(-4deg); }
   .st-knight { left: 21%; bottom: 7%; transform: rotate(6deg); }
+  @media (max-height: 760px) { .sticker { zoom: .72; } }
+  @media (max-height: 560px) { .desk-on .stickers { display: none; } }
   .win-edge-r { right: 0; } .win-edge-r::after { left: auto; right: 1px; margin: 0; }
   .win-edge-b { top: auto; left: 0; right: 0; bottom: 0; width: auto; height: 10px; cursor: ns-resize; }
   .win-edge-b::after { top: auto; bottom: 1px; left: 0; right: 0; width: auto; height: 2px; margin: 0; }
@@ -1116,8 +1117,9 @@ section[id] { scroll-margin-top: 72px; }
   .win-bar.is-dragging { cursor: grabbing; }
   .win-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win-body { padding: 16px 18px 14px; }
+  .win:not(.has-h):not(.is-max) .win-body { max-height: calc(100vh - 120px); overflow-y: auto; scrollbar-width: thin; }
   .win-btns { display: flex; flex-shrink: 0; }
-  .desk-on .win.is-max:not([hidden]) { left: 0 !important; top: 56px !important; width: 100vw !important; height: calc(100vh - 56px) !important; border-radius: 0; z-index: 90 !important; }
+  .desk-on .win.is-max:not([hidden]) { left: 0 !important; top: 56px !important; width: 100vw !important; height: calc(100vh - 56px) !important; border-radius: 0; z-index: 96 !important; }
   .win.is-max .win-bar { cursor: default; }
   .win.is-max .win-edge, .win.is-max .win-corner { display: none; }
   .win.is-max .win-body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100% - 40px); }
@@ -1138,28 +1140,11 @@ section[id] { scroll-margin-top: 72px; }
   .shell-line { display: flex; align-items: center; gap: 8px; padding-top: 6px; }
   .shell-ps { flex-shrink: 0; white-space: nowrap; }
   .shell-line input { flex: 1; min-width: 0; min-height: 28px; border: 0; outline: 0; background: none; color: var(--ink); font: inherit; caret-color: var(--primary); }
-  /* compact.sh */
-  .cp-board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; padding: 6px; background: var(--surface-2); border-radius: var(--radius-m); touch-action: none; }
-  .cp-board:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
-  .cp-cell { display: grid; place-items: center; aspect-ratio: 1; border-radius: var(--radius-s); background: var(--surface); font-family: var(--font-mono); font-size: clamp(15px, 5.2cqw, 26px); font-weight: 700; color: var(--ink); user-select: none; }
-  .cp-board { container-type: inline-size; }
-  .cp-cell[data-l="1"] { background: color-mix(in srgb, var(--primary) 14%, var(--surface)); }
-  .cp-cell[data-l="2"] { background: color-mix(in srgb, var(--primary) 28%, var(--surface)); }
-  .cp-cell[data-l="3"] { background: color-mix(in srgb, var(--primary) 44%, var(--surface)); }
-  .cp-cell[data-l="4"] { background: color-mix(in srgb, var(--primary) 62%, var(--surface)); }
-  .cp-cell[data-l="5"] { background: color-mix(in srgb, var(--primary) 82%, var(--surface)); color: var(--primary-ink); }
-  .cp-cell[data-l="6"] { background: var(--primary); color: var(--primary-ink); }
-  .cp-cell[data-l="7"] { background: color-mix(in srgb, var(--accent) 45%, var(--primary)); color: var(--primary-ink); }
-  .cp-cell[data-l="8"] { background: color-mix(in srgb, var(--accent) 75%, var(--primary)); color: var(--page); }
-  .cp-cell[data-l="9"], .cp-cell[data-l="10"] { background: var(--accent); color: var(--page); }
-  .cp-cell[data-l="10"] { box-shadow: 0 0 0 2px var(--ink); }
-  .cp-cell[data-l="x"] { background: transparent; border: 2px dashed #b8443a; color: #b8443a; }
-  .cp-cell.is-new { animation: cp-in var(--dur-base) ease-out; }
-  .cp-cell.is-merged { animation: cp-pop var(--dur-base) ease-out; }
   /* bs48.sh */
-  .bs-board { display: block; width: min(100%, calc((100vh - 330px) * .84)); margin-inline: auto; height: auto; aspect-ratio: 340 / 404; border-radius: var(--radius-m); background: var(--surface-2); cursor: crosshair; touch-action: none; user-select: none; }
+  .bs-board { display: block; width: min(100%, max(170px, calc((100vh - 384px) * .84))); margin-inline: auto; height: auto; aspect-ratio: 340 / 404; border-radius: var(--radius-m); background: var(--surface-2); cursor: crosshair; touch-action: none; user-select: none; }
   .bs-board:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
   .game-help { font-size: 13.5px; line-height: 1.5; color: var(--ink-2); margin-bottom: 12px; }
+  .win-body > .game-grid { width: min(100%, max(170px, calc(100vh - 364px))); margin-inline: auto; }
   .game-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 3px; padding: 3px; background: var(--surface-2); border-radius: var(--radius-m); }
   .game-tile { aspect-ratio: 1; padding: 0; border: 0; border-radius: var(--radius-s); background: var(--surface); color: var(--border-strong); cursor: pointer; transition: background-color var(--dur-quick) ease, color var(--dur-base) ease; }
   .game-tile:hover { background: var(--page); }
@@ -1177,12 +1162,16 @@ section[id] { scroll-margin-top: 72px; }
 /* ---- Phone desktop ------------------------------------------------------------------
    Below 1200px the same desktop, laid out for a narrow screen: the profile is a window
    on the wallpaper, the applications are a bar at the bottom, and a terminal or a game
-   opens as a sheet between the top bar and that bar. */
+   opens as a sheet on phones (next block). */
 @media screen and (max-width: 1199.98px) {
   .desk-on .term { margin: 64px 8px calc(84px + env(safe-area-inset-bottom, 0px)); background: var(--page); border-radius: var(--radius-l); box-shadow: 0 0 0 1px var(--border-strong), 0 20px 44px -26px rgba(0, 0, 0, .55); overflow: clip; animation: win-in var(--dur-base) ease-out; }
   .desk-on .term-bar { display: flex; height: 44px; padding-left: 14px; }
   .desk-on .term-bar .tb { width: 44px; height: 44px; }
-  .desk-on #termMax, .desk-on .win-max, .desk-on .win-edge, .desk-on .win-corner { display: none; }
+  .desk-on #termMax { display: none; }
+  /* Floating windows leave room for the bar at the bottom. */
+  .desk-on .win:not(.has-h):not(.is-max) .win-body { max-height: calc(100vh - 196px); }
+  .desk-on .win-body > .game-grid { width: min(100%, max(150px, calc(100vh - 440px))); }
+  .desk-on .win-body > .bs-board { width: min(100%, max(150px, calc((100vh - 462px) * .84))); }
   .desk-on .hero { padding-top: 26px; }
   .desk-on section[id], .desk-on details[id^="work-"] { scroll-margin-top: 108px; }
   .desk-on .site-footer { margin-top: 0; }
@@ -1194,6 +1183,11 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on .dock-item.is-running::after { bottom: 4px; }
   .desk-on .dock-tip { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
   .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; min-height: 100dvh; padding: 56px 16px 84px; text-align: center; animation: win-in var(--dur-base) ease-out; }
+}
+/* Phones only: a terminal or a game is a sheet that fills the screen. On a computer,
+   however small its browser window, they stay floating windows. */
+@media screen and (max-width: 759.98px), screen and (max-height: 520px) and (pointer: coarse) {
+  .desk-on .win-max, .desk-on .win-edge, .desk-on .win-corner { display: none; }
   .desk-on .win:not([hidden]) { left: 0 !important; top: 56px !important; right: 0; bottom: 0; width: auto !important; height: auto !important; padding-bottom: calc(76px + env(safe-area-inset-bottom, 0px)); border-radius: 0; overscroll-behavior: contain; }
   .desk-on .win-bar { height: 44px; cursor: default; }
   .desk-on .win-bar .tb { width: 44px; height: 44px; }
@@ -1202,9 +1196,26 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on .shell-body { display: flex; height: calc(100% - 44px); overflow: visible; }
   .desk-on .shell-body > * { max-width: none; margin-inline: 0; }
   .desk-on .shell-line input { font-size: 16px; }
-  .desk-on .win-body > .bs-board { width: min(100%, calc((100dvh - 430px) * .84)); }
+  .desk-on .win-body > .bs-board { width: min(100%, max(170px, calc((100dvh - 430px) * .84))); }
 }
-@media (prefers-reduced-motion: reduce) { .desk-on .term, .desk-on.desk-closed .desk-idle, .desk-on .win:not([hidden]) { animation: none; } .game-tile svg { transition: none; } .cp-cell.is-new, .cp-cell.is-merged { animation: none; } }
+@media screen and (max-width: 1199.98px) and (max-height: 520px) and (orientation: landscape) and (pointer: coarse) {
+  .desk-on .term-bar, .desk-on .win-bar { height: 36px; }
+  .desk-on .term-bar .tb, .desk-on .win-bar .tb { height: 36px; }
+  .desk-on .dock { height: 48px; bottom: calc(4px + env(safe-area-inset-bottom, 0px)); }
+  .desk-on .dk-icon { width: 30px; height: 30px; }
+  .desk-on .term { margin-bottom: calc(60px + env(safe-area-inset-bottom, 0px)); }
+  .desk-on .win:not([hidden]) { padding-bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
+  .desk-on .win-body:not(.shell-body) { display: grid; grid-template-columns: auto minmax(0, 1fr); grid-auto-rows: min-content; column-gap: 18px; align-content: start; height: calc(100% - 36px); padding-block: 10px; }
+  .desk-on .win-body:not(.shell-body) > * { grid-column: 2; max-width: none; margin-inline: 0; }
+  .desk-on .win-body > .game-grid { grid-column: 1; grid-row: 1 / span 5; width: max(140px, calc(100dvh - 170px)); }
+  .desk-on .win-body > .bs-board { grid-column: 1; grid-row: 1 / span 5; width: max(120px, calc((100dvh - 170px) * .84)); }
+  .desk-on .shell-body { height: calc(100% - 36px); }
+  .desk-on .game-help { font-size: 12.5px; margin-bottom: 6px; }
+  .desk-on .game-hud { margin-top: 0; flex-wrap: wrap; gap: 8px 14px; }
+  .desk-on.desk-closed .desk-idle { padding: 56px 16px 60px; gap: 2px; }
+  .desk-on .desk-note { margin: 6px 0 2px; }
+}
+@media (prefers-reduced-motion: reduce) { .desk-on .term, .desk-on.desk-closed .desk-idle, .desk-on .win:not([hidden]) { animation: none; } .game-tile svg { transition: none; } }
 
 /* ---- Print / "Save as PDF" ------------------------------------------------------
    Before printing, app.js adds .is-printing: diagrams are re-drawn at a fixed

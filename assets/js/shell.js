@@ -69,7 +69,6 @@
     var cv = m.cvFiles[lang()] || m.cvFiles.en;
     root["cv.pdf"] = file([cv], null, cv);
     root["pipeline.sh"] = { exe: "dockGame" };
-    root["compact.sh"] = { exe: "dockCompact" };
     root["bs48.sh"] = { exe: "dockBs" };
     return folder(root);
   }

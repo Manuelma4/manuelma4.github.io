@@ -11,6 +11,8 @@
   if (!term || !dock || !window.matchMedia) return;
 
   var wide = window.matchMedia("(min-width: 1200px)");
+  // Phones show the other windows as full-screen sheets; everything else floats them.
+  var phone = window.matchMedia("(max-width: 759.98px), (max-height: 520px) and (pointer: coarse)");
   var dockProfile = document.getElementById("dockProfile");
   var savedY = 0;
   var sheets = [];
@@ -44,7 +46,7 @@
     sheets.forEach(function (s) { if (s.isOpen()) { any = true; s.close(true); } });
     return any;
   }
-  window.deskOpenProfile = function () { if (!wide.matches) closeSheets(); openProfile(); };
+  window.deskOpenProfile = function () { if (phone.matches) closeSheets(); openProfile(); };
 
   on("termMin", function () { hideProfile(true); });
   on("termClose", function () { hideProfile(false); });
@@ -56,7 +58,7 @@
   on("termHint", function () { var shell = $("dockShell"); if (shell && !shell.classList.contains("is-running")) shell.click(); });
   on("deskReopen", function () { openProfile(); dockProfile.focus({ preventScroll: true }); });
   on("dockProfile", function () {
-    if (!wide.matches && closeSheets()) { openProfile(); return; }
+    if (phone.matches && closeSheets()) { openProfile(); return; }
     if (isClosed()) openProfile(); else hideProfile(true);
   });
   // The dock offers the CV of the current language: the hero button already knows which.
@@ -67,13 +69,13 @@
   });
   try { if (localStorage.getItem("wallpaper") === "2") root.classList.add("wp-2"); } catch (e) { /* private mode */ }
 
-  // Maximised is a wide-screen state: drop it when the layout changes.
+  // Maximised belongs to one layout: drop it when the layout changes.
   var onWide = function () {
     root.classList.remove("desk-max");
     Array.prototype.forEach.call(document.querySelectorAll(".win.is-max .win-max"), function (b) { b.click(); });
     refresh();
   };
-  if (wide.addEventListener) wide.addEventListener("change", onWide); else if (wide.addListener) wide.addListener(onWide);
+  [wide, phone].forEach(function (mq) { if (mq.addEventListener) mq.addEventListener("change", onWide); else if (mq.addListener) mq.addListener(onWide); });
 
   /* Edges of the profile window: dragging either side changes its width around its
      centre; a double click goes back to the default. The window stays in the page
@@ -112,9 +114,10 @@
   window.deskWindow = function (win, btn, onOpen) {
     var bar = win.querySelector(".win-bar"), placed = false, drag = null;
     function place(x, y) {
-      if (!wide.matches) return; // a sheet: CSS places it
-      x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(112, x));
-      y = Math.max(64, Math.min(window.innerHeight - win.offsetHeight - 8, y));
+      if (phone.matches) return; // a sheet: CSS places it
+      // Keep clear of the dock: a column on the left when wide, a bar at the bottom otherwise.
+      x = Math.min(window.innerWidth - win.offsetWidth - 8, Math.max(wide.matches ? 112 : 8, x));
+      y = Math.max(64, Math.min(window.innerHeight - win.offsetHeight - (wide.matches ? 8 : 80), y));
       win.style.left = x + "px"; win.style.top = y + "px";
     }
     function front() {
@@ -127,7 +130,7 @@
         var others = document.querySelectorAll(".win:not([hidden])").length;
         win.hidden = false;
         btn.classList.add("is-running");
-        if (!placed) { placed = true; place(window.innerWidth - win.offsetWidth - 56 - others * 56, 104 + others * 52); }
+        if (!placed) { placed = true; place(window.innerWidth - win.offsetWidth - (wide.matches ? 56 : 24) - others * 56, (wide.matches ? 104 : 76) + others * 52); }
         else place(win.offsetLeft, win.offsetTop);
       }
       front();
@@ -145,7 +148,7 @@
     sheets.push({ isOpen: function () { return !win.hidden; }, close: close });
     // Sheets cover each other: the icon of one that is underneath brings it back up.
     btn.addEventListener("click", function () {
-      if (win.hidden) open(); else if (!wide.matches && !isFront()) { front(); if (onOpen) onOpen(); } else close();
+      if (win.hidden) open(); else if (phone.matches && !isFront()) { front(); if (onOpen) onOpen(); } else close();
     });
     win.querySelector(".win-close").addEventListener("click", function () { close(); });
     // Big or small: the maximise button fills the desktop area and gives it back.
@@ -156,13 +159,13 @@
       if (!max) place(win.offsetLeft, win.offsetTop);
       if (onOpen) onOpen();
     });
-    bar.addEventListener("dblclick", function (e) { if (maxBtn && wide.matches && !(e.target.closest && e.target.closest("button"))) maxBtn.click(); });
+    bar.addEventListener("dblclick", function (e) { if (maxBtn && !phone.matches && !(e.target.closest && e.target.closest("button"))) maxBtn.click(); });
     win.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
     win.addEventListener("pointerdown", front);
     window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) place(win.offsetLeft, win.offsetTop); });
 
     bar.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0 || !wide.matches || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
+      if (e.button !== 0 || phone.matches || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
       drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
       bar.setPointerCapture(e.pointerId);
       bar.classList.add("is-dragging");
@@ -185,7 +188,7 @@
       var dir = edge.getAttribute("data-edge"), from = null;
       var L = dir.indexOf("l") >= 0, R = dir.indexOf("r") >= 0, T = dir.indexOf("t") >= 0, B = dir.indexOf("b") >= 0;
       edge.addEventListener("pointerdown", function (e) {
-        if (e.button !== 0 || !wide.matches) return;
+        if (e.button !== 0 || phone.matches) return;
         from = { x: e.clientX, y: e.clientY, w: win.offsetWidth, h: win.offsetHeight, left: win.offsetLeft, top: win.offsetTop };
         edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
       });
@@ -193,13 +196,13 @@
         if (!from) return;
         var dx = e.clientX - from.x, dy = e.clientY - from.y;
         if (L || R) {
-          var maxW = L ? from.left + from.w - 112 : window.innerWidth - from.left - 8;
+          var maxW = L ? from.left + from.w - (wide.matches ? 112 : 8) : window.innerWidth - from.left - 8;
           var width = Math.min(maxW, Math.max(240, from.w + (L ? -dx : dx)));
           win.style.width = width + "px";
           if (L) win.style.left = (from.left + from.w - width) + "px";
         }
         if (T || B) {
-          var maxH = T ? from.top + from.h - 64 : window.innerHeight - from.top - 8;
+          var maxH = T ? from.top + from.h - 64 : window.innerHeight - from.top - (wide.matches ? 8 : 80);
           var height = Math.min(maxH, Math.max(200, from.h + (T ? -dy : dy)));
           win.style.height = height + "px";
           win.style.setProperty("--win-h", height + "px");
