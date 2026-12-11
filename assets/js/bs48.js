@@ -31,6 +31,61 @@
   }
   try { best = +localStorage.getItem("bs48Best") || 0; } catch (e) { /* private mode */ }
 
+  /* ---- Sound: off until asked for. A few short tones made on the spot, no audio files;
+     the audio context is only created by the first sound, which follows a click or a key. */
+  var soundOn = false, audio = null;
+  try { soundOn = localStorage.getItem("bs48Sound") === "1"; } catch (e) { /* private mode */ }
+  function beep(freq, dur, to, type, vol, wait) {
+    if (!soundOn) return;
+    try {
+      var AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      if (!audio) audio = new AC();
+      if (audio.state === "suspended") audio.resume();
+      var t = audio.currentTime + (wait || 0), o = audio.createOscillator(), g = audio.createGain();
+      o.type = type || "sine"; o.frequency.setValueAtTime(freq, t);
+      if (to) o.frequency.exponentialRampToValueAtTime(to, t + dur);
+      g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol || 0.08, t + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+      o.connect(g); g.connect(audio.destination); o.start(t); o.stop(t + dur + 0.02);
+    } catch (e) { /* no audio here: the game stays silent */ }
+  }
+  function setSound(on) {
+    soundOn = !!on;
+    var b = $("bsSound"); if (b) b.setAttribute("aria-pressed", soundOn ? "true" : "false");
+  }
+  window.bsSound = setSound;
+
+  /* ---- Best games: the five highest scores, with their date, kept in this browser. */
+  var scores = [], peak = 0, logged = false;
+  try {
+    var kept = JSON.parse(localStorage.getItem("bs48Scores"));
+    if (Array.isArray(kept)) scores = kept.filter(function (s) { return s && isFinite(s.s) && s.s > 0; }).slice(0, 5);
+  } catch (e) { /* private mode, or not JSON */ }
+  if (!scores.length && best > 0) scores = [{ s: best, d: "", t: 0 }]; // the record from before the table
+  function logGame() {
+    if (logged || score <= 0) return;
+    logged = true;
+    var d = new Date(), iso = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
+    scores.push({ s: score, d: iso, t: peak ? Math.pow(2, peak) : 0 });
+    scores.sort(function (a, b) { return b.s - a.s; }); scores = scores.slice(0, 5);
+    try { localStorage.setItem("bs48Scores", JSON.stringify(scores)); } catch (e) { /* private mode */ }
+    showScores();
+  }
+  function showScores() {
+    var list = $("bsScoreList"); if (!list) return;
+    list.textContent = "";
+    if (!scores.length) { var none = document.createElement("li"); none.className = "is-none"; none.textContent = tr("bs_noscores"); list.appendChild(none); return; }
+    scores.forEach(function (s) {
+      var li = document.createElement("li"), b = document.createElement("b"), when = "";
+      b.textContent = s.s;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(s.d || "")) {
+        try { when = new Intl.DateTimeFormat(document.documentElement.lang || "en", { day: "numeric", month: "short", year: "numeric" }).format(new Date(+s.d.slice(0, 4), +s.d.slice(5, 7) - 1, +s.d.slice(8, 10))); } catch (e) { when = s.d; }
+      }
+      li.appendChild(b); li.appendChild(document.createTextNode((s.t ? "  ·  " + s.t : "") + (when ? "  ·  " + when : "")));
+      list.appendChild(li);
+    });
+  }
+
   /* ---- Board geometry: odd rows (counting the ceiling shift) sit half a bubble right. */
   function shifted(r) { return ((r + shift) & 1) === 1; }
   function px(i) { var r = (i / COLS) | 0; return R + (i % COLS) * D + (shifted(r) ? R : 0); }
@@ -103,7 +158,8 @@
 
   var game = 0; // a new board cancels the merges still queued for the old one
   function newGame() {
-    game++;
+    logGame(); // a board left half way still counts
+    game++; peak = 0; logged = false;
     grid = []; for (var i = 0; i < ROWS * COLS; i++) grid.push(0);
     shift = 0; score = 0; misses = 0; over = false; reached = false; started = true; ball = null; busy = false; fx = []; pops = {}; last = null;
     for (i = 0; i < 4 * COLS; i++) grid[i] = 1 + Math.floor(Math.random() * 3);
@@ -117,6 +173,7 @@
     ball = { pts: t.pts, seg: 0, x: CX, y: CY, n: cur, cell: t.cell };
     last = { x: t.x, y: t.y, cell: t.cell, dist: t.dist, cx: px(t.cell), cy: py(t.cell) };
     busy = true; guide = null;
+    beep(300, 0.09, 520, "triangle", 0.05);
     if (calm) { ball = null; land(t.cell, cur); } else kick();
   }
   function land(i, n) {
@@ -143,6 +200,8 @@
       fx.push({ kind: "plus", x: tx, y: ty, v: Math.pow(2, up), t0: now + 60, dur: 760 });
     }
     score += Math.pow(2, up);
+    if (up > peak) peak = up;
+    beep(220 * Math.pow(2, up / 6), 0.16, 0, "sine", 0.08, 0.06);
     if (up >= TOP) reached = true;
     hud(); kick();
     var mine = game;
@@ -153,14 +212,18 @@
     var held = [], todo = [], i, now = performance.now();
     for (i = 0; i < COLS; i++) if (grid[i]) { held.push(i); todo.push(i); }
     while (todo.length) neigh(todo.pop()).forEach(function (m) { if (grid[m] && held.indexOf(m) < 0) { held.push(m); todo.push(m); } });
+    var fell = false;
     for (i = 0; i < grid.length; i++) if (grid[i] && held.indexOf(i) < 0) {
+      fell = true;
       fx.push({ kind: "fall", x: px(i), y: py(i), vx: (Math.random() - 0.5) * 36, n: grid[i], t0: now, dur: 560 });
       score += Math.pow(2, grid[i]); grid[i] = 0;
     }
+    if (fell) beep(190, 0.22, 90, "sine", 0.07);
     if (!merged && ++misses >= MISSES) { misses = 0; addRow(); }
     if (!top()) { addRow(); addRow(); addRow(); }
     for (i = LIMIT * COLS; i < ROWS * COLS; i++) if (grid[i]) over = true;
     if (score > best) { best = score; try { localStorage.setItem("bs48Best", String(best)); } catch (e) { /* private mode */ } }
+    if (over) { beep(330, 0.5, 110, "triangle", 0.07); logGame(); }
     cur = next; next = pick(); busy = false;
     hud(); retrace(); kick();
   }
@@ -341,7 +404,15 @@
     e.preventDefault(); retrace(); kick();
   });
 
-  window.deskWindow(win, dockBtn, function () { fit(); if (!started) newGame(); cv.focus({ preventScroll: true }); kick(); });
+  window.deskWindow(win, dockBtn, function () { fit(); if (!started) newGame(); showScores(); cv.focus({ preventScroll: true }); kick(); });
+  var soundBtn = $("bsSound");
+  if (soundBtn) soundBtn.addEventListener("click", function () {
+    setSound(!soundOn);
+    try { localStorage.setItem("bs48Sound", soundOn ? "1" : "0"); } catch (e) { /* private mode */ }
+    beep(440, 0.12, 660, "triangle", 0.06);
+  });
+  setSound(soundOn);
+  if (window.MutationObserver) new MutationObserver(showScores).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   $("bsNew").addEventListener("click", function () { newGame(); cv.focus({ preventScroll: true }); });
   if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener("resize", fit);
   if (window.MutationObserver) new MutationObserver(function () { fit(); if (started) hud(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-theme"] });
