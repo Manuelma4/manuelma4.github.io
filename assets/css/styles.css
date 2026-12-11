@@ -1098,12 +1098,10 @@ section[id] { scroll-margin-top: 72px; }
 @media screen {
   /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
   @media (min-width: 1200px) { .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
-    .desk-on:not(.desk-closed):not(.desk-max) .term-corner { width: 22px; height: 22px; margin-left: -11px; margin-top: -4px; bottom: auto; z-index: 46; cursor: nwse-resize; }
-    .desk-on:not(.desk-closed):not(.desk-max) .term-corner-tr, .desk-on:not(.desk-closed):not(.desk-max) .term-corner-bl { cursor: nesw-resize; }
-    .desk-on:not(.desk-closed):not(.desk-max) .term-corner-bl, .desk-on:not(.desk-closed):not(.desk-max) .term-corner-br { top: auto; bottom: 0; margin-top: 0; }
-    .term-corner::after { top: auto; bottom: 5px; left: auto; right: 12px; width: 9px; height: 9px; margin: 0; background: none; border-right: 2px solid var(--primary); border-bottom: 2px solid var(--primary); border-radius: 0 0 5px 0; }
-    .term-corner-bl::after { right: auto; left: 12px; transform: scaleX(-1); } .term-corner-tl::after { top: 5px; bottom: auto; right: auto; left: 12px; transform: scale(-1); } .term-corner-tr::after { top: 5px; bottom: auto; transform: scaleY(-1); }
-    .term-corner-br::after { opacity: .45; } }
+    .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner { width: 22px; height: 22px; margin-left: -11px; margin-top: -4px; bottom: auto; z-index: 46; cursor: nwse-resize; }
+    .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner-tr, .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner-bl { cursor: nesw-resize; }
+    .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner-bl, .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner-br { top: auto; bottom: 0; margin-top: 0; }
+    .term-corner::after { display: none; } }
   .term-edge::after, .win-edge::after { content: ""; position: absolute; top: 0; bottom: 0; left: 50%; width: 2px; margin-left: -1px; background: var(--primary); opacity: 0; transition: opacity var(--dur-quick) ease; }
   .term-edge:hover::after, .term-edge.is-dragging::after, .win-edge:hover::after, .win-edge.is-dragging::after { opacity: 1; }
   .win-edge { position: absolute; top: 40px; bottom: 0; width: 10px; cursor: ew-resize; touch-action: none; }
