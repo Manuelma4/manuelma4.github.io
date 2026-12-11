@@ -100,6 +100,9 @@
     for (var j = 0; j < ariaEls.length; j++) {
       ariaEls[j].setAttribute("aria-label", t(ariaEls[j].getAttribute("data-i18n-aria")));
     }
+    // The palette button shows its shortcut: its name has to say it too.
+    var palette = document.getElementById("paletteTrigger"), keys = document.getElementById("paletteKbd");
+    if (palette && keys && keys.textContent) palette.setAttribute("aria-label", t("palette_open") + ": " + keys.textContent);
     document.title = SITE.meta.name + " — " + L(SITE.meta.role);
     var brandSub = document.getElementById("brandSub");
     if (brandSub) brandSub.textContent = L(SITE.meta.role);
@@ -462,6 +465,9 @@
     // Narrow containers flip the grid: columns become rows, so flows read top-down.
     var narrow = fig.clientWidth < spec.cols * 138;
     fig.classList.toggle("is-transposed", narrow);
+    // Turned on its side it scrolls: the keyboard must be able to reach it.
+    var scroller = fig.querySelector(".dg-scroll");
+    if (scroller) { if (narrow) scroller.setAttribute("tabindex", "0"); else scroller.removeAttribute("tabindex"); }
 
     var base = canvas.getBoundingClientRect();
     if (!base.width) return;

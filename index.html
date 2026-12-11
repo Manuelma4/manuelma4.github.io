@@ -110,7 +110,7 @@
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=65">
+<link rel="stylesheet" href="assets/css/styles.css?v=66">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
@@ -118,7 +118,7 @@
 <!-- Top bar: six numbered workspaces, like the bar of a tiling window manager. -->
 <header class="navbar" id="navbar">
   <div class="container navbar-inner">
-    <a href="#home" class="brand" aria-label="Manuel David Maya Rosero">
+    <a href="#home" class="brand" aria-label="manuel@SWE:~ Manuel David Maya Rosero">
       <img class="brand-mark" src="assets/img/profile-manuel-232.webp" alt="" width="28" height="28">
       <span class="brand-prompt" aria-hidden="true">manuel@SWE<b>:~</b></span>
     </a>
@@ -134,7 +134,7 @@
 
     <div class="navbar-actions">
       <span class="bar-clock" id="barClock" aria-hidden="true"></span>
-      <button type="button" class="palette-trigger" id="paletteTrigger" data-i18n-aria="palette_open" aria-label="Open the command palette" aria-haspopup="dialog">
+      <button type="button" class="palette-trigger" id="paletteTrigger" data-i18n-aria="palette_open" aria-label="Open the command palette: Ctrl K" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#search"></use></svg>
         <kbd id="paletteKbd">Ctrl K</kbd>
       </button>
@@ -197,7 +197,7 @@
     <span class="win-btns"><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
   </div>
   <div class="win-body shell-body" id="shellBody">
-    <div class="shell-out" id="shellOut" role="log" aria-live="polite"></div>
+    <div class="shell-out" id="shellOut" role="log" aria-live="polite" tabindex="0" data-i18n-aria="shell_output" aria-label="Terminal output"></div>
     <form class="shell-line" id="shellForm" autocomplete="off">
       <label class="shell-ps" id="shellPs" for="shellInput">manuel@SWE:~$</label>
       <input type="text" id="shellInput" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-aria="shell_input" aria-label="Command">
@@ -347,6 +347,9 @@
           <dl class="hero-facts" id="heroFacts"><div class="hero-fact"><dt>Actuellement</dt><dd>AI Software Architect · MODUO Ingénierie</dd></div><div class="hero-fact"><dt>Formation</dt><dd>Télécom Paris + M2 IREN Dauphine–PSL · 2026</dd></div><div class="hero-fact"><dt>Langues</dt><dd>Espagnol · Anglais C1 · Français C1</dd></div><div class="hero-fact"><dt>Axes</dt><dd>Architecture logicielle · ingénierie de plateforme · data et IA appliquée</dd></div></dl>
         </div></template>
 <script>(function(){var r=document.documentElement,l=r.getAttribute("data-want"),t=l&&document.getElementById("heroCard-"+l),c=document.querySelector("#home .hero-card");if(t&&c){c.innerHTML=t.innerHTML;r.classList.add("hero-ready");}})();</script>
+
+
+
 
 
 
@@ -551,9 +554,9 @@
   </div>
 </div>
 
-<script src="assets/js/content.js?v=52" defer></script>
+<script src="assets/js/content.js?v=53" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
-<script src="assets/js/app.js?v=33" defer></script>
+<script src="assets/js/app.js?v=34" defer></script>
 <script src="assets/js/desktop.js?v=21" defer></script>
 <script src="assets/js/shell.js?v=7" defer></script>
 <script src="assets/js/pipeline.js?v=3" defer></script>

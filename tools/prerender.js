@@ -49,6 +49,7 @@ server.listen(0, async () => {
         e.removeAttribute("data-rendered"); e.removeAttribute("data-filtered"); e.removeAttribute("data-uid");
       });
       m.querySelectorAll(".dg.is-transposed").forEach(f => f.classList.remove("is-transposed"));
+      m.querySelectorAll(".dg-scroll[tabindex]").forEach(s => s.removeAttribute("tabindex"));
       m.querySelectorAll(":scope > .prerender-note, template[id^=heroCard-], script").forEach(n => n.remove());
       return m.innerHTML.replace(/<!-- PRERENDERED:[^]*?-->\s*/, "").trim();
     });
