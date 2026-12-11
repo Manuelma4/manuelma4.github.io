@@ -44,6 +44,7 @@
     this.setAttribute("aria-pressed", max ? "true" : "false");
     refresh();
   });
+  on("termHint", function () { var shell = $("dockShell"); if (shell && !shell.classList.contains("is-running")) shell.click(); });
   on("deskReopen", function () { openProfile(); dockProfile.focus({ preventScroll: true }); });
   on("dockProfile", function () { if (isClosed()) openProfile(); else hideProfile(true); });
   // The dock offers the CV of the current language: the hero button already knows which.

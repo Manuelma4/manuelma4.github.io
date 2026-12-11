@@ -241,11 +241,11 @@
     return (
       '<figure class="dg" data-cols="' + d.cols + '" data-rows="' + d.rows + '">' +
         head +
-        '<div class="dg-canvas" style="--cols:' + d.cols + ";--rows:" + d.rows + '">' +
+        '<div class="dg-scroll"><div class="dg-canvas" style="--cols:' + d.cols + ";--rows:" + d.rows + '">' +
           groups +
           '<svg class="dg-wires" aria-hidden="true" focusable="false"></svg>' +
           nodes + labels +
-        "</div>" +
+        "</div></div>" +
         pipeline +
         '<figcaption><span class="dg-fig">' + t("work_fig") + " " + figNumber + "</span> " + L(d.caption) + "</figcaption>" +
       "</figure>"

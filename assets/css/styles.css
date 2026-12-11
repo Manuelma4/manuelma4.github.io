@@ -989,6 +989,15 @@ section[id] { scroll-margin-top: 72px; }
   .contact-tile:active, .btn:active { scale: none; }
 }
 
+/* ---- Narrow diagrams ---------------------------------------------------------------
+   On a phone a transposed diagram keeps a readable column width and slides sideways
+   inside its frame, instead of squeezing every node until words break in two. */
+.dg.is-transposed .dg-scroll { overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; border-radius: var(--radius-m); }
+.dg.is-transposed .dg-canvas { min-width: calc(var(--rows) * 116px + (var(--rows) - 1) * 18px + 28px); grid-template-columns: repeat(var(--rows), minmax(116px, 1fr)); gap: 40px 18px; padding: 22px 12px 18px 16px; }
+.dg.is-transposed .dg-node { padding: 9px 8px 8px 10px; }
+.dg.is-transposed .dg-label { font-size: 11.5px; letter-spacing: -.01em; }
+.dg.is-transposed .dg-sub { font-size: 9.5px; letter-spacing: -.02em; }
+
 /* ---- Window chrome ---------------------------------------------------------------
    On wide screens the page sits in one terminal window on a plain desktop: the top
    bar stays the window manager's bar, the window has a title bar and a status line.
@@ -1015,6 +1024,10 @@ section[id] { scroll-margin-top: 72px; }
   .tb-close::after { transform: translate(-50%, -50%) rotate(-45deg); }
   .term-status { display: flex; align-items: center; gap: 12px; position: sticky; bottom: 0; z-index: 40; height: 26px; padding: 0 14px; background: var(--primary); color: var(--primary-ink, #fff); font-family: var(--font-mono); font-size: 11.5px; font-variant-numeric: tabular-nums; }
   .ts-session { font-weight: 700; }
+  .ts-hint { display: none; }
+  .desk-on .ts-hint { display: inline-flex; align-items: center; height: 26px; padding: 0 10px; border: 0; background: color-mix(in srgb, var(--primary-ink) 16%, transparent); color: inherit; font: inherit; font-weight: 600; cursor: pointer; transition: background-color var(--dur-quick) ease; }
+  .desk-on .ts-hint:hover, .desk-on .ts-hint:focus-visible { background: color-mix(in srgb, var(--primary-ink) 30%, transparent); }
+  .desk-on details[id^="work-"] { scroll-margin-top: 112px; }
   .ts-right { margin-left: auto; display: flex; gap: 14px; }
   .ts-right span + span::before { content: "│"; margin-right: 14px; opacity: .5; }
   .hero { padding-top: 34px; }
@@ -1049,7 +1062,8 @@ section[id] { scroll-margin-top: 72px; }
   .dock-end { margin-top: auto; }
   .dock-tip { max-width: 100%; font-family: var(--font-mono); font-size: 11.5px; font-weight: 500; line-height: 1.25; text-align: center; overflow-wrap: anywhere; color: var(--ink); text-shadow: 0 1px 2px var(--desk), 0 0 6px var(--desk); }
   .desk-on .term { width: min(var(--term-w, 1280px), calc(100% - 136px)); margin-left: calc(104px + max(16px, (100% - 104px - var(--term-w, 1280px)) / 2)); margin-right: 0; animation: win-in var(--dur-base) ease-out; }
-  .desk-on.desk-max .term { width: calc(100% - 104px); margin: 56px 0 0 104px; border-radius: 0; box-shadow: none; }
+  .desk-on.desk-max .dock, .desk-on.desk-max .stickers { display: none; }
+  .desk-on.desk-max .term { width: 100%; margin: 56px 0 0 0; border-radius: 0; box-shadow: none; }
   .desk-on.desk-closed .term, .desk-on.desk-closed .back-top { display: none; }
   .desk-on.desk-closed .desk-idle { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; min-height: 100vh; padding: 56px 0 0 104px; text-align: center; animation: win-in var(--dur-base) ease-out; }
   .desk-clock { font-family: var(--font-mono); font-size: clamp(64px, 9vw, 124px); font-weight: 700; line-height: 1; letter-spacing: -.04em; color: var(--ink); font-variant-numeric: tabular-nums; }
@@ -1084,11 +1098,11 @@ section[id] { scroll-margin-top: 72px; }
   .win-title { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .win-body { padding: 16px 18px 14px; }
   .win-btns { display: flex; flex-shrink: 0; }
-  .desk-on .win.is-max:not([hidden]) { left: 112px !important; top: 64px !important; width: calc(100vw - 120px) !important; height: calc(100vh - 72px); }
+  .desk-on .win.is-max:not([hidden]) { left: 0 !important; top: 56px !important; width: 100vw !important; height: calc(100vh - 56px); border-radius: 0; z-index: 90 !important; }
   .win.is-max .win-bar { cursor: default; }
   .win.is-max .win-edge { display: none; }
   .win.is-max .win-body { display: flex; flex-direction: column; align-items: center; justify-content: center; height: calc(100% - 40px); }
-  .win.is-max .win-body > * { width: min(100%, calc(100vh - 330px)); }
+  .win.is-max .win-body > * { width: min(100%, calc(100vh - 320px)); }
   /* Terminal */
   .desk-on .win-shell:not([hidden]) { width: 620px; }
   .shell-body { display: flex; flex-direction: column; height: 400px; padding: 12px 14px; font-family: var(--font-mono); font-size: 13px; line-height: 1.55; cursor: text; }
