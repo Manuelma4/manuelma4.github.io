@@ -86,12 +86,22 @@
   /* Edges of the profile window: dragging either side changes its width around its
      centre; a double click goes back to the default. The window stays in the page
      flow, so it has no height to drag. */
-  var edgeL = $("termEdgeL"), edgeR = $("termEdgeR");
+  var edgeL = $("termEdgeL"), edgeR = $("termEdgeR"), corners = [];
+  // The four corners do the same as the sides, like the corners of the small windows.
+  if (edgeL && edgeR) ["tl", "tr", "bl", "br"].forEach(function (d) {
+    var c = document.createElement("span");
+    c.className = "term-edge term-corner term-corner-" + d; c.setAttribute("aria-hidden", "true");
+    edgeR.parentNode.appendChild(c); corners.push({ node: c, left: d.charAt(1) === "l", top: d.charAt(0) === "t" });
+  });
   function placeEdges() {
     if (!edgeL || !edgeR || !term.offsetParent) return;
     var r = term.getBoundingClientRect();
     edgeL.style.left = r.left + "px";
     edgeR.style.left = r.right + "px";
+    corners.forEach(function (c) {
+      c.node.style.left = (c.left ? r.left : r.right) + "px";
+      if (c.top) c.node.style.top = Math.max(56, r.top) + "px";
+    });
   }
   function bindEdge(edge) {
     if (!edge) return;
@@ -112,8 +122,10 @@
     edge.addEventListener("pointercancel", end);
     edge.addEventListener("dblclick", function () { root.style.removeProperty("--term-w"); refresh(); });
   }
-  bindEdge(edgeL); bindEdge(edgeR);
+  bindEdge(edgeL); bindEdge(edgeR); corners.forEach(function (c) { bindEdge(c.node); });
   window.addEventListener("resize", placeEdges);
+  window.addEventListener("scroll", placeEdges, { passive: true });
+  placeEdges();
 
   /* Small windows (the games): opened from a desktop icon, dragged by the title bar,
      resized by the edges and corners, closed by the button or Escape. */
