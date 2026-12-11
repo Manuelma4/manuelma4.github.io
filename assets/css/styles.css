@@ -1047,25 +1047,22 @@ section[id] { scroll-margin-top: 72px; }
 @keyframes win-in { from { opacity: 0; } }
 @media screen {
   .desk-on body { background-color: var(--desk); background-image: none; }
-  .desk-on .wallpaper { display: block; position: fixed; inset: 0; z-index: -1; background: var(--desk) url("../img/wallpaper-ridges-light.svg") center / cover no-repeat; }
-  :root[data-theme="dark"].desk-on .wallpaper { background-image: url("../img/wallpaper-ridges-dark.svg"); }
-  .desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-light.svg"); }
-  :root[data-theme="dark"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-orbit-dark.svg"); }
+  .desk-on .wallpaper { display: block; position: fixed; inset: 0; z-index: -1; background: var(--desk) center / cover no-repeat; }
   /* The map and the sky carry words: one file per language (English when unknown). */
-  .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-light-en.svg"); }
-  :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-en.svg"); }
-  :root[lang="es"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-light-es.svg"); }
-  :root[data-theme="dark"][lang="es"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-es.svg"); }
-  :root[lang="fr"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-light-fr.svg"); }
-  :root[data-theme="dark"][lang="fr"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-fr.svg"); }
-  .desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-light-en.svg"); }
-  :root[data-theme="dark"].desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-dark-en.svg"); }
-  :root[lang="es"].desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-light-es.svg"); }
-  :root[data-theme="dark"][lang="es"].desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-dark-es.svg"); }
-  :root[lang="fr"].desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-light-fr.svg"); }
-  :root[data-theme="dark"][lang="fr"].desk-on.wp-4 .wallpaper { background-image: url("../img/wallpaper-sky-dark-fr.svg"); }
-  .desk-on.wp-5 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg"); }
-  :root[data-theme="dark"].desk-on.wp-5 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg"); }
+  .desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-en.svg"); }
+  :root[data-theme="dark"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-en.svg"); }
+  :root[lang="es"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-es.svg"); }
+  :root[data-theme="dark"][lang="es"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-es.svg"); }
+  :root[lang="fr"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-light-fr.svg"); }
+  :root[data-theme="dark"][lang="fr"].desk-on.wp-1 .wallpaper { background-image: url("../img/wallpaper-azufral-dark-fr.svg"); }
+  .desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-en.svg"); }
+  :root[data-theme="dark"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-en.svg"); }
+  :root[lang="es"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-es.svg"); }
+  :root[data-theme="dark"][lang="es"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-es.svg"); }
+  :root[lang="fr"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-fr.svg"); }
+  :root[data-theme="dark"][lang="fr"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-fr.svg"); }
+  .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg"); }
+  :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
   .dock-item { position: relative; display: flex; flex-direction: column; align-items: center; gap: 6px; width: 92px; padding: 8px 4px 6px; border: 0; border-radius: var(--radius-m); background: transparent; color: var(--ink); cursor: pointer; transition: background-color var(--dur-quick) ease, transform var(--dur-quick) ease; }
   .dk-icon { width: 48px; height: 48px; filter: drop-shadow(0 4px 6px rgba(0, 0, 0, .35)); }

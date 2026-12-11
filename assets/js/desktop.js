@@ -64,10 +64,10 @@
   // The dock offers the CV of the current language: the hero button already knows which.
   on("dockCv", function () { var cv = $("heroCvBtn"); if (cv && cv.href) this.href = cv.href; });
   // Wallpapers: the button goes round them; the choice is remembered.
-  var WALLPAPERS = 5, wallpaper = 1;
+  var WALLPAPERS = 3, wallpaper = 1;
   function setWallpaper(n) {
     wallpaper = n >= 1 && n <= WALLPAPERS ? n : 1;
-    for (var k = 2; k <= WALLPAPERS; k++) root.classList.toggle("wp-" + k, k === wallpaper);
+    for (var k = 1; k <= WALLPAPERS; k++) root.classList.toggle("wp-" + k, k === wallpaper);
   }
   on("dockWallpaper", function () {
     setWallpaper(wallpaper % WALLPAPERS + 1);
