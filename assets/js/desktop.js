@@ -17,7 +17,15 @@
   var savedY = 0;
   var sheets = [];
 
+  var wins = [];
+  var local = null, session = null;
+  try { local = window.localStorage; session = window.sessionStorage; } catch (e) { /* storage is off: nothing is remembered */ }
+
   function $(id) { return document.getElementById(id); }
+  // What is remembered stays in this browser: read and written as JSON, never trusted blindly.
+  function load(store, key, empty) { try { var v = JSON.parse(store.getItem(key)); return v && typeof v === "object" && Array.isArray(v) === Array.isArray(empty) ? v : empty; } catch (e) { return empty; } }
+  function save(store, key, value) { try { store.setItem(key, JSON.stringify(value)); } catch (e) { /* private mode */ } }
+  function ui(key) { var S = window.SITE, l = root.lang; return (S && S.ui && ((S.ui[l] && S.ui[l][key]) || (S.ui.en && S.ui.en[key]))) || key; }
   function on(id, fn) { var n = $(id); if (n) n.addEventListener("click", fn); }
   function isClosed() { return root.classList.contains("desk-closed"); }
   // app.js redraws its measured parts (diagrams, active workspace) on resize.
@@ -91,10 +99,11 @@
     // The sky is the one wallpaper with something to turn: its script comes only when asked for.
     if (wallpaper === 2 && !globeAsked) { globeAsked = true; var s = document.createElement("script"); s.src = "assets/js/globe.js?v=1"; s.async = true; document.head.appendChild(s); }
   }
-  on("dockWallpaper", function () {
-    setWallpaper(wallpaper % WALLPAPERS + 1);
+  function chooseWallpaper(n) {
+    setWallpaper(n);
     try { localStorage.setItem("wallpaper", String(wallpaper)); } catch (e) { /* private mode */ }
-  });
+  }
+  on("dockWallpaper", function () { chooseWallpaper(wallpaper % WALLPAPERS + 1); });
   try { setWallpaper(+localStorage.getItem("wallpaper") || FIRST); } catch (e) { setWallpaper(FIRST); }
 
   // Maximised belongs to one layout: drop it when the layout changes.
@@ -203,8 +212,33 @@
 
   /* Small windows (the games): opened from a desktop icon, dragged by the title bar,
      resized by the edges and corners, closed by the button or Escape. */
-  window.deskWindow = function (win, btn, onOpen) {
+  window.deskWindow = function (win, btn, onOpen, passing) {
     var bar = win.querySelector(".win-bar"), placed = false, drag = null;
+    // Where a window was left and how big is remembered; which ones are open, only until the tab is closed.
+    function remember() {
+      if (passing || phone.matches || win.hidden || win.classList.contains("is-max")) return;
+      var all = load(local, "deskWins", {});
+      all[win.id] = { l: win.offsetLeft, t: win.offsetTop, w: win.style.width ? win.offsetWidth : 0, h: win.classList.contains("has-h") ? win.offsetHeight : 0 };
+      save(local, "deskWins", all);
+    }
+    function noteOpen(isOpen) {
+      if (passing) return;
+      var list = load(session, "deskOpen", []).filter(function (id) { return id !== win.id; });
+      if (isOpen) list.push(win.id);
+      save(session, "deskOpen", list);
+    }
+    function recall() {
+      var g = passing || phone.matches ? null : load(local, "deskWins", {})[win.id];
+      if (!g || !isFinite(g.l) || !isFinite(g.t)) return false;
+      // Sizes come back no bigger than the screen they come back to.
+      if (g.w >= 240) win.style.width = Math.min(g.w, window.innerWidth - (wide.matches ? 120 : 16)) + "px";
+      if (g.h >= 200) {
+        var h = Math.min(g.h, window.innerHeight - barH() - (wide.matches ? 16 : 88));
+        win.style.height = h + "px"; win.style.setProperty("--win-h", h + "px"); win.classList.add("has-h");
+      }
+      place(+g.l, +g.t); fit();
+      return true;
+    }
     var body = win.querySelector(".win-body"), board = win.querySelector(".game-grid, .bs-board"), fitQueued = false;
     /* A window with a height of its own (resized or maximised) lays its content out to
        fit: the board takes the room the texts leave, goes beside them when the window
@@ -248,8 +282,9 @@
         var others = document.querySelectorAll(".win:not([hidden])").length;
         win.hidden = false;
         btn.classList.add("is-running");
-        if (!placed) { placed = true; place(window.innerWidth - win.offsetWidth - (wide.matches ? 56 : 24) - others * 56, (wide.matches ? 104 : 76) + others * 52); }
+        if (!placed) { placed = true; if (!recall()) place(window.innerWidth - win.offsetWidth - (wide.matches ? 56 : 24) - others * 56, (wide.matches ? 104 : 76) + others * 52); }
         else place(win.offsetLeft, win.offsetTop);
+        noteOpen(true);
       }
       front();
       if (onOpen) onOpen();
@@ -257,6 +292,7 @@
     function close(quiet) {
       if (win.hidden) return;
       win.hidden = true;
+      noteOpen(false);
       btn.classList.remove("is-running");
       if (quiet !== true) btn.focus({ preventScroll: true });
     }
@@ -302,10 +338,7 @@
       if (before && !drag.moved) { // leaving a half: back to the size it had
         if (drag.x !== undefined && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return; // a click is not a drag
         var part = Math.max(0, Math.min(1, (e.clientX - win.offsetLeft) / win.offsetWidth));
-        win.style.width = before.w; win.style.height = before.h;
-        if (before.h) win.style.setProperty("--win-h", before.h); else win.style.removeProperty("--win-h");
-        win.classList.toggle("has-h", !!before.h);
-        before = null; fit();
+        unsnap();
         drag.dx = Math.round(win.offsetWidth * part);
       }
       drag.moved = true;
@@ -313,6 +346,14 @@
       showSnap(snapZone(e));
     });
     var before = null;
+    function unsnap() {
+      if (!before) return false;
+      win.style.width = before.w; win.style.height = before.h;
+      if (before.h) win.style.setProperty("--win-h", before.h); else win.style.removeProperty("--win-h");
+      win.classList.toggle("has-h", !!before.h);
+      before = null; fit();
+      return true;
+    }
     function snapTo(z) {
       if (z === "top") { if (maxBtn && !win.classList.contains("is-max")) maxBtn.click(); return; }
       var r = snapRect(z);
@@ -323,8 +364,10 @@
     }
     var drop = function (e) {
       var z = drag && drag.moved ? snapZone(e) : null;
+      var was = drag;
       drag = null; bar.classList.remove("is-dragging"); showSnap(null);
       if (z) snapTo(z);
+      if (was && was.moved) remember();
     };
     bar.addEventListener("pointerup", drop);
     bar.addEventListener("pointercancel", drop);
@@ -367,7 +410,7 @@
         fit();
         if (onOpen && (T || B)) out_scroll();
       });
-      var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); };
+      var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); remember(); };
       edge.addEventListener("pointerup", end);
       edge.addEventListener("pointercancel", end);
       // Double click on a handle: back to the window's own size.
@@ -375,10 +418,129 @@
         win.style.width = ""; win.style.height = ""; win.style.removeProperty("--win-h"); win.classList.remove("has-h"); before = null;
         fit();
         place(win.offsetLeft, win.offsetTop);
+        remember();
       });
     });
     function out_scroll() { var o = win.querySelector(".shell-out"); if (o) o.scrollTop = o.scrollHeight; }
-    return { open: open, close: close };
+    var api = {
+      win: win, btn: btn, open: open, close: close,
+      snap: function (z) { if (z !== "top" && win.classList.contains("is-max")) maxBtn.click(); snapTo(z); remember(); },
+      restore: function () { if (win.classList.contains("is-max")) maxBtn.click(); else if (unsnap()) { place(win.offsetLeft, win.offsetTop); remember(); } }
+    };
+    wins.push(api);
+    // Left open before a reload: it comes back, once its own script has finished loading.
+    if (!passing && !phone.matches && load(session, "deskOpen", []).indexOf(win.id) >= 0) window.setTimeout(function () { if (win.hidden) open(); }, 0);
+    return api;
+  };
+
+  /* Keyboard: Alt + Shift with an arrow places the window in front, with a letter it
+     goes to a window. Alt + arrow alone belongs to the browser (back and forward). */
+  function frontWin() {
+    var best = null;
+    wins.forEach(function (a) { if (!a.win.hidden && (!best || +a.win.style.zIndex > +best.win.style.zIndex)) best = a; });
+    return best;
+  }
+  document.addEventListener("keydown", function (e) {
+    if (!e.altKey || !e.shiftKey || e.ctrlKey || e.metaKey || phone.matches) return;
+    var key = e.key.length === 1 && /[a-z]/i.test(e.key) ? e.key.toLowerCase() : /^Key[A-Z]$/.test(e.code || "") && e.key.length === 1 ? e.code.slice(3).toLowerCase() : e.key;
+    var a = frontWin(), max = $("termMax"), field = e.target && /^(INPUT|TEXTAREA)$/.test(e.target.tagName);
+    if (/^Arrow/.test(key) && field && /Mac|iP/.test(navigator.platform || "")) return; // there it selects by word
+    if (key === "ArrowLeft" || key === "ArrowRight") { if (!a) return; a.snap(key === "ArrowLeft" ? "left" : "right"); }
+    else if (key === "ArrowUp") { if (a) a.snap("top"); else if (max && !isClosed() && !root.classList.contains("desk-max")) max.click(); else return; }
+    else if (key === "ArrowDown") { if (a) a.restore(); else if (max && root.classList.contains("desk-max")) max.click(); else return; }
+    else if (key === "t") { var sh = null; wins.forEach(function (w) { if (w.win.id === "shellWin") sh = w; }); if (!sh) return; sh.open(); }
+    else if (key === "w") {
+      var open = wins.filter(function (w) { return !w.win.hidden; }).sort(function (x, y) { return +x.win.style.zIndex - +y.win.style.zIndex; });
+      if (open.length < 2) return;
+      open[0].open(); if (open[0].win.focus && !open[0].win.contains(document.activeElement)) { var f = open[0].win.querySelector("input, canvas, button"); if (f) f.focus({ preventScroll: true }); }
+    }
+    else if (key === "s") app("settings");
+    else return;
+    e.preventDefault();
+  });
+
+  /* Files, settings and the certificate viewer are built by apps.js, fetched the first
+     time one of them is asked for. */
+  var appsAsked = false, appsQueue = [];
+  function app(name, arg) {
+    if (window.deskApps) { window.deskApps(name, arg); return; }
+    appsQueue.push([name, arg]);
+    if (appsAsked) return;
+    appsAsked = true;
+    var s = document.createElement("script"); s.src = "assets/js/apps.js?v=1"; s.async = true;
+    s.onerror = function () { appsAsked = false; appsQueue = []; };
+    document.head.appendChild(s);
+  }
+  window.deskApp = app;
+  on("dockFiles", function () { if (!window.deskApps) app("files"); });
+
+  /* Stickers are moved with the mouse and stay where they are left, in this browser.
+     They sit behind the page, so the pointer never reaches them: a press counts when
+     it lands on the bare desktop, over one of them. */
+  var stickerBox = document.querySelector(".stickers"), stickers = stickerBox ? Array.prototype.slice.call(stickerBox.querySelectorAll(".sticker")) : [];
+  var movedTo = load(local, "stickers", {}), sdrag = null;
+  function stickerName(el) { return (/\bst-([\w-]+)/.exec(el.className) || [])[1]; }
+  function placeStickers() {
+    if (!stickerBox || !stickerBox.offsetWidth) return;
+    var W = stickerBox.offsetWidth, H = stickerBox.offsetHeight;
+    stickers.forEach(function (el) {
+      var at = movedTo[stickerName(el)];
+      if (!at || !isFinite(at[0]) || !isFinite(at[1])) { el.style.translate = ""; return; }
+      var z = parseFloat(getComputedStyle(el).zoom) || 1;
+      el.style.translate = (at[0] * W / z).toFixed(1) + "px " + (at[1] * H / z).toFixed(1) + "px";
+    });
+  }
+  function stickerAt(e) {
+    if (!stickerBox || !stickerBox.offsetWidth || !bare(e.target)) return null;
+    for (var i = stickers.length - 1; i >= 0; i--) {
+      var r = stickers[i].getBoundingClientRect();
+      if (e.clientX >= r.left && e.clientX <= r.right && e.clientY >= r.top && e.clientY <= r.bottom) return stickers[i];
+    }
+    return null;
+  }
+  function dropSticker(keep) {
+    if (!sdrag) return;
+    var el = sdrag.el, wasMoved = sdrag.moved;
+    sdrag = null; root.classList.remove("sticker-drag");
+    if (wasMoved) save(local, "stickers", movedTo);
+    else if (keep && /^cert-/.test(stickerName(el))) app("cert", stickerName(el)); // a click on a badge shows the certificate
+  }
+  document.addEventListener("pointerdown", function (e) {
+    if (e.button !== 0 || e.pointerType === "touch") return;
+    var el = stickerAt(e);
+    if (!el) return;
+    var r = el.getBoundingClientRect(), b = stickerBox.getBoundingClientRect(), at = movedTo[stickerName(el)] || [0, 0];
+    // "home" is where its centre is when it has not been moved.
+    sdrag = { el: el, id: e.pointerId, x: e.clientX, y: e.clientY, cx: r.left + r.width / 2, cy: r.top + r.height / 2, hx: r.left + r.width / 2 - at[0] * b.width, hy: r.top + r.height / 2 - at[1] * b.height, moved: false };
+    root.classList.add("sticker-drag"); e.preventDefault();
+  });
+  document.addEventListener("pointermove", function (e) {
+    if (!sdrag) { if (stickerBox && stickerBox.offsetWidth) root.classList.toggle("sticker-hover", !!stickerAt(e)); return; }
+    if (e.pointerId !== sdrag.id) return;
+    if (e.pointerType === "mouse" && !(e.buttons & 1)) { dropSticker(false); return; } // the release was lost
+    var dx = e.clientX - sdrag.x, dy = e.clientY - sdrag.y;
+    if (!sdrag.moved && Math.abs(dx) + Math.abs(dy) < 5) return;
+    sdrag.moved = true;
+    var b = stickerBox.getBoundingClientRect();
+    var cx = Math.max(b.left + 28, Math.min(b.right - 28, sdrag.cx + dx)), cy = Math.max(b.top + 28, Math.min(b.bottom - 28, sdrag.cy + dy));
+    movedTo[stickerName(sdrag.el)] = [(cx - sdrag.hx) / b.width, (cy - sdrag.hy) / b.height];
+    placeStickers();
+  });
+  document.addEventListener("pointerup", function (e) { if (sdrag && e.pointerId === sdrag.id) dropSticker(true); });
+  document.addEventListener("pointercancel", function (e) { if (sdrag && e.pointerId === sdrag.id) dropSticker(false); });
+  window.addEventListener("blur", function () { dropSticker(false); });
+  window.addEventListener("resize", placeStickers);
+  function resetStickers() { movedTo = {}; save(local, "stickers", movedTo); placeStickers(); }
+  placeStickers();
+
+  // What the settings window reads and changes.
+  window.deskSet = {
+    ui: ui,
+    wallpaper: function (n) { if (n) chooseWallpaper(n); return wallpaper; },
+    bar: function (hidden) { if (hidden !== undefined) setBar(hidden); return root.classList.contains("bar-hidden"); },
+    stickersMoved: function () { return Object.keys(movedTo).length > 0; },
+    resetStickers: resetStickers,
+    take: function () { var q = appsQueue; appsQueue = []; return q; }
   };
 
   /* Right click on the bare desktop: the desktop's own menu, built from the icons so it
@@ -397,6 +559,12 @@
     b.addEventListener("click", function () { closeMenu(); act(); });
     menu.appendChild(b);
   }
+  function sprite(id) {
+    var NS = "http://www.w3.org/2000/svg", svg = document.createElementNS(NS, "svg"), use = document.createElementNS(NS, "use");
+    svg.setAttribute("viewBox", "0 0 24 24"); svg.setAttribute("fill", "none"); svg.setAttribute("stroke", "currentColor"); svg.setAttribute("stroke-width", "1.8"); svg.setAttribute("stroke-linecap", "round"); svg.setAttribute("stroke-linejoin", "round");
+    use.setAttribute("href", "assets/img/icons/lucide-1.47.0.svg#" + id); svg.appendChild(use);
+    return svg;
+  }
   function openMenu(x, y) {
     menu.textContent = "";
     Array.prototype.forEach.call(document.querySelectorAll(".dock .dock-item"), function (item) {
@@ -407,6 +575,8 @@
     var hidden = root.classList.contains("bar-hidden"), bar = $(hidden ? "barShow" : "barHide"), theme = $("themeToggle");
     if (bar) menuItem(bar.getAttribute("aria-label"), $("barHide").querySelector("svg"), function () { setBar(!hidden); });
     if (theme) menuItem(theme.getAttribute("aria-label"), theme.querySelector("svg"), function () { theme.click(); });
+    menuItem(ui("desk_settings"), sprite("wrench"), function () { app("settings"); });
+    if (Object.keys(movedTo).length) menuItem(ui("desk_stickers_reset"), sprite("refresh"), resetStickers);
     menu.hidden = false;
     menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + "px";
     menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + "px";
@@ -443,4 +613,6 @@
 
   root.classList.add("desk-on");
   refresh();
+  // The lazy windows left open before a reload come back too.
+  if (!phone.matches) load(session, "deskOpen", []).forEach(function (id) { if (id === "filesWin") app("files"); else if (id === "setWin") app("settings"); });
 })();

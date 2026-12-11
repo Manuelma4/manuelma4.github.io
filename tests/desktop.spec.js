@@ -235,7 +235,7 @@ test("right click on the desktop opens its own menu", async ({ page }) => {
   await page.mouse.click(220, 600, { button: "right" });
   const menu = page.locator(".desk-menu");
   await expect(menu).toBeVisible();
-  await expect(menu.locator("button")).toHaveCount(8);
+  await expect(menu.locator("button")).toHaveCount(10);
   await page.keyboard.press("Escape");
   await expect(menu).toBeHidden();
   await page.mouse.click(220, 600, { button: "right" });
@@ -244,8 +244,98 @@ test("right click on the desktop opens its own menu", async ({ page }) => {
   await expect(menu).toBeHidden();
   await page.click("#bsWin .win-close");
   await page.mouse.click(220, 600, { button: "right" });
-  await menu.locator("button").nth(6).click();
+  await menu.locator("button").nth(7).click();
   await expect(page.locator("#navbar")).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+const centre = (page, sel) => page.locator(sel).evaluate((n) => { const r = n.getBoundingClientRect(); return { x: Math.round(r.left + r.width / 2), y: Math.round(r.top + r.height / 2) }; });
+
+test("stickers: moved with the mouse, kept after a reload, put back from the menu", async ({ page }) => {
+  const errors = await open(page, { width: 1900, height: 930 });
+  const a = await centre(page, ".st-tuquerres");
+  await page.mouse.move(a.x, a.y); await page.mouse.down();
+  await page.mouse.move(a.x + 40, a.y + 180, { steps: 5 }); await page.mouse.up();
+  const b = await centre(page, ".st-tuquerres");
+  expect(Math.abs(b.x - a.x - 40)).toBeLessThanOrEqual(2);
+  expect(Math.abs(b.y - a.y - 180)).toBeLessThanOrEqual(2);
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  expect(await centre(page, ".st-tuquerres")).toEqual(b);
+  await page.mouse.click(220, 600, { button: "right" });
+  await page.locator(".desk-menu-item").last().click();
+  expect(await centre(page, ".st-tuquerres")).toEqual(a);
+  expect(errors).toEqual([]);
+});
+
+test("a click on a certification sticker shows the certificate", async ({ page }) => {
+  const errors = await open(page, { width: 1900, height: 930 });
+  const c = await centre(page, ".st-cert-databricks");
+  await page.mouse.click(c.x, c.y);
+  await expect(page.locator("#certWin")).toBeVisible();
+  await expect(page.locator("#certWin h3")).toContainText("Databricks");
+  await expect(page.locator("#certWin a.btn")).toHaveAttribute("href", /^https:\/\/credentials\.databricks\.com\//);
+  expect(errors).toEqual([]);
+});
+
+test("windows: place and size are remembered, the open ones come back after a reload", async ({ page }) => {
+  await open(page);
+  await page.locator("#dockShell").click();
+  await drag(page, "#shellWin .win-bar", { x: 500, y: 300 });
+  const left = await box(page, "#shellWin");
+  await page.reload();
+  await expect(page.locator("#shellWin")).toBeVisible();
+  expect(await box(page, "#shellWin")).toEqual(left);
+  await page.locator("#shellWin .win-close").click();
+  await page.reload();
+  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  await expect(page.locator("#shellWin")).toBeHidden();
+  await page.locator("#dockShell").click();
+  expect(await box(page, "#shellWin")).toEqual(left);
+});
+
+test("keyboard: Alt + Shift opens the terminal, snaps it and gives its size back", async ({ page }) => {
+  const errors = await open(page);
+  await page.keyboard.press("Alt+Shift+T");
+  await expect(page.locator("#shellWin")).toBeVisible();
+  const free = await box(page, "#shellWin");
+  await page.keyboard.press("Alt+Shift+ArrowRight");
+  const half = await box(page, "#shellWin");
+  expect(half.x).toBeGreaterThan(700);
+  expect(half.h).toBeGreaterThan(700);
+  await page.keyboard.press("Alt+Shift+ArrowDown");
+  expect((await box(page, "#shellWin")).w).toBe(free.w);
+  await page.keyboard.press("Alt+Shift+ArrowUp");
+  await expect(page.locator("#shellWin")).toHaveClass(/is-max/);
+  await page.keyboard.press("Alt+Shift+ArrowDown");
+  await expect(page.locator("#shellWin")).not.toHaveClass(/is-max/);
+  expect(errors).toEqual([]);
+});
+
+test("files: the tree of the terminal, with the mouse", async ({ page }) => {
+  const errors = await open(page);
+  await page.locator("#dockFiles").click();
+  await expect(page.locator("#filesWin")).toBeVisible();
+  await page.locator("#filesWin .fx-item", { hasText: "architecture/" }).click();
+  await expect(page.locator("#filesWin .fx-path")).toContainText("architecture");
+  await page.locator("#filesWin .fx-item.is-file").first().click();
+  await expect(page.locator("#filesWin .fx-text")).toContainText("#");
+  await page.locator("#filesWin .fx-acts button").click();
+  await expect(page).toHaveURL(/#work-/);
+  expect(errors).toEqual([]);
+});
+
+test("settings: wallpaper, theme and language from one window", async ({ page }) => {
+  const errors = await open(page);
+  await page.keyboard.press("Alt+Shift+S");
+  await expect(page.locator("#setWin")).toBeVisible();
+  await page.locator('#setWin .set-row').first().locator('[data-v="1"]').click();
+  expect(await wallpaper(page)).toMatch(/^azufral-/);
+  await page.locator('#setWin [data-v="dark"]').click();
+  await expect(page.locator("html")).toHaveAttribute("data-theme", "dark");
+  await page.locator('#setWin [data-v="fr"]').click();
+  await expect(page.locator("#setWin .set-row > span").first()).toHaveText("Fond d'écran");
+  await expect(page.locator('#setWin [data-v="fr"]')).toHaveAttribute("aria-pressed", "true");
   expect(errors).toEqual([]);
 });
 

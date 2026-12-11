@@ -166,7 +166,7 @@
     return x * x + y * y <= GR * scale * GR * scale;
   }
   document.addEventListener("pointerdown", function (e) {
-    if (e.button !== 0 || !onGlobe(e)) return;
+    if (e.button !== 0 || e.defaultPrevented || !onGlobe(e)) return; // a sticker under the pointer takes the press
     drag = { id: e.pointerId, x: e.clientX, y: e.clientY, lon: lon0, lat: lat0 }; turn = null;
     root.classList.add("globe-drag"); e.preventDefault();
   });

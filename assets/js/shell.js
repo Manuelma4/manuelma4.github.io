@@ -242,6 +242,9 @@
     if (!String(window.getSelection && window.getSelection()).length) input.focus({ preventScroll: true });
   });
 
+  // The files window walks the same tree.
+  window.deskFs = { tree: build, names: names, linkify: linkify, go: goTo, launch: launch };
+
   window.deskWindow(win, dockBtn, function () {
     if (!greeted) { greeted = true; print(esc(t("shell_welcome"))); print(); run("ls"); }
     refreshPrompt();
