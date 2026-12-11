@@ -73,9 +73,18 @@
   var tc = document.querySelector("meta[name=theme-color]");
   if (tc) tc.setAttribute("content", theme === "dark" ? "#0d1215" : "#f3f1ea");
   document.documentElement.classList.add("js");
+  // The desktop layout and its wallpaper are set here, so the first paint is already
+  // in place. desktop.js confirms it; if that script never runs, the plain page is back.
+  if (window.matchMedia && window.addEventListener) {
+    var wp = 0;
+    try { wp = +localStorage.getItem("wallpaper"); } catch (e) {}
+    document.documentElement.classList.add("desk-on", "wp-" + (wp >= 1 && wp <= 3 ? wp : 3));
+    window.addEventListener("load", function () { if (!window.deskReady) document.documentElement.classList.remove("desk-on"); });
+  }
   // <main> ships prerendered in English. For a Spanish or French visitor, keep it
   // hidden until app.js has rendered their language (same detection as app.js),
-  // with a fallback so a script failure never leaves the page blank.
+  // with a fallback so a script failure never leaves the page blank. The first
+  // card does not wait: its copy in both languages ships right after it.
   var lang = null;
   try {
     var l = /[?&]lang=(es|en|fr)\b/.exec(location.search);
@@ -84,21 +93,24 @@
   if (lang !== "es" && lang !== "en" && lang !== "fr") lang = (navigator.language || "en").slice(0, 2).toLowerCase();
   if (lang === "es" || lang === "fr") {
     document.documentElement.classList.add("i18n-pending");
+    document.documentElement.setAttribute("data-want", lang);
+    document.documentElement.lang = lang; // the wallpapers with words follow it
     setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 2500);
   }
-  // The hero is held back only while app.js is about to animate it in. The class
-  // is set here, by script, and the timer removes it if a later script fails.
+  // The typed command and the figures are held back while app.js is about to
+  // animate them; the card itself is painted at once. The class is set here, by
+  // script, and the timer removes it if a later script fails.
   if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     document.documentElement.classList.add("intro-pending");
     setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 3000);
   }
 })();
 </script>
-<style>.i18n-pending #main, .i18n-pending .navbar { visibility: hidden; } .intro-pending .hero-card { opacity: 0; }</style>
+<style>.i18n-pending #main, .i18n-pending .navbar { visibility: hidden; } .i18n-pending.hero-ready #home { visibility: visible; } .intro-pending #home .cmd .tx, .intro-pending #heroSmi dd { visibility: hidden; }</style>
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=57">
+<link rel="stylesheet" href="assets/css/styles.css?v=67">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
@@ -106,8 +118,8 @@
 <!-- Top bar: six numbered workspaces, like the bar of a tiling window manager. -->
 <header class="navbar" id="navbar">
   <div class="container navbar-inner">
-    <a href="#home" class="brand" aria-label="Manuel David Maya Rosero">
-      <img class="brand-mark" src="assets/img/profile-manuel.jpg" alt="" width="28" height="28">
+    <a href="#home" class="brand" aria-label="manuel@SWE:~ Manuel David Maya Rosero">
+      <img class="brand-mark" src="assets/img/profile-manuel-232.webp" alt="" width="28" height="28">
       <span class="brand-prompt" aria-hidden="true">manuel@SWE<b>:~</b></span>
     </a>
 
@@ -122,7 +134,7 @@
 
     <div class="navbar-actions">
       <span class="bar-clock" id="barClock" aria-hidden="true"></span>
-      <button type="button" class="palette-trigger" id="paletteTrigger" data-i18n-aria="palette_open" aria-label="Open the command palette" aria-haspopup="dialog">
+      <button type="button" class="palette-trigger" id="paletteTrigger" data-i18n-aria="palette_open" aria-label="Open the command palette: Ctrl K" aria-haspopup="dialog">
         <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#search"></use></svg>
         <kbd id="paletteKbd">Ctrl K</kbd>
       </button>
@@ -159,14 +171,15 @@
   <img class="sticker st-hunter" src="assets/img/stickers/hunter.webp" alt="" width="108" height="108" loading="lazy" decoding="async">
   <img class="sticker st-tuquerres" src="assets/img/stickers/tuquerres.webp" alt="" width="93" height="124" loading="lazy" decoding="async">
   <img class="sticker st-knight" src="assets/img/stickers/knight.webp" alt="" width="104" height="104" loading="lazy" decoding="async">
-  <img class="sticker st-cert-azure" src="assets/img/stickers/cert-azure.png" alt="" width="112" height="117" loading="lazy" decoding="async">
-  <img class="sticker st-cert-databricks" src="assets/img/stickers/cert-databricks.png" alt="" width="92" height="122" loading="lazy" decoding="async">
+  <img class="sticker st-cert-azure" src="assets/img/stickers/cert-azure.webp" alt="" width="112" height="117" loading="lazy" decoding="async">
+  <img class="sticker st-cert-databricks" src="assets/img/stickers/cert-databricks.webp" alt="" width="92" height="122" loading="lazy" decoding="async">
 </div>
 <nav class="dock" id="dock" data-i18n-aria="desk_dock" aria-label="Applications">
   <button type="button" class="dock-item is-running" id="dockProfile"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path d="M11 4h18l10 10v27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#f6f5f1"/><path d="M29 4l10 10h-7a3 3 0 0 1-3-3z" fill="#c9c6bc"/><path d="M13 15h11M13 20h20M13 25h16" stroke="#9a978c" stroke-width="2" stroke-linecap="round"/><rect x="8" y="30" width="31" height="11" fill="#3b7dd8"/><path d="M8 41h31a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#3b7dd8"/><text x="23.5" y="39.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#fff">MD</text></svg><span class="dock-tip" data-i18n="desk_profile">profile.md</span></button>
   <button type="button" class="dock-item" id="dockShell" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="7" width="40" height="34" rx="4" fill="#11181c"/><path d="M4 11a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v4H4z" fill="#4a555c"/><circle cx="38.5" cy="11" r="1.6" fill="#e96a5c"/><circle cx="33.5" cy="11" r="1.6" fill="#e9b872"/><path d="M9 21h3M14 21h9" stroke="#5cc4b8" stroke-width="2.2" stroke-linecap="round"/><path d="M9 27h14M9 33h6" stroke="#8d9da5" stroke-width="2.2" stroke-linecap="round"/><rect x="18" y="30.5" width="4" height="5" fill="#e6edf0"/></svg><span class="dock-tip" data-i18n="shell_file">terminal</span></button>
   <button type="button" class="dock-item" id="dockGame" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="7" width="40" height="34" rx="4" fill="#2b3338"/><path d="M4 11a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v4H4z" fill="#4a555c"/><circle cx="38.5" cy="11" r="1.6" fill="#e96a5c"/><circle cx="33.5" cy="11" r="1.6" fill="#e9b872"/><path d="M10 22l6 5-6 5" fill="none" stroke="#6fd08c" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M20 33h9" stroke="#e6edf0" stroke-width="2.6" stroke-linecap="round"/></svg><span class="dock-tip" data-i18n="game_file">pipeline.sh</span></button>
-  <button type="button" class="dock-item" id="dockBs" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="7" width="40" height="34" rx="4" fill="#2b3338"/><path d="M4 11a4 4 0 0 1 4-4h32a4 4 0 0 1 4 4v4H4z" fill="#4a555c"/><circle cx="35" cy="11" r="1.6" fill="#f0935b"/><circle cx="39.5" cy="11" r="1.6" fill="#e2625d"/><circle cx="13" cy="21.5" r="4.6" fill="#f3c969"/><circle cx="22.4" cy="21.5" r="4.6" fill="#e2625d"/><circle cx="31.8" cy="21.5" r="4.6" fill="#4f7ce0"/><circle cx="17.7" cy="29.6" r="4.6" fill="#30b790"/><circle cx="27.1" cy="29.6" r="4.6" fill="#f3c969"/><path d="M24 39.5l5.5-6.5" stroke="#e9e3d2" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="1.2 2.6"/><circle cx="24" cy="38.5" r="2.4" fill="#e9e3d2"/></svg><span class="dock-tip" data-i18n="bs_file">bs48.sh</span></button>
+  <button type="button" class="dock-item" id="dockBs" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><defs><linearGradient id="bsIcon" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f6b63"/><stop offset="1" stop-color="#0a4741"/></linearGradient></defs><rect x="3" y="3" width="42" height="42" rx="10" fill="url(#bsIcon)"/><rect x="3.5" y="3.5" width="41" height="41" rx="9.5" fill="none" stroke="#fff" stroke-opacity=".14"/><circle cx="13" cy="13" r="5.5" fill="#ece6d6"/><circle cx="13" cy="13" r="5.5" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".8"/><ellipse cx="11.2" cy="10.9" rx="1.6" ry="1.1" fill="#fff" fill-opacity=".45"/><text x="13" y="15.2" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="800" font-size="6.2" fill="#2b2118">2</text><circle cx="35.5" cy="14.5" r="6" fill="#f3c969"/><circle cx="35.5" cy="14.5" r="6" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".8"/><ellipse cx="33.6" cy="12.2" rx="1.8" ry="1.2" fill="#fff" fill-opacity=".45"/><text x="35.5" y="16.9" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="800" font-size="6.8" fill="#2b2118">4</text><path d="M17.5 16.5l3.2 3M31 18l-2.8 2.6" stroke="#fff" stroke-opacity=".6" stroke-width="1.4" stroke-linecap="round" stroke-dasharray="1 2.4"/><circle cx="24" cy="28" r="13" fill="#f0935b"/><circle cx="24" cy="28" r="13" fill="none" stroke="#000" stroke-opacity=".18" stroke-width=".8"/><ellipse cx="19.8" cy="23.1" rx="3.9" ry="2.6" fill="#fff" fill-opacity=".45"/><text x="24" y="31.1" text-anchor="middle" font-family="JetBrains Mono, Consolas, monospace" font-weight="800" font-size="8.6" fill="#3a1c0a">2048</text></svg><span class="dock-tip" data-i18n="bs_file">bs48.sh</span></button>
+  <button type="button" class="dock-item" id="dockFiles" aria-haspopup="dialog"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path d="M5 13a4 4 0 0 1 4-4h9.4a3 3 0 0 1 2.3 1.1l2.5 2.9H39a4 4 0 0 1 4 4v4H5z" fill="#c2913f"/><rect x="5" y="17" width="38" height="23" rx="4" fill="#e9b872"/><path d="M11 25h11M11 31h18" stroke="#7a5518" stroke-width="2.2" stroke-linecap="round" opacity=".5"/></svg><span class="dock-tip" data-i18n="desk_files">files</span></button>
   <a class="dock-item" id="dockCv" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><path d="M11 4h18l10 10v27a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3V7a3 3 0 0 1 3-3z" fill="#f6f5f1"/><path d="M29 4l10 10h-7a3 3 0 0 1-3-3z" fill="#c9c6bc"/><path d="M13 15h11M13 20h20M13 25h16" stroke="#9a978c" stroke-width="2" stroke-linecap="round"/><rect x="8" y="30" width="31" height="11" fill="#d9453c"/><path d="M8 41h31a3 3 0 0 1-3 3H11a3 3 0 0 1-3-3z" fill="#d9453c"/><text x="23.5" y="39.5" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="8.5" font-weight="800" fill="#fff">PDF</text></svg><span class="dock-tip" data-i18n="desk_cv">CV.pdf</span></a>
   <button type="button" class="dock-item dock-end" id="dockWallpaper"><svg class="dk-icon" viewBox="0 0 48 48" width="48" height="48" aria-hidden="true" focusable="false"><rect x="4" y="8" width="40" height="32" rx="4" fill="#f6f5f1"/><rect x="7" y="11" width="34" height="26" rx="2" fill="#16323f"/><circle cx="32" cy="19" r="4" fill="#e9b872"/><path d="M7 35l9-11 7 8 5-5 13 10z" fill="#3aa58f"/><path d="M7 37h34v-2l-13-8-5 5-7-8-9 11z" fill="#2c8a78" opacity=".0"/></svg><span class="dock-tip" data-i18n="desk_wallpaper">Change wallpaper</span></button>
 </nav>
@@ -181,10 +194,10 @@
 <div class="win win-shell" id="shellWin" role="dialog" aria-labelledby="shellWinTitle" hidden>
   <div class="win-bar">
     <span class="win-title" id="shellWinTitle">manuel@SWE: ~</span>
-    <span class="win-btns"><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
+    <span class="win-btns"><button type="button" class="tb win-min" data-i18n-aria="desk_min" aria-label="Minimize"><i class="tb-min"></i></button><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
   </div>
   <div class="win-body shell-body" id="shellBody">
-    <div class="shell-out" id="shellOut" role="log" aria-live="polite"></div>
+    <div class="shell-out" id="shellOut" role="log" aria-live="polite" tabindex="0" data-i18n-aria="shell_output" aria-label="Terminal output"></div>
     <form class="shell-line" id="shellForm" autocomplete="off">
       <label class="shell-ps" id="shellPs" for="shellInput">manuel@SWE:~$</label>
       <input type="text" id="shellInput" spellcheck="false" autocapitalize="off" autocomplete="off" data-i18n-aria="shell_input" aria-label="Command">
@@ -197,7 +210,7 @@
 <div class="win" id="gameWin" role="dialog" aria-labelledby="gameWinTitle" hidden>
   <div class="win-bar">
     <span class="win-title" id="gameWinTitle">manuel@SWE: ~ — ./pipeline.sh</span>
-    <span class="win-btns"><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
+    <span class="win-btns"><button type="button" class="tb win-min" data-i18n-aria="desk_min" aria-label="Minimize"><i class="tb-min"></i></button><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
   </div>
   <div class="win-body">
     <p class="game-help" data-i18n="game_help">Rotate the pieces until every table is connected to the source.</p>
@@ -217,7 +230,7 @@
 <div class="win" id="bsWin" role="dialog" aria-labelledby="bsWinTitle" hidden>
   <div class="win-bar">
     <span class="win-title" id="bsWinTitle">manuel@SWE: ~ — ./bs48.sh</span>
-    <span class="win-btns"><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
+    <span class="win-btns"><button type="button" class="tb game-sound" id="bsSound" aria-pressed="false" data-i18n-aria="bs_sound" aria-label="Sound"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="game-sound-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="game-sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" class="tb win-min" data-i18n-aria="desk_min" aria-label="Minimize"><i class="tb-min"></i></button><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
   </div>
   <div class="win-body">
     <p class="game-help" data-i18n="bs_help">Aim and shoot: two equal bubbles that touch merge into double; three or more, into four times. Reach 2048.</p>
@@ -228,6 +241,7 @@
       <button type="button" class="btn btn-ghost game-new" id="bsNew" data-i18n="game_new">New board</button>
     </div>
     <p class="game-status" id="bsStatus" role="status" aria-live="polite"></p>
+    <details class="game-scores" id="bsScores"><summary data-i18n="bs_scores">Best games</summary><ol id="bsScoreList"></ol></details>
     <p class="game-keys" data-i18n="bs_keys">Mouse or finger: aim and release · ← →: aim · Space: shoot · 5 shots without a merge lower the ceiling</p>
   </div>
   <span class="win-edge win-edge-l" data-edge="l" aria-hidden="true"></span><span class="win-edge win-edge-r" data-edge="r" aria-hidden="true"></span>
@@ -252,7 +266,7 @@
       <div class="cmd" aria-hidden="true"><span class="ps">manuel@SWE<b>:~$</b></span><span class="tx" data-i18n="cmd_home">whoami</span></div>
       <div class="hero-card">
         <div class="hero-card-top">
-          <img class="hero-photo" src="assets/img/profile-manuel.jpg" alt="Manuel David Maya Rosero" width="116" height="116">
+          <img class="hero-photo" src="assets/img/profile-manuel-232.webp" alt="Manuel David Maya Rosero" width="116" height="116">
           <div class="hero-id">
             <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="hero_status">AI Software Architect at MODUO Ingénierie · since Sept 2026</span></p>
             <h1>Manuel David Maya Rosero</h1>
@@ -280,6 +294,86 @@
       </div>
     </div>
   </section>
+<template id="heroCard-es"><div class="hero-card-top">
+          <img class="hero-photo" src="assets/img/profile-manuel-232.webp" alt="Manuel David Maya Rosero" width="116" height="116">
+          <div class="hero-id">
+            <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="hero_status">AI Software Architect en MODUO Ingénierie · desde sept. 2026</span></p>
+            <h1>Manuel David Maya Rosero</h1>
+            <div class="hero-role" id="heroRole">AI Software Engineer — Ingeniería de Datos, Backend, IA</div>
+            <p class="hero-lede" data-i18n="hero_lede">Construyo software de punta a punta: servicios backend y plataformas internas, los pipelines de datos que los alimentan y funciones de IA cuando de verdad aportan.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" id="heroCvBtn" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download="CV_ManuelDavid_MAYAROSERO_Engineering.pdf">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg>
+                <span data-i18n="cta_cv">Descargar CV</span>
+              </a>
+              <a class="btn btn-ghost" href="#contact"><span data-i18n="cta_contact">Contactarme</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="smi">
+          <p class="smi-title" aria-hidden="true"><span class="smi-ps">$</span> <span data-i18n="smi_title">manuel-smi</span></p>
+          <dl class="smi-grid" id="heroSmi"><div class="smi-cell"><dt>aplicaciones internas con inicio de sesión único · oct. 2026</dt><dd data-count="12" data-suffix="">12</dd></div><div class="smi-cell"><dt>aplicaciones en producción auditadas · sept. 2026</dt><dd data-count="11" data-suffix="">11</dd></div><div class="smi-cell"><dt>decisiones de arquitectura registradas (ADR) · sept.–oct. 2026</dt><dd data-count="13" data-suffix="">13</dd></div><div class="smi-cell"><dt>pares pregunta-respuesta de evaluación · Siigo, 2024</dt><dd data-count="200" data-suffix="+">200+</dd></div></dl>
+        </div>
+
+        <div class="hero-card-bottom">
+          <div class="hero-meta" id="heroMeta"><a class="hero-meta-item" href="mailto:manueldmaya@gmail.com"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#mail"></use></svg><span>manueldmaya@gmail.com</span></a><a class="hero-meta-item" href="tel:+33767304169"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#phone"></use></svg><span>+33 7 67 30 41 69</span></a><span class="hero-meta-item"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#pin"></use></svg><span>París, Francia</span></span><a class="hero-meta-item" href="https://www.linkedin.com/in/manueldmaya" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8.2" r="0.4" fill="currentColor"></circle><path d="M8 11v6.2"></path><path d="M12.2 17.2V13a2 2 0 0 1 4 0v4.2M12.2 17.2v-6"></path></svg><span>/in/manueldmaya</span></a><a class="hero-meta-item" href="https://github.com/Manuelma4" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.47v-1.9c-2.6.57-3.15-1.13-3.15-1.13-.43-1.08-1.04-1.37-1.04-1.37-.86-.58.07-.57.07-.57.94.07 1.44.97 1.44.97.84 1.43 2.2 1.02 2.75.78.08-.6.33-1.02.6-1.26-2.08-.24-4.27-1.04-4.27-4.62 0-1.02.37-1.86.96-2.51-.1-.24-.42-1.2.1-2.5 0 0 .8-.25 2.6.96a9 9 0 0 1 4.74 0c1.8-1.21 2.6-.96 2.6-.96.52 1.3.2 2.26.1 2.5.6.65.96 1.49.96 2.51 0 3.59-2.2 4.38-4.29 4.61.34.3.64.87.64 1.76v2.6c0 .27.15.58.65.47A9.5 9.5 0 0 0 12 2.5Z"></path></svg><span>@Manuelma4</span></a></div>
+          <dl class="hero-facts" id="heroFacts"><div class="hero-fact"><dt>Ahora</dt><dd>AI Software Architect · MODUO Ingénierie</dd></div><div class="hero-fact"><dt>Formación</dt><dd>Télécom Paris + M2 IREN Dauphine–PSL · 2026</dd></div><div class="hero-fact"><dt>Idiomas</dt><dd>Español · Inglés C1 · Francés C1</dd></div><div class="hero-fact"><dt>Enfoque</dt><dd>Arquitectura de software · ingeniería de plataforma · datos e IA aplicada</dd></div></dl>
+        </div></template>
+<template id="heroCard-fr"><div class="hero-card-top">
+          <img class="hero-photo" src="assets/img/profile-manuel-232.webp" alt="Manuel David Maya Rosero" width="116" height="116">
+          <div class="hero-id">
+            <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="hero_status">AI Software Architect chez MODUO Ingénierie · depuis sept. 2026</span></p>
+            <h1>Manuel David Maya Rosero</h1>
+            <div class="hero-role" id="heroRole">AI Software Engineer — Data Engineering, Backend, IA</div>
+            <p class="hero-lede" data-i18n="hero_lede">Je construis du logiciel de bout en bout : services backend et plateformes internes, pipelines de données qui les alimentent, et fonctionnalités d'IA là où elles sont vraiment utiles.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" id="heroCvBtn" href="assets/files/CV_Manuel_David_MAYAROSERO_FR.pdf" download="CV_Manuel_David_MAYAROSERO_FR.pdf">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg>
+                <span data-i18n="cta_cv">Télécharger le CV</span>
+              </a>
+              <a class="btn btn-ghost" href="#contact"><span data-i18n="cta_contact">Me contacter</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="smi">
+          <p class="smi-title" aria-hidden="true"><span class="smi-ps">$</span> <span data-i18n="smi_title">manuel-smi</span></p>
+          <dl class="smi-grid" id="heroSmi"><div class="smi-cell"><dt>applications internes derrière l'authentification unique · oct. 2026</dt><dd data-count="12" data-suffix="">12</dd></div><div class="smi-cell"><dt>applications en production auditées · sept. 2026</dt><dd data-count="11" data-suffix="">11</dd></div><div class="smi-cell"><dt>décisions d'architecture consignées (ADR) · sept.–oct. 2026</dt><dd data-count="13" data-suffix="">13</dd></div><div class="smi-cell"><dt>paires question-réponse d'évaluation · Siigo, 2024</dt><dd data-count="200" data-suffix="+">200+</dd></div></dl>
+        </div>
+
+        <div class="hero-card-bottom">
+          <div class="hero-meta" id="heroMeta"><a class="hero-meta-item" href="mailto:manueldmaya@gmail.com"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#mail"></use></svg><span>manueldmaya@gmail.com</span></a><a class="hero-meta-item" href="tel:+33767304169"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#phone"></use></svg><span>+33 7 67 30 41 69</span></a><span class="hero-meta-item"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#pin"></use></svg><span>Paris, France</span></span><a class="hero-meta-item" href="https://www.linkedin.com/in/manueldmaya" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8.2" r="0.4" fill="currentColor"></circle><path d="M8 11v6.2"></path><path d="M12.2 17.2V13a2 2 0 0 1 4 0v4.2M12.2 17.2v-6"></path></svg><span>/in/manueldmaya</span></a><a class="hero-meta-item" href="https://github.com/Manuelma4" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.47v-1.9c-2.6.57-3.15-1.13-3.15-1.13-.43-1.08-1.04-1.37-1.04-1.37-.86-.58.07-.57.07-.57.94.07 1.44.97 1.44.97.84 1.43 2.2 1.02 2.75.78.08-.6.33-1.02.6-1.26-2.08-.24-4.27-1.04-4.27-4.62 0-1.02.37-1.86.96-2.51-.1-.24-.42-1.2.1-2.5 0 0 .8-.25 2.6.96a9 9 0 0 1 4.74 0c1.8-1.21 2.6-.96 2.6-.96.52 1.3.2 2.26.1 2.5.6.65.96 1.49.96 2.51 0 3.59-2.2 4.38-4.29 4.61.34.3.64.87.64 1.76v2.6c0 .27.15.58.65.47A9.5 9.5 0 0 0 12 2.5Z"></path></svg><span>@Manuelma4</span></a></div>
+          <dl class="hero-facts" id="heroFacts"><div class="hero-fact"><dt>Actuellement</dt><dd>AI Software Architect · MODUO Ingénierie</dd></div><div class="hero-fact"><dt>Formation</dt><dd>Télécom Paris + M2 IREN Dauphine–PSL · 2026</dd></div><div class="hero-fact"><dt>Langues</dt><dd>Espagnol · Anglais C1 · Français C1</dd></div><div class="hero-fact"><dt>Axes</dt><dd>Architecture logicielle · ingénierie de plateforme · data et IA appliquée</dd></div></dl>
+        </div></template>
+<script>(function(){var r=document.documentElement,l=r.getAttribute("data-want"),t=l&&document.getElementById("heroCard-"+l),c=document.querySelector("#home .hero-card");if(t&&c){c.innerHTML=t.innerHTML;r.classList.add("hero-ready");}})();</script>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
   <!-- ABOUT -->
   <section id="about">
@@ -466,12 +560,12 @@
   </div>
 </div>
 
-<script src="assets/js/content.js?v=48" defer></script>
+<script src="assets/js/content.js?v=54" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
-<script src="assets/js/app.js?v=32" defer></script>
-<script src="assets/js/desktop.js?v=16" defer></script>
-<script src="assets/js/shell.js?v=4" defer></script>
+<script src="assets/js/app.js?v=34" defer></script>
+<script src="assets/js/desktop.js?v=23" defer></script>
+<script src="assets/js/shell.js?v=8" defer></script>
 <script src="assets/js/pipeline.js?v=3" defer></script>
-<script src="assets/js/bs48.js?v=1" defer></script>
+<script src="assets/js/bs48.js?v=4" defer></script>
 </body>
 </html>

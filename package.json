@@ -1,0 +1,14 @@
+{
+  "name": "manuelma4.github.io",
+  "private": true,
+  "description": "Personal site. Static, no build step: the only dependencies are the test runner and its accessibility checker.",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "test": "playwright test",
+    "check": "node tools/check.js"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.49.0"
+  }
+}

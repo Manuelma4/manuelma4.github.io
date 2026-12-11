@@ -34,6 +34,43 @@ J'ai ensuite approfondi la Data Science et MODS Markets, Organizations, Data, St
 
 Depuis septembre 2026, je suis AI Software Architect chez MODUO Ingénierie, où je suis responsable de l'architecture des applications internes et de la plateforme data et IA : monolithes modulaires et microservices selon les cas, contrats GraphQL et REST, montée en charge des bases de données, CI/CD, sauvegardes et observabilité, avec des décisions consignées dans des ADR. Je gouverne aussi l'usage de l'IA : j'administre l'organisation Claude de MODUO, les connecteurs MCP de l'équipe et nos propres serveurs MCP, et je dirige les agents d'IA de développement afin que l'information de l'entreprise reste privée et sécurisée. J'ai rejoint l'entreprise comme stagiaire ingénieur Data & IA : j'ai fait évoluer le portail interne de gestion de projets (Django, PostgreSQL), conçu un service d'identité OIDC central qui sert aujourd'hui douze applications internes et construit des pipelines de données BIM et des assistants RAG.
 
+## How this site is built
+
+The site is a static page with no build step: HTML, CSS and plain JavaScript, served as they are by GitHub Pages. On top of the CV it behaves like a small desktop: the profile is a window, and a dock opens a terminal, a file explorer, two games and the settings.
+
+| Where | What |
+| --- | --- |
+| `index.html` | The page. `<main>` is generated from the content, so the whole CV is readable without JavaScript. |
+| `assets/js/content.js` | Every text of the site, in Spanish, English and French. |
+| `assets/js/app.js` | Renders the sections, the language and theme switches, the diagrams and the command palette. |
+| `assets/js/desktop.js` | The windows: drag, resize, snap to the edges, full screen, keyboard shortcuts, the right-click menu, the wallpapers and the stickers. |
+| `assets/js/shell.js` | The terminal: the site as a file tree, read with `ls`, `cd`, `cat`, `grep`, `open` and `man`. It only reads; nothing is executed. |
+| `assets/js/apps.js` | Files, settings and the certificate viewer. Loaded the first time one of them is opened. |
+| `assets/js/bs48.js`, `pipeline.js` | The two games, each in its own window. |
+| `assets/js/globe.js` | The Earth of the sky wallpaper, turned by hand. Loaded only with that wallpaper; it draws nothing while it is still. |
+| `tools/prerender.js` | Writes the rendered content into `index.html`. Run it after editing `content.js`. |
+| `tools/check.js` | Checks local links, icons and the weight of the page. |
+| `tests/` | End-to-end and accessibility tests (Playwright and axe). |
+
+Some choices behind it:
+
+- **Readable first.** The first card is in the HTML in the three languages and is painted before any script arrives. Without JavaScript the page is still the full CV.
+- **Light.** A first visit downloads about 230 KB of page, style and scripts (compressed, December 2026), and `tools/check.js` fails a pull request that goes over the budget. The heavier parts are fetched only when they are used.
+- **Private.** The site has no server, no analytics and no cookies. What it remembers (theme, language, wallpaper, where the windows and stickers are, game scores) is kept in the visitor's own browser and never sent anywhere.
+- **Accessible.** Every window can be used with the keyboard, reduced motion is respected, and axe checks the page and each window in both themes.
+
+To run it locally:
+
+```sh
+npm ci
+npm run serve        # http://localhost:4173
+npm run check        # links, icons and page weight
+npx playwright install chromium
+npm test             # end-to-end and accessibility tests
+```
+
+Every pull request runs the same checks.
+
 ## Contact
 
 - Email: [manueldmaya@gmail.com](mailto:manueldmaya@gmail.com)
