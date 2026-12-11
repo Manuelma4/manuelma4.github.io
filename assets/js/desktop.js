@@ -119,6 +119,30 @@
      resized by the edges and corners, closed by the button or Escape. */
   window.deskWindow = function (win, btn, onOpen) {
     var bar = win.querySelector(".win-bar"), placed = false, drag = null;
+    var body = win.querySelector(".win-body"), board = win.querySelector(".game-grid, .bs-board"), fitQueued = false;
+    /* A window with a height of its own (resized or maximised) lays its content out to
+       fit: the board takes the room the texts leave, goes beside them when the window
+       is wide and short, and the secondary texts step aside when it is small. */
+    function fit() {
+      fitQueued = false;
+      if (!board) return;
+      board.style.width = ""; win.classList.remove("is-side", "is-tiny");
+      if (win.hidden || phone.matches || !(win.classList.contains("has-h") || win.classList.contains("is-max"))) return;
+      var cs = getComputedStyle(body);
+      var bw = body.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight);
+      var bh = body.clientHeight - parseFloat(cs.paddingTop) - parseFloat(cs.paddingBottom);
+      var ratio = board.tagName === "CANVAS" && board.height ? board.width / board.height : 1;
+      win.classList.toggle("is-tiny", bh < 330 || bw < 260);
+      board.style.width = "0px";
+      var top = Infinity, bottom = -Infinity;
+      Array.prototype.forEach.call(body.children, function (k) { var r = k.getBoundingClientRect(); if (!r.height && !r.width) return; top = Math.min(top, r.top); bottom = Math.max(bottom, r.bottom); });
+      var other = bottom - top - board.getBoundingClientRect().height;
+      var size = Math.min(bw, (bh - other) * ratio), beside = Math.min(bw - 150, bh * ratio);
+      if (beside > size * 1.2) { win.classList.add("is-side"); win.classList.toggle("is-tiny", bh < 230); size = beside; }
+      board.style.width = Math.max(72, Math.floor(size)) + "px";
+    }
+    function queueFit() { if (fitQueued) return; fitQueued = true; (window.requestAnimationFrame || setTimeout)(fit); }
+    if (board && window.ResizeObserver) new ResizeObserver(queueFit).observe(win);
     function place(x, y) {
       if (phone.matches) return; // a sheet: CSS places it
       // Keep clear of the dock: a column on the left when wide, a bar at the bottom otherwise.
@@ -162,13 +186,14 @@
     if (maxBtn) maxBtn.addEventListener("click", function () {
       var max = win.classList.toggle("is-max");
       maxBtn.setAttribute("aria-pressed", max ? "true" : "false");
+      fit();
       if (!max) place(win.offsetLeft, win.offsetTop);
       if (onOpen) onOpen();
     });
     bar.addEventListener("dblclick", function (e) { if (maxBtn && !phone.matches && !(e.target.closest && e.target.closest("button"))) maxBtn.click(); });
     win.addEventListener("keydown", function (e) { if (e.key === "Escape") { e.stopPropagation(); close(); } });
     win.addEventListener("pointerdown", front);
-    window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) place(win.offsetLeft, win.offsetTop); });
+    window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) { place(win.offsetLeft, win.offsetTop); queueFit(); } });
 
     bar.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || phone.matches || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
@@ -215,6 +240,7 @@
           win.classList.add("has-h");
           if (T) win.style.top = (from.top + from.h - height) + "px";
         }
+        fit();
         if (onOpen && (T || B)) out_scroll();
       });
       var end = function () { if (!from) return; from = null; edge.classList.remove("is-dragging"); place(win.offsetLeft, win.offsetTop); };
@@ -223,6 +249,7 @@
       // Double click on a handle: back to the window's own size.
       edge.addEventListener("dblclick", function () {
         win.style.width = ""; win.style.height = ""; win.style.removeProperty("--win-h"); win.classList.remove("has-h");
+        fit();
         place(win.offsetLeft, win.offsetTop);
       });
     });
