@@ -1324,21 +1324,20 @@
     });
   }
 
-  /* First load: `whoami` is typed, its output appears, the figures count up. */
+  /* First load: `whoami` is typed and the figures count up. The card is already on
+     screen: it is the first thing a visitor reads, so it does not wait for scripts. */
   function playIntro() {
     var root = document.documentElement;
     var card = document.querySelector(".hero-card");
     var cmd = document.querySelector("#home .cmd");
     try {
       if (!motionOn() || !card || !cmd) return;
-      gsap.set(card, { autoAlpha: 0, y: 10 });
-      // The figures start from zero while the card is still out of sight.
+      // The figures start from zero while they are still out of sight.
       document.querySelectorAll("#heroSmi [data-count]").forEach(function (node) { node.textContent = "0" + (node.getAttribute("data-suffix") || ""); });
       root.classList.remove("intro-pending");
       gsap.timeline()
-        .add(typeCommand(cmd), 0.2)
-        .to(card, { autoAlpha: 1, y: 0, duration: 0.45, ease: "power3.out", clearProps: "opacity,visibility,transform" }, ">0.1")
-        .add(countUp, "<0.15");
+        .add(typeCommand(cmd), 0.1)
+        .add(countUp, 0.25);
       initCommands();
     } finally {
       root.classList.remove("intro-pending");

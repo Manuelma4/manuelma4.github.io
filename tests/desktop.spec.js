@@ -274,7 +274,7 @@ test("without desktop.js the page is still a readable CV", async ({ page }) => {
   await page.route("**/desktop.js*", (r) => r.abort());
   await page.setViewportSize(WIDE);
   await page.goto("/");
-  await expect(page.locator("html")).not.toHaveClass(/desk-on/);
+  await expect(page.locator("html")).not.toHaveClass(/desk-on/, { timeout: 15000 }); // dropped once the page has loaded without it
   await expect(page.locator("main h1").first()).toBeVisible();
   await expect(page.locator(".dock")).toBeHidden();
 });

@@ -73,9 +73,18 @@
   var tc = document.querySelector("meta[name=theme-color]");
   if (tc) tc.setAttribute("content", theme === "dark" ? "#0d1215" : "#f3f1ea");
   document.documentElement.classList.add("js");
+  // The desktop layout and its wallpaper are set here, so the first paint is already
+  // in place. desktop.js confirms it; if that script never runs, the plain page is back.
+  if (window.matchMedia && window.addEventListener) {
+    var wp = 0;
+    try { wp = +localStorage.getItem("wallpaper"); } catch (e) {}
+    document.documentElement.classList.add("desk-on", "wp-" + (wp >= 1 && wp <= 3 ? wp : 3));
+    window.addEventListener("load", function () { if (!window.deskWindow) document.documentElement.classList.remove("desk-on"); });
+  }
   // <main> ships prerendered in English. For a Spanish or French visitor, keep it
   // hidden until app.js has rendered their language (same detection as app.js),
-  // with a fallback so a script failure never leaves the page blank.
+  // with a fallback so a script failure never leaves the page blank. The first
+  // card does not wait: its copy in both languages ships right after it.
   var lang = null;
   try {
     var l = /[?&]lang=(es|en|fr)\b/.exec(location.search);
@@ -84,17 +93,20 @@
   if (lang !== "es" && lang !== "en" && lang !== "fr") lang = (navigator.language || "en").slice(0, 2).toLowerCase();
   if (lang === "es" || lang === "fr") {
     document.documentElement.classList.add("i18n-pending");
+    document.documentElement.setAttribute("data-want", lang);
+    document.documentElement.lang = lang; // the wallpapers with words follow it
     setTimeout(function () { document.documentElement.classList.remove("i18n-pending"); }, 2500);
   }
-  // The hero is held back only while app.js is about to animate it in. The class
-  // is set here, by script, and the timer removes it if a later script fails.
+  // The typed command and the figures are held back while app.js is about to
+  // animate them; the card itself is painted at once. The class is set here, by
+  // script, and the timer removes it if a later script fails.
   if (!(window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) {
     document.documentElement.classList.add("intro-pending");
     setTimeout(function () { document.documentElement.classList.remove("intro-pending"); }, 3000);
   }
 })();
 </script>
-<style>.i18n-pending #main, .i18n-pending .navbar { visibility: hidden; } .intro-pending .hero-card { opacity: 0; }</style>
+<style>.i18n-pending #main, .i18n-pending .navbar { visibility: hidden; } .i18n-pending.hero-ready #home { visibility: visible; } .intro-pending #home .cmd .tx, .intro-pending #heroSmi dd { visibility: hidden; }</style>
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
@@ -107,7 +119,7 @@
 <header class="navbar" id="navbar">
   <div class="container navbar-inner">
     <a href="#home" class="brand" aria-label="Manuel David Maya Rosero">
-      <img class="brand-mark" src="assets/img/profile-manuel.jpg" alt="" width="28" height="28">
+      <img class="brand-mark" src="assets/img/profile-manuel-232.webp" alt="" width="28" height="28">
       <span class="brand-prompt" aria-hidden="true">manuel@SWE<b>:~</b></span>
     </a>
 
@@ -252,7 +264,7 @@
       <div class="cmd" aria-hidden="true"><span class="ps">manuel@SWE<b>:~$</b></span><span class="tx" data-i18n="cmd_home">whoami</span></div>
       <div class="hero-card">
         <div class="hero-card-top">
-          <img class="hero-photo" src="assets/img/profile-manuel.jpg" alt="Manuel David Maya Rosero" width="116" height="116">
+          <img class="hero-photo" src="assets/img/profile-manuel-232.webp" alt="Manuel David Maya Rosero" width="116" height="116">
           <div class="hero-id">
             <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="hero_status">AI Software Architect at MODUO Ingénierie · since Sept 2026</span></p>
             <h1>Manuel David Maya Rosero</h1>
@@ -280,6 +292,68 @@
       </div>
     </div>
   </section>
+<template id="heroCard-es"><div class="hero-card-top">
+          <img class="hero-photo" src="assets/img/profile-manuel-232.webp" alt="Manuel David Maya Rosero" width="116" height="116">
+          <div class="hero-id">
+            <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="hero_status">AI Software Architect en MODUO Ingénierie · desde sept. 2026</span></p>
+            <h1>Manuel David Maya Rosero</h1>
+            <div class="hero-role" id="heroRole">AI Software Engineer — Ingeniería de Datos, Backend, IA</div>
+            <p class="hero-lede" data-i18n="hero_lede">Construyo software de punta a punta: servicios backend y plataformas internas, los pipelines de datos que los alimentan y funciones de IA cuando de verdad aportan.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" id="heroCvBtn" href="assets/files/CV_ManuelDavid_MAYAROSERO_Engineering.pdf" download="CV_ManuelDavid_MAYAROSERO_Engineering.pdf">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg>
+                <span data-i18n="cta_cv">Descargar CV</span>
+              </a>
+              <a class="btn btn-ghost" href="#contact"><span data-i18n="cta_contact">Contactarme</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="smi">
+          <p class="smi-title" aria-hidden="true"><span class="smi-ps">$</span> <span data-i18n="smi_title">manuel-smi</span></p>
+          <dl class="smi-grid" id="heroSmi"><div class="smi-cell"><dt>aplicaciones internas con inicio de sesión único · oct. 2026</dt><dd data-count="12" data-suffix="">12</dd></div><div class="smi-cell"><dt>aplicaciones en producción auditadas · sept. 2026</dt><dd data-count="11" data-suffix="">11</dd></div><div class="smi-cell"><dt>decisiones de arquitectura registradas (ADR) · sept.–oct. 2026</dt><dd data-count="13" data-suffix="">13</dd></div><div class="smi-cell"><dt>pares pregunta-respuesta de evaluación · Siigo, 2024</dt><dd data-count="200" data-suffix="+">200+</dd></div></dl>
+        </div>
+
+        <div class="hero-card-bottom">
+          <div class="hero-meta" id="heroMeta"><a class="hero-meta-item" href="mailto:manueldmaya@gmail.com"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#mail"></use></svg><span>manueldmaya@gmail.com</span></a><a class="hero-meta-item" href="tel:+33767304169"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#phone"></use></svg><span>+33 7 67 30 41 69</span></a><span class="hero-meta-item"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#pin"></use></svg><span>París, Francia</span></span><a class="hero-meta-item" href="https://www.linkedin.com/in/manueldmaya" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8.2" r="0.4" fill="currentColor"></circle><path d="M8 11v6.2"></path><path d="M12.2 17.2V13a2 2 0 0 1 4 0v4.2M12.2 17.2v-6"></path></svg><span>/in/manueldmaya</span></a><a class="hero-meta-item" href="https://github.com/Manuelma4" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.47v-1.9c-2.6.57-3.15-1.13-3.15-1.13-.43-1.08-1.04-1.37-1.04-1.37-.86-.58.07-.57.07-.57.94.07 1.44.97 1.44.97.84 1.43 2.2 1.02 2.75.78.08-.6.33-1.02.6-1.26-2.08-.24-4.27-1.04-4.27-4.62 0-1.02.37-1.86.96-2.51-.1-.24-.42-1.2.1-2.5 0 0 .8-.25 2.6.96a9 9 0 0 1 4.74 0c1.8-1.21 2.6-.96 2.6-.96.52 1.3.2 2.26.1 2.5.6.65.96 1.49.96 2.51 0 3.59-2.2 4.38-4.29 4.61.34.3.64.87.64 1.76v2.6c0 .27.15.58.65.47A9.5 9.5 0 0 0 12 2.5Z"></path></svg><span>@Manuelma4</span></a></div>
+          <dl class="hero-facts" id="heroFacts"><div class="hero-fact"><dt>Ahora</dt><dd>AI Software Architect · MODUO Ingénierie</dd></div><div class="hero-fact"><dt>Formación</dt><dd>Télécom Paris + M2 IREN Dauphine–PSL · 2026</dd></div><div class="hero-fact"><dt>Idiomas</dt><dd>Español · Inglés C1 · Francés C1</dd></div><div class="hero-fact"><dt>Enfoque</dt><dd>Arquitectura de software · ingeniería de plataforma · datos e IA aplicada</dd></div></dl>
+        </div></template>
+<template id="heroCard-fr"><div class="hero-card-top">
+          <img class="hero-photo" src="assets/img/profile-manuel-232.webp" alt="Manuel David Maya Rosero" width="116" height="116">
+          <div class="hero-id">
+            <p class="hero-status"><span class="hero-status-dot" aria-hidden="true"></span><span data-i18n="hero_status">AI Software Architect chez MODUO Ingénierie · depuis sept. 2026</span></p>
+            <h1>Manuel David Maya Rosero</h1>
+            <div class="hero-role" id="heroRole">AI Software Engineer — Data Engineering, Backend, IA</div>
+            <p class="hero-lede" data-i18n="hero_lede">Je construis du logiciel de bout en bout : services backend et plateformes internes, pipelines de données qui les alimentent, et fonctionnalités d'IA là où elles sont vraiment utiles.</p>
+            <div class="hero-cta">
+              <a class="btn btn-primary" id="heroCvBtn" href="assets/files/CV_Manuel_David_MAYAROSERO_FR.pdf" download="CV_Manuel_David_MAYAROSERO_FR.pdf">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#download"></use></svg>
+                <span data-i18n="cta_cv">Télécharger le CV</span>
+              </a>
+              <a class="btn btn-ghost" href="#contact"><span data-i18n="cta_contact">Me contacter</span></a>
+            </div>
+          </div>
+        </div>
+
+        <div class="smi">
+          <p class="smi-title" aria-hidden="true"><span class="smi-ps">$</span> <span data-i18n="smi_title">manuel-smi</span></p>
+          <dl class="smi-grid" id="heroSmi"><div class="smi-cell"><dt>applications internes derrière l'authentification unique · oct. 2026</dt><dd data-count="12" data-suffix="">12</dd></div><div class="smi-cell"><dt>applications en production auditées · sept. 2026</dt><dd data-count="11" data-suffix="">11</dd></div><div class="smi-cell"><dt>décisions d'architecture consignées (ADR) · sept.–oct. 2026</dt><dd data-count="13" data-suffix="">13</dd></div><div class="smi-cell"><dt>paires question-réponse d'évaluation · Siigo, 2024</dt><dd data-count="200" data-suffix="+">200+</dd></div></dl>
+        </div>
+
+        <div class="hero-card-bottom">
+          <div class="hero-meta" id="heroMeta"><a class="hero-meta-item" href="mailto:manueldmaya@gmail.com"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#mail"></use></svg><span>manueldmaya@gmail.com</span></a><a class="hero-meta-item" href="tel:+33767304169"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#phone"></use></svg><span>+33 7 67 30 41 69</span></a><span class="hero-meta-item"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><use href="assets/img/icons/lucide-1.47.0.svg#pin"></use></svg><span>Paris, France</span></span><a class="hero-meta-item" href="https://www.linkedin.com/in/manueldmaya" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"></rect><circle cx="8" cy="8.2" r="0.4" fill="currentColor"></circle><path d="M8 11v6.2"></path><path d="M12.2 17.2V13a2 2 0 0 1 4 0v4.2M12.2 17.2v-6"></path></svg><span>/in/manueldmaya</span></a><a class="hero-meta-item" href="https://github.com/Manuelma4" target="_blank" rel="noopener"><svg class="icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 2.5a9.5 9.5 0 0 0-3 18.5c.5.1.65-.2.65-.47v-1.9c-2.6.57-3.15-1.13-3.15-1.13-.43-1.08-1.04-1.37-1.04-1.37-.86-.58.07-.57.07-.57.94.07 1.44.97 1.44.97.84 1.43 2.2 1.02 2.75.78.08-.6.33-1.02.6-1.26-2.08-.24-4.27-1.04-4.27-4.62 0-1.02.37-1.86.96-2.51-.1-.24-.42-1.2.1-2.5 0 0 .8-.25 2.6.96a9 9 0 0 1 4.74 0c1.8-1.21 2.6-.96 2.6-.96.52 1.3.2 2.26.1 2.5.6.65.96 1.49.96 2.51 0 3.59-2.2 4.38-4.29 4.61.34.3.64.87.64 1.76v2.6c0 .27.15.58.65.47A9.5 9.5 0 0 0 12 2.5Z"></path></svg><span>@Manuelma4</span></a></div>
+          <dl class="hero-facts" id="heroFacts"><div class="hero-fact"><dt>Actuellement</dt><dd>AI Software Architect · MODUO Ingénierie</dd></div><div class="hero-fact"><dt>Formation</dt><dd>Télécom Paris + M2 IREN Dauphine–PSL · 2026</dd></div><div class="hero-fact"><dt>Langues</dt><dd>Espagnol · Anglais C1 · Français C1</dd></div><div class="hero-fact"><dt>Axes</dt><dd>Architecture logicielle · ingénierie de plateforme · data et IA appliquée</dd></div></dl>
+        </div></template>
+<script>(function(){var r=document.documentElement,l=r.getAttribute("data-want"),t=l&&document.getElementById("heroCard-"+l),c=document.querySelector("#home .hero-card");if(t&&c){c.innerHTML=t.innerHTML;r.classList.add("hero-ready");}})();</script>
+
+
+
+
+
+
+
+
+
 
   <!-- ABOUT -->
   <section id="about">
@@ -468,7 +542,7 @@
 
 <script src="assets/js/content.js?v=49" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
-<script src="assets/js/app.js?v=32" defer></script>
+<script src="assets/js/app.js?v=33" defer></script>
 <script src="assets/js/desktop.js?v=20" defer></script>
 <script src="assets/js/shell.js?v=5" defer></script>
 <script src="assets/js/pipeline.js?v=3" defer></script>
