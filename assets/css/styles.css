@@ -1097,7 +1097,7 @@ section[id] { scroll-margin-top: 72px; }
 .win, .stickers, .term-edge { display: none; }
 @media screen {
   /* Edges of the profile window: drag either side to change its width (desktop.js places them). */
-  @media (min-width: 1200px) { .desk-on:not(.desk-closed):not(.desk-max) .term-edge { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
+  @media (min-width: 1200px) { .desk-on:not(.desk-closed):not(.desk-max) .term-edge.term-corner { display: block; position: fixed; top: 80px; bottom: 0; width: 12px; margin-left: -6px; z-index: 45; cursor: ew-resize; touch-action: none; }
     .desk-on:not(.desk-closed):not(.desk-max) .term-corner { width: 22px; height: 22px; margin-left: -11px; margin-top: -4px; bottom: auto; z-index: 46; cursor: nwse-resize; }
     .desk-on:not(.desk-closed):not(.desk-max) .term-corner-tr, .desk-on:not(.desk-closed):not(.desk-max) .term-corner-bl { cursor: nesw-resize; }
     .desk-on:not(.desk-closed):not(.desk-max) .term-corner-bl, .desk-on:not(.desk-closed):not(.desk-max) .term-corner-br { top: auto; bottom: 0; margin-top: 0; }

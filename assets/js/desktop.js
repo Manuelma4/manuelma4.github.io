@@ -87,7 +87,7 @@
      centre; a double click goes back to the default. The window stays in the page
      flow, so it has no height to drag. */
   var edgeL = $("termEdgeL"), edgeR = $("termEdgeR"), corners = [];
-  // The four corners do the same as the sides, like the corners of the small windows.
+  // The profile window is resized from its four corners, like the small windows.
   if (edgeL && edgeR) ["tl", "tr", "bl", "br"].forEach(function (d) {
     var c = document.createElement("span");
     c.className = "term-edge term-corner term-corner-" + d; c.setAttribute("aria-hidden", "true");
@@ -122,7 +122,7 @@
     edge.addEventListener("pointercancel", end);
     edge.addEventListener("dblclick", function () { root.style.removeProperty("--term-w"); refresh(); });
   }
-  bindEdge(edgeL); bindEdge(edgeR); corners.forEach(function (c) { bindEdge(c.node); });
+  corners.forEach(function (c) { bindEdge(c.node); });
   window.addEventListener("resize", placeEdges);
   window.addEventListener("scroll", placeEdges, { passive: true });
   placeEdges();
