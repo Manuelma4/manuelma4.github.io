@@ -1075,6 +1075,12 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on.globe-on .desk-idle { touch-action: pinch-zoom; }
   .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg?v=2"); }
   :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg?v=2"); }
+  /* Very wide screens: filling the width would cut the top and bottom rows of the board,
+     so it keeps its full height and fades into the desk colour at both sides. */
+  @media (min-aspect-ratio: 2/1) {
+    .desk-on.wp-3 .wallpaper { background-image: linear-gradient(90deg, var(--desk) calc(50% - 88.9vh), transparent calc(50% - 66vh), transparent calc(50% + 66vh), var(--desk) calc(50% + 88.9vh)), url("../img/wallpaper-circuit-light.svg?v=2"); background-size: 100% 100%, auto 100%; }
+    :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: linear-gradient(90deg, var(--desk) calc(50% - 88.9vh), transparent calc(50% - 66vh), transparent calc(50% + 66vh), var(--desk) calc(50% + 88.9vh)), url("../img/wallpaper-circuit-dark.svg?v=2"); }
+  }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
   .desk-menu { position: fixed; z-index: 120; min-width: 232px; padding: 6px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .12); font-family: var(--font-mono); font-size: 12.5px; }
   .desk-menu[hidden] { display: none; }
