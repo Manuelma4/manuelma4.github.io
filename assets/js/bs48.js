@@ -138,6 +138,10 @@
     var tx = px(target), ty = py(target), now = performance.now();
     group.forEach(function (k) { if (k !== target) fx.push({ kind: "join", x: px(k), y: py(k), tx: tx, ty: ty, n: n, t0: now, dur: 120 }); grid[k] = 0; });
     grid[target] = up; pops[target] = now + 110;
+    if (!calm) {
+      fx.push({ kind: "ring", x: tx, y: ty, n: up, a: Math.random() * 6.28, t0: now + 100, dur: 430 });
+      fx.push({ kind: "plus", x: tx, y: ty, v: Math.pow(2, up), t0: now + 60, dur: 760 });
+    }
     score += Math.pow(2, up);
     if (up >= TOP) reached = true;
     hud(); kick();
@@ -150,7 +154,7 @@
     for (i = 0; i < COLS; i++) if (grid[i]) { held.push(i); todo.push(i); }
     while (todo.length) neigh(todo.pop()).forEach(function (m) { if (grid[m] && held.indexOf(m) < 0) { held.push(m); todo.push(m); } });
     for (i = 0; i < grid.length; i++) if (grid[i] && held.indexOf(i) < 0) {
-      fx.push({ kind: "fall", x: px(i), y: py(i), n: grid[i], t0: now, dur: 520 });
+      fx.push({ kind: "fall", x: px(i), y: py(i), vx: (Math.random() - 0.5) * 36, n: grid[i], t0: now, dur: 560 });
       score += Math.pow(2, grid[i]); grid[i] = 0;
     }
     if (!merged && ++misses >= MISSES) { misses = 0; addRow(); }
@@ -161,58 +165,123 @@
     hud(); retrace(); kick();
   }
 
-  /* ---- Drawing */
-  function bubble(x, y, n, scale, alpha) {
+  /* ---- Drawing: bubbles with some volume, a ghost where the shot will stay, a ring and
+     the points going up when bubbles merge. Everything is drawn only while something
+     moves; a still board costs nothing. */
+  function tone(hex, k) { // k > 0 towards white, k < 0 towards black
+    var v = parseInt(hex.slice(1), 16), r = v >> 16, g = (v >> 8) & 255, b = v & 255, t = k > 0 ? 255 : 0, a = Math.abs(k);
+    return "rgb(" + Math.round(r + (t - r) * a) + "," + Math.round(g + (t - g) * a) + "," + Math.round(b + (t - b) * a) + ")";
+  }
+  var LIGHT = FILL.map(function (c) { return c ? tone(c, 0.42) : ""; }), DEEP = FILL.map(function (c) { return c ? tone(c, -0.24) : ""; });
+  var FONT = "px ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace";
+  function shadow(x, y, scale) {
     var r = (R - 1) * (scale || 1);
+    ctx.beginPath(); ctx.ellipse(x + 0.6, y + r * 0.2, r * 0.97, r * 0.93, 0, 0, 6.2832); ctx.fillStyle = "rgba(0,0,0,.2)"; ctx.fill();
+  }
+  function bubble(x, y, n, scale, alpha) {
+    var m = Math.min(n, TOP), s = scale || 1, r = (R - 1) * s;
     ctx.globalAlpha = alpha === undefined ? 1 : alpha;
-    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = FILL[Math.min(n, TOP)]; ctx.fill();
-    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(0,0,0,.28)"; ctx.stroke();
-    ctx.beginPath(); ctx.arc(x - r * 0.3, y - r * 0.34, r * 0.26, 0, 6.2832); ctx.fillStyle = "rgba(255,255,255,.3)"; ctx.fill();
-    if (n >= TOP) { ctx.beginPath(); ctx.arc(x, y, r - 3, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.lineWidth = 2; ctx.stroke(); }
+    var g = ctx.createRadialGradient(x - r * 0.34, y - r * 0.4, r * 0.08, x, y, r);
+    g.addColorStop(0, LIGHT[m]); g.addColorStop(0.5, FILL[m]); g.addColorStop(1, DEEP[m]);
+    ctx.beginPath(); ctx.arc(x, y, r, 0, 6.2832); ctx.fillStyle = g; ctx.fill();
+    ctx.lineWidth = 1; ctx.strokeStyle = "rgba(0,0,0,.24)"; ctx.stroke();
+    ctx.lineCap = "round";
+    ctx.beginPath(); ctx.arc(x, y, r - 1.8, 3.45, 5.05); ctx.strokeStyle = "rgba(255,255,255,.5)"; ctx.lineWidth = 1.5 * s; ctx.stroke();
+    ctx.beginPath(); ctx.ellipse(x - r * 0.3, y - r * 0.44, r * 0.3, r * 0.15, -0.55, 0, 6.2832); ctx.fillStyle = "rgba(255,255,255,.36)"; ctx.fill();
+    if (n >= TOP) { ctx.beginPath(); ctx.arc(x, y, r - 3.2, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.lineWidth = 2; ctx.stroke(); }
     var label = String(Math.pow(2, n));
-    ctx.fillStyle = INK[Math.min(n, TOP)];
-    ctx.font = "700 " + (label.length > 3 ? 11.5 : label.length > 2 ? 13.5 : 16) * (scale || 1) + "px ui-monospace, 'JetBrains Mono', Menlo, Consolas, monospace";
+    ctx.fillStyle = INK[m];
+    ctx.font = "800 " + (label.length > 3 ? 11.5 : label.length > 2 ? 13.5 : 16.5) * s + FONT;
     ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(label, x, y + 1);
     ctx.globalAlpha = 1;
   }
+  function fitText(text, weight, size, max) {
+    do { ctx.font = weight + " " + size + FONT; size -= 1; } while (size > 9 && ctx.measureText(text).width > max);
+  }
   function draw(now) {
-    var k = cv.width / W, i;
+    var k = cv.width / W, i, g;
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.fillStyle = colors.bg; ctx.fillRect(0, 0, W, H);
-    // The line the board must not cross.
-    var ly = R + (LIMIT - 0.5) * RH;
-    ctx.fillStyle = "rgba(201,88,77,.10)"; ctx.fillRect(0, ly, W, H - ly);
-    ctx.setLineDash([6, 5]); ctx.strokeStyle = "#c9584d"; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(W, ly); ctx.stroke(); ctx.setLineDash([]);
-    // Guide: the flight and the cell where the bubble will stay.
+    g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(255,255,255,.05)"); g.addColorStop(1, "rgba(0,0,0,.06)");
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    // The line the board must not cross: it warms up when the bubbles come near.
+    var ly = R + (LIMIT - 0.5) * RH, near = false;
+    for (i = (LIMIT - 2) * COLS; i < grid.length; i++) if (grid[i]) near = true;
+    g = ctx.createLinearGradient(0, ly, 0, H); g.addColorStop(0, "rgba(201,88,77," + (near ? 0.2 : 0.07) + ")"); g.addColorStop(1, "rgba(201,88,77," + (near ? 0.3 : 0.15) + ")");
+    ctx.fillStyle = g; ctx.fillRect(0, ly, W, H - ly);
+    ctx.setLineDash([6, 5]); ctx.strokeStyle = near ? "#e0685c" : "#c9584d"; ctx.lineWidth = near ? 2 : 1.5; ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(W, ly); ctx.stroke(); ctx.setLineDash([]);
+    // Guide: beads along the flight, fading, and a ghost of the bubble where it will stay.
     if (guide && !ball && !busy && !over) {
-      ctx.setLineDash([2, 7]); ctx.lineCap = "round"; ctx.strokeStyle = colors.muted; ctx.lineWidth = 2; ctx.beginPath();
-      guide.pts.forEach(function (p, n) { if (n) ctx.lineTo(p[0], p[1]); else ctx.moveTo(p[0], p[1]); });
-      ctx.stroke(); ctx.setLineDash([]);
-      if (guide.cell >= 0) { ctx.beginPath(); ctx.arc(px(guide.cell), py(guide.cell), R - 2, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.lineWidth = 2; ctx.stroke(); }
+      var gap = 13, carry = gap, total = 0, n;
+      ctx.fillStyle = FILL[Math.min(cur, TOP)];
+      for (n = 1; n < guide.pts.length; n++) {
+        var a = guide.pts[n - 1], b = guide.pts[n], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy), at = carry;
+        for (; at < len; at += gap) {
+          var far = (total + at) / 420;
+          ctx.globalAlpha = Math.max(0.22, 0.85 - far * 0.6);
+          ctx.beginPath(); ctx.arc(a[0] + dx * at / len, a[1] + dy * at / len, 2.3, 0, 6.2832); ctx.fill();
+          ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 0.6; ctx.stroke();
+        }
+        carry = at - len; total += len;
+      }
+      ctx.globalAlpha = 1;
+      if (guide.cell >= 0) {
+        bubble(px(guide.cell), py(guide.cell), cur, 1, 0.3);
+        ctx.beginPath(); ctx.arc(px(guide.cell), py(guide.cell), R - 1.5, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+      }
     }
+    for (i = 0; i < grid.length; i++) if (grid[i]) shadow(px(i), py(i), 1);
     for (i = 0; i < grid.length; i++) if (grid[i]) {
       var age = pops[i] === undefined ? 1 : (now - pops[i]) / 180, s = 1;
       if (age < 0) s = 0.6; else if (age < 1 && !calm) s = 1 + 0.18 * Math.sin(age * Math.PI); else delete pops[i];
       bubble(px(i), py(i), grid[i], s);
     }
     fx.forEach(function (f) {
-      var p = Math.min(1, (now - f.t0) / f.dur);
+      var p = (now - f.t0) / f.dur;
+      if (p < 0) return;
+      p = Math.min(1, p);
       if (f.kind === "join") bubble(f.x + (f.tx - f.x) * p, f.y + (f.ty - f.y) * p, f.n, 1 - 0.4 * p, 1 - 0.5 * p);
-      else bubble(f.x, f.y + 260 * p * p, f.n, 1, 1 - p);
+      else if (f.kind === "fall") bubble(f.x + f.vx * p, f.y - 26 * p + 300 * p * p, f.n, 1 - 0.15 * p, 1 - p * p);
+      else if (f.kind === "ring") {
+        var e = 1 - (1 - p) * (1 - p);
+        ctx.globalAlpha = 1 - p;
+        ctx.beginPath(); ctx.arc(f.x, f.y, R + 22 * e, 0, 6.2832); ctx.strokeStyle = FILL[Math.min(f.n, TOP)]; ctx.lineWidth = 3.5 * (1 - p) + 0.5; ctx.stroke();
+        ctx.fillStyle = LIGHT[Math.min(f.n, TOP)];
+        for (var q = 0; q < 7; q++) { var an = f.a + q * 0.8976, d = R + 26 * e; ctx.beginPath(); ctx.arc(f.x + Math.cos(an) * d, f.y + Math.sin(an) * d, 2.4 * (1 - p) + 0.4, 0, 6.2832); ctx.fill(); }
+        ctx.globalAlpha = 1;
+      } else if (f.kind === "plus") {
+        ctx.globalAlpha = p < 0.7 ? 1 : (1 - p) / 0.3;
+        ctx.font = "800 13" + FONT; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+        var ty = f.y - R - 6 - 22 * (1 - (1 - p) * (1 - p)), tx = Math.max(22, Math.min(W - 22, f.x));
+        ctx.lineWidth = 3; ctx.strokeStyle = colors.bg; ctx.lineJoin = "round"; ctx.strokeText("+" + f.v, tx, ty);
+        ctx.fillStyle = colors.ink; ctx.fillText("+" + f.v, tx, ty);
+        ctx.globalAlpha = 1;
+      }
     });
-    // Cannon: barrel along the aim, the bubble to shoot, then the one after it.
+    // Cannon: a base, the barrel along the aim, the bubble to shoot, then the one after it.
     var ax = Math.cos(aim), ay = -Math.sin(aim);
-    ctx.lineCap = "round"; ctx.strokeStyle = colors.line; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(CX + ax * 40, CY + ay * 40); ctx.stroke();
-    ctx.beginPath(); ctx.arc(CX, CY, R + 6, 0, 6.2832); ctx.fillStyle = colors.line; ctx.fill();
+    ctx.lineCap = "round";
+    ctx.strokeStyle = "rgba(0,0,0,.22)"; ctx.lineWidth = 19; ctx.beginPath(); ctx.moveTo(CX, CY + 2); ctx.lineTo(CX + ax * 41, CY + ay * 41 + 2); ctx.stroke();
+    ctx.strokeStyle = colors.line; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(CX, CY); ctx.lineTo(CX + ax * 41, CY + ay * 41); ctx.stroke();
+    ctx.strokeStyle = "rgba(255,255,255,.16)"; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(CX - ay * 4.5 + ax * 20, CY + ax * 4.5 + ay * 20); ctx.lineTo(CX - ay * 4.5 + ax * 38, CY + ax * 4.5 + ay * 38); ctx.stroke();
+    ctx.beginPath(); ctx.arc(CX, CY, R + 7, 0, 6.2832); ctx.fillStyle = colors.line; ctx.fill();
+    ctx.beginPath(); ctx.arc(CX, CY, R + 7, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
     if (!ball && !over) bubble(CX, CY, cur, 1);
-    bubble(CX + 70, CY + 8, next, 0.62, 0.9);
+    ctx.beginPath(); ctx.arc(CX + 70, CY + 8, R * 0.62 + 4, 0, 6.2832); ctx.strokeStyle = colors.line; ctx.lineWidth = 1.2; ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]);
+    bubble(CX + 70, CY + 8, next, 0.62, 0.95);
     // Shots left before the ceiling comes down.
     for (i = 0; i < MISSES; i++) {
       ctx.beginPath(); ctx.arc(16 + i * 13, CY + 8, 4, 0, 6.2832);
       if (i < MISSES - misses) { ctx.fillStyle = colors.primary; ctx.fill(); } else { ctx.strokeStyle = colors.muted; ctx.lineWidth = 1.2; ctx.stroke(); }
     }
-    if (ball) bubble(ball.x, ball.y, ball.n, 1);
-    if (over) { ctx.fillStyle = "rgba(0,0,0,.45)"; ctx.fillRect(0, 0, W, H); }
+    if (ball) { shadow(ball.x, ball.y, 1); bubble(ball.x, ball.y, ball.n, 1); }
+    if (over) {
+      g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(8,12,14,.5)"); g.addColorStop(0.5, "rgba(8,12,14,.82)"); g.addColorStop(1, "rgba(8,12,14,.6)");
+      ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillStyle = "#f3c969"; fitText(String(score), 800, 54, W - 40); ctx.fillText(String(score), W / 2, H / 2 - 22);
+      ctx.fillStyle = "#e6ecee"; fitText(tr("bs_lost"), 600, 14, W - 36); ctx.fillText(tr("bs_lost"), W / 2, H / 2 + 22);
+    }
   }
   function tick(now) {
     raf = 0;
