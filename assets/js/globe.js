@@ -15,7 +15,7 @@
     light: { line: "15,107,102", warm: "#b9771c", ink: "#4d5f63", halo: "#e6e3d6", sea0: "#f3f1e8", sea1: "#d3cfbf", air: 0.22, shade: 0.16 }
   };
   var lon0 = HOME[0], lat0 = HOME[1], data = null, asked = false, cv = null, ctx = null, scale = 1, left = 0, top = 0;
-  var raf = 0, drag = null, turn = null, on = false;
+  var raf = 0, drag = null, turn = null, on = false, seen = "", swap = null;
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   function wanted() { return root.classList.contains("desk-on") && root.classList.contains("wp-2"); }
@@ -26,7 +26,7 @@
   }
   // The wallpaper image covers the screen from its centre: the canvas follows the same maths.
   function layout() {
-    var w = window.innerWidth, h = window.innerHeight;
+    var w = wall.clientWidth || window.innerWidth, h = wall.clientHeight || window.innerHeight; // without the scrollbar, like the image
     scale = Math.max(w / SW, h / SH);
     left = (w - SW * scale) / 2 + (GX - GR - PAD) * scale; top = (h - SH * scale) / 2 + (GY - GR - PAD) * scale;
     var size = BOX * scale, dpr = Math.min(2, window.devicePixelRatio || 1), px = Math.round(size * dpr);
@@ -120,8 +120,17 @@
       label(q[0], q[1], c[1], c[2], t);
     });
     cv.setAttribute("data-view", Math.round(lon0) + "," + Math.round(lat0));
-    if (!root.classList.contains("globe-on")) root.classList.add("globe-on");
+    if (!root.classList.contains("globe-on")) handOver();
     if (turn) kick();
+  }
+  // The sky without its still globe is fetched first, so the switch never shows a bare screen.
+  function handOver() {
+    if (swap) return;
+    var m = /url\(["']?([^"')]+)["']?\)/.exec(window.getComputedStyle(wall).backgroundImage || "");
+    if (!m || m[1].indexOf("-bg.svg") >= 0) { root.classList.add("globe-on"); return; }
+    var done = function () { swap = null; if (on) root.classList.add("globe-on"); };
+    swap = new Image(); swap.onload = done; swap.onerror = done;
+    swap.src = m[1].replace(/\.svg/, "-bg.svg");
   }
   function vec(c) { var l = c[0] * RAD, p = c[1] * RAD; return [Math.cos(p) * Math.cos(l), Math.cos(p) * Math.sin(l), Math.sin(p)]; }
   function kick() { if (!raf) raf = window.requestAnimationFrame(draw); }
@@ -165,6 +174,7 @@
     if (!on) return;
     if (!drag) { root.classList.toggle("globe-hover", onGlobe(e)); return; }
     if (e.pointerId !== drag.id) return;
+    if (e.pointerType === "mouse" && !(e.buttons & 1)) { release(e); return; } // the release was lost
     var per = 1 / (GR * scale * RAD);
     lon0 = drag.lon - (e.clientX - drag.x) * per;
     lat0 = Math.max(-80, Math.min(80, drag.lat + (e.clientY - drag.y) * per));
@@ -173,6 +183,7 @@
   function release(e) { if (drag && e.pointerId === drag.id) { drag = null; root.classList.remove("globe-drag"); } }
   document.addEventListener("pointerup", release);
   document.addEventListener("pointercancel", release);
+  window.addEventListener("blur", function () { drag = null; root.classList.remove("globe-drag"); });
   // Double click: back to the first view.
   document.addEventListener("dblclick", function (e) {
     if (!onGlobe(e)) return;
@@ -181,6 +192,11 @@
     kick();
   });
   window.addEventListener("resize", function () { if (on) { layout(); kick(); } });
-  if (window.MutationObserver) new MutationObserver(function () { update(); if (on) kick(); }).observe(root, { attributes: true, attributeFilter: ["class", "data-theme", "lang"] });
+  if (window.MutationObserver) new MutationObserver(function () {
+    // Only what is painted counts: the other classes of the page change all the time.
+    var key = wanted() + "|" + root.getAttribute("data-theme") + "|" + root.lang;
+    if (key === seen) return;
+    seen = key; update(); if (on) kick();
+  }).observe(root, { attributes: true, attributeFilter: ["class", "data-theme", "lang"] });
   update();
 })();

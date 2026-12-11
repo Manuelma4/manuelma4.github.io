@@ -238,7 +238,7 @@
     }
     fx.forEach(function (f) {
       var p = (now - f.t0) / f.dur;
-      if (p < 0) return;
+      if (p < 0) { if (f.kind === "ring" || f.kind === "plus") return; p = 0; } // only these start late
       p = Math.min(1, p);
       if (f.kind === "join") bubble(f.x + (f.tx - f.x) * p, f.y + (f.ty - f.y) * p, f.n, 1 - 0.4 * p, 1 - 0.5 * p);
       else if (f.kind === "fall") bubble(f.x + f.vx * p, f.y - 26 * p + 300 * p * p, f.n, 1 - 0.15 * p, 1 - p * p);

@@ -69,7 +69,7 @@
   var navbar = $("navbar");
   document.addEventListener("mousemove", function (e) {
     if (!root.classList.contains("bar-hidden")) return;
-    if (e.clientY <= 3) root.classList.add("bar-peek");
+    if (e.clientY <= 3) { if (!root.classList.contains("bar-peek")) root.classList.add("bar-peek"); }
     else if (e.clientY > 76 && root.classList.contains("bar-peek") && !(navbar && navbar.querySelector(":focus-visible"))) root.classList.remove("bar-peek");
   });
   on("barShow", function () { setBar(false); var h = $("barHide"); if (h) h.focus({ preventScroll: true }); });
@@ -159,18 +159,19 @@
   if (termBar) {
     termBar.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || !wide.matches || root.classList.contains("desk-max") || (e.target.closest && e.target.closest("button"))) return;
-      tdrag = { x: e.clientX, start: termX(), moved: false };
+      tdrag = { x: e.clientX, y: e.clientY, start: termX(), moved: false };
       termBar.setPointerCapture(e.pointerId); termBar.classList.add("is-dragging"); e.preventDefault();
     });
     termBar.addEventListener("pointermove", function (e) {
       if (!tdrag) return;
       if (Math.abs(e.clientX - tdrag.x) > 3) tdrag.moved = true;
       setTermX(tdrag.start + e.clientX - tdrag.x);
-      showSnap(e.clientY <= barH() + 6 ? "top" : null);
+      // The bar sticks under the top edge once the page is scrolled: only a drag that came from below counts.
+      showSnap(tdrag.moved && tdrag.y > barH() + 6 && e.clientY <= barH() + 6 ? "top" : null);
     });
     var tdrop = function (e) {
       if (!tdrag) return;
-      var top = e.type === "pointerup" && e.clientY <= barH() + 6;
+      var top = e.type === "pointerup" && tdrag.moved && tdrag.y > barH() + 6 && e.clientY <= barH() + 6;
       tdrag = null; termBar.classList.remove("is-dragging"); showSnap(null); refresh();
       if (top) { var mx = $("termMax"); if (mx) mx.click(); }
     };
@@ -196,7 +197,7 @@
     snapHint.classList.add("is-on");
   }
   corners.forEach(function (c) { bindEdge(c.node); });
-  window.addEventListener("resize", function () { if (termX() && wide.matches && term.offsetParent) setTermX(termX()); else placeEdges(); });
+  window.addEventListener("resize", function () { if (termX() && wide.matches && term.offsetParent && !root.classList.contains("desk-max")) setTermX(termX()); else placeEdges(); });
   window.addEventListener("scroll", placeEdges, { passive: true });
   placeEdges();
 
@@ -286,7 +287,7 @@
     bar.addEventListener("pointerdown", function (e) {
       if (e.button !== 0 || phone.matches || (e.target.closest && e.target.closest("button"))) return;
       // A maximised window is pulled out of it by dragging its bar, like a real one.
-      drag = win.classList.contains("is-max") ? { max: true, x: e.clientX, y: e.clientY } : { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
+      drag = win.classList.contains("is-max") ? { max: true, x: e.clientX, y: e.clientY } : { x: e.clientX, y: e.clientY, dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
       bar.setPointerCapture(e.pointerId);
       bar.classList.add("is-dragging");
     });
@@ -299,7 +300,8 @@
         drag = { dx: Math.round(win.offsetWidth * ratio), dy: 18 };
       }
       if (before && !drag.moved) { // leaving a half: back to the size it had
-        var part = (e.clientX - win.offsetLeft) / win.offsetWidth;
+        if (drag.x !== undefined && Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return; // a click is not a drag
+        var part = Math.max(0, Math.min(1, (e.clientX - win.offsetLeft) / win.offsetWidth));
         win.style.width = before.w; win.style.height = before.h;
         if (before.h) win.style.setProperty("--win-h", before.h); else win.style.removeProperty("--win-h");
         win.classList.toggle("has-h", !!before.h);
@@ -342,6 +344,7 @@
       edge.addEventListener("pointerdown", function (e) {
         if (e.button !== 0 || phone.matches) return;
         from = { x: e.clientX, y: e.clientY, w: win.offsetWidth, h: win.offsetHeight, left: win.offsetLeft, top: win.offsetTop };
+        before = null; // resized by hand: this is its size now
         edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
       });
       edge.addEventListener("pointermove", function (e) {

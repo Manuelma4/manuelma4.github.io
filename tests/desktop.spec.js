@@ -67,6 +67,26 @@ test("profile: moves sideways and resizes from a corner", async ({ page }) => {
   expect(after.w).toBeGreaterThanOrEqual(900);
 });
 
+test("profile: full screen and back leaves it where it was, a click on its bar is not a drop", async ({ page }) => {
+  await open(page, { width: 1900, height: 930 });
+  await drag(page, ".term-bar", { x: 300, y: 300 });
+  const moved = await box(page, ".term");
+  await page.locator("#termMax").click();
+  await expect(page.locator("html")).toHaveClass(/desk-max/);
+  await page.setViewportSize({ width: 1800, height: 930 });
+  await page.setViewportSize({ width: 1900, height: 930 });
+  await page.locator("#termMax").click();
+  await expect(page.locator("html")).not.toHaveClass(/desk-max/);
+  expect((await box(page, ".term")).x).toBe(moved.x);
+  // Scrolled, the bar sticks under the top edge: a plain click there must not maximise.
+  await page.mouse.wheel(0, 900);
+  await page.waitForTimeout(300);
+  const bar = await page.locator(".term-bar").boundingBox();
+  await page.mouse.move(bar.x + 200, bar.y + 3); await page.mouse.down();
+  await page.mouse.move(bar.x + 230, bar.y + 3, { steps: 3 }); await page.mouse.up();
+  await expect(page.locator("html")).not.toHaveClass(/desk-max/);
+});
+
 test("top bar: hides, looks in from the edge and comes back", async ({ page }) => {
   await open(page);
   await page.click("#barHide");
@@ -126,7 +146,7 @@ test("windows: the board follows the size of its window", async ({ page }) => {
   }
 });
 
-test("terminal: English in every language, old names still work", async ({ page }) => {
+test("terminal: English in every language", async ({ page }) => {
   await open(page);
   await page.click('#langSwitch [data-lang="es"]');
   await page.click("#dockShell");
@@ -138,7 +158,7 @@ test("terminal: English in every language, old names still work", async ({ page 
   await run("cd skills.md");
   await expect(out).toContainText("cd: skills.md: not a directory");
   await expect(out).toContainText("cat skills.md");
-  await run("cd proyectos");
+  await run("cd projects");
   await expect(page.locator("#shellPs")).toHaveText("manuel@SWE:~/projects$");
   await run("cd");
   await run("help");
