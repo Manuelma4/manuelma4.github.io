@@ -1061,8 +1061,8 @@ section[id] { scroll-margin-top: 72px; }
   :root[data-theme="dark"][lang="es"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-es.svg"); }
   :root[lang="fr"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-light-fr.svg"); }
   :root[data-theme="dark"][lang="fr"].desk-on.wp-2 .wallpaper { background-image: url("../img/wallpaper-sky-dark-fr.svg"); }
-  .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg"); }
-  :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg"); }
+  .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg?v=2"); }
+  :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg?v=2"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
   /* The top bar can be put away like a taskbar: a tab at the top edge brings it back. */
   .desk-on .navbar { transition: transform var(--dur-base) ease, visibility 0s, box-shadow var(--dur-base) ease, background-color var(--dur-base) ease; }
