@@ -1,0 +1,12 @@
+{
+  "name": "manuelma4.github.io",
+  "private": true,
+  "description": "Personal site. Static, no build step: the only dependency is the test runner.",
+  "scripts": {
+    "serve": "node tools/serve.js",
+    "test": "playwright test"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.49.0"
+  }
+}

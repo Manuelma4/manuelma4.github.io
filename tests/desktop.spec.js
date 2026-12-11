@@ -1,0 +1,190 @@
+// The desktop of the site, checked the way a visitor uses it.
+const { test, expect } = require("@playwright/test");
+
+const WIDE = { width: 1440, height: 900 };
+const box = (page, sel) => page.locator(sel).evaluate((n) => { const r = n.getBoundingClientRect(); return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; });
+const wallpaper = (page) => page.locator(".wallpaper").evaluate((n) => getComputedStyle(n).backgroundImage.replace(/.*wallpaper-/, "").replace(/\.svg.*/, ""));
+const overflow = (page) => page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+async function open(page, size) {
+  const errors = [];
+  page.on("pageerror", (e) => errors.push(e.message));
+  await page.setViewportSize(size || WIDE);
+  await page.goto("/");
+  await expect(page.locator("html")).toHaveClass(/desk-on/);
+  return errors;
+}
+async function drag(page, sel, to, grabX) {
+  const r = await page.locator(sel).boundingBox();
+  const x = r.x + (grabX || 60), y = r.y + r.height / 2;
+  await page.mouse.move(x, y); await page.mouse.down();
+  await page.mouse.move((x + to.x) / 2, (y + to.y) / 2, { steps: 4 });
+  await page.mouse.move(to.x, to.y, { steps: 4 });
+  await page.mouse.up();
+}
+
+test("desktop: dock, wallpaper and no sideways scroll", async ({ page }) => {
+  const errors = await open(page);
+  await expect(page.locator(".dock")).toBeVisible();
+  expect(await wallpaper(page)).toMatch(/^circuit-/);
+  expect(await overflow(page)).toBeLessThanOrEqual(0);
+  expect(errors).toEqual([]);
+});
+
+test("wallpapers go round and follow the language", async ({ page }) => {
+  await open(page);
+  const seen = [await wallpaper(page)];
+  for (let i = 0; i < 3; i++) { await page.click("#dockWallpaper"); seen.push(await wallpaper(page)); }
+  expect(seen.map((s) => s.split("-")[0])).toEqual(["circuit", "azufral", "sky", "circuit"]);
+  await page.click("#dockWallpaper");
+  for (const lang of ["es", "en", "fr"]) {
+    await page.click(`#langSwitch [data-lang="${lang}"]`);
+    await expect.poll(() => wallpaper(page)).toMatch(new RegExp("^azufral-(light|dark)-" + lang + "$"));
+  }
+  await page.reload();
+  expect(await wallpaper(page)).toMatch(/^azufral-/);
+});
+
+test("profile: minimised from full screen, the desktop comes back", async ({ page }) => {
+  await open(page);
+  await page.click("#termMax");
+  await expect(page.locator(".dock")).toBeHidden();
+  await page.click("#termMin");
+  await expect(page.locator(".dock")).toBeVisible();
+  await page.click("#dockProfile");
+  await expect(page.locator(".term")).toBeVisible();
+});
+
+test("profile: moves sideways and resizes from a corner", async ({ page }) => {
+  await open(page, { width: 1900, height: 930 });
+  const start = await box(page, ".term");
+  await drag(page, ".term-bar", { x: 300, y: 100 });
+  expect((await box(page, ".term")).x).toBeLessThan(start.x);
+  const c = await page.locator(".term-corner-br").boundingBox();
+  await page.mouse.move(c.x + 11, c.y + 11); await page.mouse.down();
+  await page.mouse.move(c.x - 200, c.y, { steps: 4 }); await page.mouse.up();
+  const after = await box(page, ".term");
+  expect(after.w).toBeLessThan(start.w);
+  expect(after.w).toBeGreaterThanOrEqual(900);
+});
+
+test("top bar: hides, looks in from the edge and comes back", async ({ page }) => {
+  await open(page);
+  await page.click("#barHide");
+  await expect(page.locator("#navbar")).toBeHidden();
+  await expect(page.locator("#barShow")).toBeVisible();
+  await page.mouse.move(600, 1);
+  await expect(page.locator("#navbar")).toBeVisible();
+  await page.mouse.move(600, 400);
+  await expect(page.locator("#navbar")).toBeHidden();
+  await page.reload();
+  await expect(page.locator("#navbar")).toBeHidden();
+  await page.click("#barShow");
+  await expect(page.locator("#navbar")).toBeVisible();
+});
+
+test("windows: drag, snap to a half, pull out, maximise at the top", async ({ page }) => {
+  const errors = await open(page);
+  await page.click("#dockBs");
+  const first = await box(page, "#bsWin");
+  await drag(page, "#bsWin .win-bar", { x: 700, y: 300 });
+  const moved = await box(page, "#bsWin");
+  expect(moved.x).not.toBe(first.x);
+  expect(moved.w).toBe(first.w);
+  await drag(page, "#bsWin .win-bar", { x: 108, y: 400 }, 12);
+  const half = await box(page, "#bsWin");
+  expect(half.x).toBeLessThan(130);
+  expect(half.w).toBeGreaterThan(600);
+  const board = await box(page, "#bsBoard");
+  expect(board.y + board.h).toBeLessThanOrEqual(half.y + half.h);
+  await drag(page, "#bsWin .win-bar", { x: 800, y: 300 }, 200);
+  expect((await box(page, "#bsWin")).w).toBe(first.w);
+  await drag(page, "#bsWin .win-bar", { x: 700, y: 58 });
+  await expect(page.locator("#bsWin")).toHaveClass(/is-max/);
+  await drag(page, "#bsWin .win-bar", { x: 700, y: 300 }, 500);
+  await expect(page.locator("#bsWin")).not.toHaveClass(/is-max/);
+  await page.click("#bsWin .win-close");
+  await expect(page.locator("#bsWin")).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
+test("windows: the board follows the size of its window", async ({ page }) => {
+  await open(page, { width: 1600, height: 900 });
+  for (const [dock, win, board] of [["#dockBs", "#bsWin", "#bsBoard"], ["#dockGame", "#gameWin", "#gameGrid"]]) {
+    await page.click(dock);
+    await drag(page, win + " .win-bar", { x: 320, y: 100 });
+    for (const [w, h] of [[300, 320], [700, 380], [620, 760]]) {
+      const r = await box(page, win), c = await page.locator(win + " .win-corner-br").boundingBox();
+      await page.mouse.move(c.x + c.width / 2, c.y + c.height / 2); await page.mouse.down();
+      await page.mouse.move(r.x + w, r.y + h, { steps: 5 }); await page.mouse.up();
+      const scroll = await page.locator(win + " .win-body").evaluate((n) => [n.scrollHeight - n.clientHeight, n.scrollWidth - n.clientWidth]);
+      expect(scroll, `${win} at ${w}x${h}`).toEqual([0, 0]);
+      const b = await box(page, board), now = await box(page, win);
+      expect(b.x).toBeGreaterThanOrEqual(now.x);
+      expect(b.x + b.w).toBeLessThanOrEqual(now.x + now.w);
+    }
+    await page.click(win + " .win-close");
+  }
+});
+
+test("terminal: English in every language, old names still work", async ({ page }) => {
+  await open(page);
+  await page.click('#langSwitch [data-lang="es"]');
+  await page.click("#dockShell");
+  const run = async (cmd) => { await page.fill("#shellInput", cmd); await page.press("#shellInput", "Enter"); };
+  const out = page.locator("#shellOut");
+  await run("ls");
+  await expect(out).toContainText("skills.md");
+  await expect(out).not.toContainText("habilidades.md");
+  await run("cd skills.md");
+  await expect(out).toContainText("cd: skills.md: not a directory");
+  await expect(out).toContainText("cat skills.md");
+  await run("cd proyectos");
+  await expect(page.locator("#shellPs")).toHaveText("manuel@SWE:~/projects$");
+  await run("cd");
+  await run("help");
+  await expect(out).toContainText("./bs48.sh");
+  await run("./bs48.sh");
+  await expect(page.locator("#bsWin")).toBeVisible();
+});
+
+test("bs48: a shot from the keyboard plays without errors", async ({ page }) => {
+  const errors = await open(page);
+  await page.click("#dockBs");
+  await page.locator("#bsBoard").focus();
+  await page.keyboard.press("ArrowLeft");
+  await page.keyboard.press("Space");
+  await page.waitForTimeout(1200);
+  await expect(page.locator("#bsScore")).toHaveText(/^\d+$/);
+  expect(await page.evaluate(() => window.scrollY)).toBe(0);
+  expect(errors).toEqual([]);
+});
+
+test.describe("phone", () => {
+  test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
+  test("windows are sheets, the dock stays at the bottom", async ({ page }) => {
+    const errors = [];
+    page.on("pageerror", (e) => errors.push(e.message));
+    await page.goto("/");
+    await expect(page.locator("html")).toHaveClass(/desk-on/);
+    const dock = await box(page, ".dock");
+    expect(dock.y).toBeGreaterThan(700);
+    await expect(page.locator("#barHide")).toBeHidden();
+    await page.tap("#dockBs");
+    const sheet = await box(page, "#bsWin");
+    expect(sheet.x).toBe(0);
+    expect(sheet.w).toBe(390);
+    const board = await box(page, "#bsBoard");
+    expect(board.x + board.w).toBeLessThanOrEqual(390);
+    expect(await overflow(page)).toBeLessThanOrEqual(0);
+    expect(errors).toEqual([]);
+  });
+});
+
+test("without desktop.js the page is still a readable CV", async ({ page }) => {
+  await page.route("**/desktop.js*", (r) => r.abort());
+  await page.setViewportSize(WIDE);
+  await page.goto("/");
+  await expect(page.locator("html")).not.toHaveClass(/desk-on/);
+  await expect(page.locator("main h1").first()).toBeVisible();
+  await expect(page.locator(".dock")).toBeHidden();
+});
