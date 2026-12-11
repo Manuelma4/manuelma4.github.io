@@ -378,6 +378,53 @@
     return { open: open, close: close };
   };
 
+  /* Right click on the bare desktop: the desktop's own menu, built from the icons so it
+     speaks the page language. Anywhere else the browser's menu stays. */
+  var menu = document.createElement("div");
+  menu.className = "desk-menu"; menu.setAttribute("role", "menu"); menu.hidden = true; document.body.appendChild(menu);
+  function bare(t) { return t === document.body || t === root || !!(t && t.classList && t.classList.contains("desk-idle")); }
+  function closeMenu() { if (!menu.hidden) { menu.hidden = true; menu.textContent = ""; } }
+  function menuItem(text, icon, act) {
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "desk-menu-item"; b.setAttribute("role", "menuitem");
+    var slot = document.createElement("span"); slot.className = "desk-menu-icon"; slot.setAttribute("aria-hidden", "true");
+    if (icon) slot.appendChild(icon.cloneNode(true));
+    var label = document.createElement("span"); label.textContent = text;
+    b.appendChild(slot); b.appendChild(label);
+    b.addEventListener("click", function () { closeMenu(); act(); });
+    menu.appendChild(b);
+  }
+  function openMenu(x, y) {
+    menu.textContent = "";
+    Array.prototype.forEach.call(document.querySelectorAll(".dock .dock-item"), function (item) {
+      var tip = item.querySelector(".dock-tip");
+      if (item.classList.contains("dock-end")) menu.appendChild(document.createElement("hr"));
+      menuItem(tip ? tip.textContent : item.id, item.querySelector("svg"), function () { item.click(); });
+    });
+    var hidden = root.classList.contains("bar-hidden"), bar = $(hidden ? "barShow" : "barHide"), theme = $("themeToggle");
+    if (bar) menuItem(bar.getAttribute("aria-label"), $("barHide").querySelector("svg"), function () { setBar(!hidden); });
+    if (theme) menuItem(theme.getAttribute("aria-label"), theme.querySelector("svg"), function () { theme.click(); });
+    menu.hidden = false;
+    menu.style.left = Math.max(8, Math.min(x, window.innerWidth - menu.offsetWidth - 8)) + "px";
+    menu.style.top = Math.max(8, Math.min(y, window.innerHeight - menu.offsetHeight - 8)) + "px";
+    var first = menu.querySelector("button"); if (first) first.focus({ preventScroll: true });
+  }
+  document.addEventListener("contextmenu", function (e) {
+    if (phone.matches || !bare(e.target)) { closeMenu(); return; }
+    e.preventDefault(); openMenu(e.clientX, e.clientY);
+  });
+  document.addEventListener("pointerdown", function (e) { if (!menu.hidden && !menu.contains(e.target)) closeMenu(); });
+  window.addEventListener("resize", closeMenu);
+  window.addEventListener("scroll", closeMenu, { passive: true });
+  window.addEventListener("blur", closeMenu);
+  menu.addEventListener("keydown", function (e) {
+    var items = Array.prototype.slice.call(menu.querySelectorAll("button")), at = items.indexOf(document.activeElement);
+    if (e.key === "Escape") { e.preventDefault(); closeMenu(); }
+    else if (e.key === "ArrowDown") { e.preventDefault(); items[(at + 1) % items.length].focus(); }
+    else if (e.key === "ArrowUp") { e.preventDefault(); items[(at - 1 + items.length) % items.length].focus(); }
+    else if (e.key === "Tab") closeMenu();
+  });
+
   /* Idle screen clock: Paris time, date in the page language. */
   function tick() {
     var lang = root.lang || "en";

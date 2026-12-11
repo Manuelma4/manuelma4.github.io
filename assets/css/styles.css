@@ -1076,6 +1076,14 @@ section[id] { scroll-margin-top: 72px; }
   .desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-light.svg?v=2"); }
   :root[data-theme="dark"].desk-on.wp-3 .wallpaper { background-image: url("../img/wallpaper-circuit-dark.svg?v=2"); }
   .desk-on .navbar { background: color-mix(in srgb, var(--desk) 80%, transparent); }
+  .desk-menu { position: fixed; z-index: 120; min-width: 232px; padding: 6px; border: 1px solid var(--border-strong); border-radius: 12px; background: var(--surface); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .55), 0 2px 6px rgba(0, 0, 0, .12); font-family: var(--font-mono); font-size: 12.5px; }
+  .desk-menu[hidden] { display: none; }
+  .desk-menu-item { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 34px; padding: 4px 12px 4px 8px; border: 0; border-radius: 8px; background: none; color: var(--ink); font: inherit; text-align: left; cursor: pointer; }
+  .desk-menu-item:hover, .desk-menu-item:focus-visible { background: var(--surface-2); outline: 0; }
+  .desk-menu-item:focus-visible { box-shadow: inset 0 0 0 2px var(--primary); }
+  .desk-menu-icon { display: inline-flex; align-items: center; justify-content: center; flex: 0 0 22px; width: 22px; height: 22px; color: var(--muted); }
+  .desk-menu-icon svg { width: 20px; height: 20px; }
+  .desk-menu hr { height: 1px; margin: 5px 6px; border: 0; background: var(--border); }
   .desk-on .snap-hint.is-on { display: block; position: fixed; z-index: 69; border-radius: 14px; border: 2px solid var(--primary); background: color-mix(in srgb, var(--primary) 12%, transparent); pointer-events: none; }
   @media (min-width: 1200px) { .desk-on:not(.desk-max) .term-bar { cursor: grab; } .desk-on .term-bar.is-dragging { cursor: grabbing; } }
   /* The top bar can be put away like a taskbar: a tab at the top edge brings it back. */

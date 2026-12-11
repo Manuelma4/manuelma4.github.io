@@ -187,6 +187,46 @@ test("bs48: a shot from the keyboard plays without errors", async ({ page }) => 
   expect(errors).toEqual([]);
 });
 
+test("the Earth of the sky wallpaper turns by hand and rests when still", async ({ page }) => {
+  const errors = await open(page);
+  await page.click("#termMin");
+  await page.click("#dockWallpaper"); await page.click("#dockWallpaper");
+  await expect(page.locator("html")).toHaveClass(/globe-on/);
+  expect(await wallpaper(page)).toMatch(/^sky-.*-bg$/);
+  const globe = page.locator(".globe");
+  await expect(globe).toHaveAttribute("data-view", "-40,24");
+  await page.mouse.move(480, 640); await page.mouse.down();
+  await page.mouse.move(700, 600, { steps: 6 }); await page.mouse.up();
+  await expect(globe).not.toHaveAttribute("data-view", "-40,24");
+  await page.mouse.dblclick(480, 640);
+  await expect(globe).toHaveAttribute("data-view", "-40,24");
+  await page.waitForTimeout(700); // the turn back has to finish
+  const frames = await page.evaluate(() => new Promise((done) => { let n = 0; const real = CanvasRenderingContext2D.prototype.clearRect; CanvasRenderingContext2D.prototype.clearRect = function () { n++; return real.apply(this, arguments); }; setTimeout(() => { CanvasRenderingContext2D.prototype.clearRect = real; done(n); }, 500); }));
+  expect(frames).toBe(0);
+  await page.click("#dockWallpaper");
+  await expect(page.locator("html")).not.toHaveClass(/globe-on/);
+  expect(errors).toEqual([]);
+});
+
+test("right click on the desktop opens its own menu", async ({ page }) => {
+  const errors = await open(page, { width: 1900, height: 930 });
+  await page.mouse.click(220, 600, { button: "right" });
+  const menu = page.locator(".desk-menu");
+  await expect(menu).toBeVisible();
+  await expect(menu.locator("button")).toHaveCount(8);
+  await page.keyboard.press("Escape");
+  await expect(menu).toBeHidden();
+  await page.mouse.click(220, 600, { button: "right" });
+  await menu.getByText("bs48.sh").click();
+  await expect(page.locator("#bsWin")).toBeVisible();
+  await expect(menu).toBeHidden();
+  await page.click("#bsWin .win-close");
+  await page.mouse.click(220, 600, { button: "right" });
+  await menu.locator("button").nth(6).click();
+  await expect(page.locator("#navbar")).toBeHidden();
+  expect(errors).toEqual([]);
+});
+
 test.describe("phone", () => {
   test.use({ viewport: { width: 390, height: 844 }, hasTouch: true, isMobile: true });
   test("windows are sheets, the dock stays at the bottom", async ({ page }) => {
