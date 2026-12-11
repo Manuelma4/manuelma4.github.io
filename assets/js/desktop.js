@@ -124,25 +124,74 @@
   }
   function bindEdge(edge) {
     if (!edge) return;
-    var active = false;
+    var active = false, centre = 0;
     edge.addEventListener("pointerdown", function (e) {
       if (e.button !== 0) return;
+      var r = term.getBoundingClientRect(); centre = r.left + r.width / 2;
       active = true; edge.setPointerCapture(e.pointerId); edge.classList.add("is-dragging"); e.preventDefault();
     });
     edge.addEventListener("pointermove", function (e) {
       if (!active) return;
-      var centre = 104 + (document.documentElement.clientWidth - 104) / 2;
       var width = Math.max(900, Math.round(Math.abs(e.clientX - centre) * 2));
       root.style.setProperty("--term-w", width + "px");
-      placeEdges();
+      setTermX(termX());
     });
     var end = function () { if (!active) return; active = false; edge.classList.remove("is-dragging"); refresh(); };
     edge.addEventListener("pointerup", end);
     edge.addEventListener("pointercancel", end);
-    edge.addEventListener("dblclick", function () { root.style.removeProperty("--term-w"); refresh(); });
+    edge.addEventListener("dblclick", function () { root.style.removeProperty("--term-w"); root.style.removeProperty("--term-x"); refresh(); });
+  }
+  /* The profile window moves sideways by its title bar (it is the page itself, so it has
+     no height to move in); dropped at the top edge it is maximised, like the others. */
+  function termX() { return parseFloat(root.style.getPropertyValue("--term-x")) || 0; }
+  function setTermX(x) {
+    var r = term.getBoundingClientRect(), base = r.left - termX();
+    var min = 112 - base, max = Math.max(min, window.innerWidth - 8 - r.width - base);
+    root.style.setProperty("--term-x", Math.round(Math.max(min, Math.min(max, x))) + "px");
+    placeEdges();
+  }
+  var termBar = term.querySelector(".term-bar"), tdrag = null;
+  if (termBar) {
+    termBar.addEventListener("pointerdown", function (e) {
+      if (e.button !== 0 || !wide.matches || root.classList.contains("desk-max") || (e.target.closest && e.target.closest("button"))) return;
+      tdrag = { x: e.clientX, start: termX(), moved: false };
+      termBar.setPointerCapture(e.pointerId); termBar.classList.add("is-dragging"); e.preventDefault();
+    });
+    termBar.addEventListener("pointermove", function (e) {
+      if (!tdrag) return;
+      if (Math.abs(e.clientX - tdrag.x) > 3) tdrag.moved = true;
+      setTermX(tdrag.start + e.clientX - tdrag.x);
+      showSnap(e.clientY <= barH() + 6 ? "top" : null);
+    });
+    var tdrop = function (e) {
+      if (!tdrag) return;
+      var top = e.type === "pointerup" && e.clientY <= barH() + 6;
+      tdrag = null; termBar.classList.remove("is-dragging"); showSnap(null); refresh();
+      if (top) { var mx = $("termMax"); if (mx) mx.click(); }
+    };
+    termBar.addEventListener("pointerup", tdrop);
+    termBar.addEventListener("pointercancel", tdrop);
+    termBar.addEventListener("dblclick", function (e) { var mx = $("termMax"); if (mx && wide.matches && !(e.target.closest && e.target.closest("button"))) mx.click(); });
+  }
+  /* Snapping: a window dropped at the top edge fills the desktop, at a side edge it
+     takes that half. A faint frame shows where it will land. */
+  var snapHint = document.createElement("div");
+  snapHint.className = "snap-hint"; snapHint.setAttribute("aria-hidden", "true"); document.body.appendChild(snapHint);
+  function deskArea() { var l = wide.matches ? 104 : 0, t = barH(); return { l: l, t: t, w: window.innerWidth - l, h: window.innerHeight - t - (wide.matches ? 0 : 76) }; }
+  function snapRect(z) { var a = deskArea(); return z === "top" ? a : { l: z === "left" ? a.l : a.l + a.w / 2, t: a.t, w: a.w / 2, h: a.h }; }
+  function snapZone(e) {
+    if (e.type === "pointercancel") return null;
+    var a = deskArea();
+    return e.clientY <= a.t + 6 ? "top" : e.clientX <= a.l + 10 ? "left" : e.clientX >= window.innerWidth - 10 ? "right" : null;
+  }
+  function showSnap(z) {
+    if (!z) { snapHint.classList.remove("is-on"); return; }
+    var r = snapRect(z);
+    snapHint.style.left = (r.l + 6) + "px"; snapHint.style.top = (r.t + 6) + "px"; snapHint.style.width = (r.w - 12) + "px"; snapHint.style.height = (r.h - 12) + "px";
+    snapHint.classList.add("is-on");
   }
   corners.forEach(function (c) { bindEdge(c.node); });
-  window.addEventListener("resize", placeEdges);
+  window.addEventListener("resize", function () { if (termX() && wide.matches && term.offsetParent) setTermX(termX()); else placeEdges(); });
   window.addEventListener("scroll", placeEdges, { passive: true });
   placeEdges();
 
@@ -227,13 +276,46 @@
     window.addEventListener("resize", function () { if (!win.hidden && win.offsetWidth) { place(win.offsetLeft, win.offsetTop); queueFit(); } });
 
     bar.addEventListener("pointerdown", function (e) {
-      if (e.button !== 0 || phone.matches || win.classList.contains("is-max") || (e.target.closest && e.target.closest("button"))) return;
-      drag = { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
+      if (e.button !== 0 || phone.matches || (e.target.closest && e.target.closest("button"))) return;
+      // A maximised window is pulled out of it by dragging its bar, like a real one.
+      drag = win.classList.contains("is-max") ? { max: true, x: e.clientX, y: e.clientY } : { dx: e.clientX - win.offsetLeft, dy: e.clientY - win.offsetTop };
       bar.setPointerCapture(e.pointerId);
       bar.classList.add("is-dragging");
     });
-    bar.addEventListener("pointermove", function (e) { if (drag) place(e.clientX - drag.dx, e.clientY - drag.dy); });
-    var drop = function () { drag = null; bar.classList.remove("is-dragging"); };
+    bar.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      if (drag.max) {
+        if (Math.abs(e.clientX - drag.x) + Math.abs(e.clientY - drag.y) < 8) return;
+        var ratio = e.clientX / window.innerWidth;
+        maxBtn.click();
+        drag = { dx: Math.round(win.offsetWidth * ratio), dy: 18 };
+      }
+      if (before && !drag.moved) { // leaving a half: back to the size it had
+        var part = (e.clientX - win.offsetLeft) / win.offsetWidth;
+        win.style.width = before.w; win.style.height = before.h;
+        if (before.h) win.style.setProperty("--win-h", before.h); else win.style.removeProperty("--win-h");
+        win.classList.toggle("has-h", !!before.h);
+        before = null; fit();
+        drag.dx = Math.round(win.offsetWidth * part);
+      }
+      drag.moved = true;
+      place(e.clientX - drag.dx, e.clientY - drag.dy);
+      showSnap(snapZone(e));
+    });
+    var before = null;
+    function snapTo(z) {
+      if (z === "top") { if (maxBtn && !win.classList.contains("is-max")) maxBtn.click(); return; }
+      var r = snapRect(z);
+      if (!before) before = { w: win.style.width, h: win.classList.contains("has-h") ? win.style.height : "" };
+      win.style.left = (r.l + 8) + "px"; win.style.top = (r.t + 8) + "px"; win.style.width = (r.w - 16) + "px"; win.style.height = (r.h - 16) + "px";
+      win.style.setProperty("--win-h", (r.h - 16) + "px"); win.classList.add("has-h");
+      fit(); out_scroll();
+    }
+    var drop = function (e) {
+      var z = drag && drag.moved ? snapZone(e) : null;
+      drag = null; bar.classList.remove("is-dragging"); showSnap(null);
+      if (z) snapTo(z);
+    };
     bar.addEventListener("pointerup", drop);
     bar.addEventListener("pointercancel", drop);
 
@@ -279,7 +361,7 @@
       edge.addEventListener("pointercancel", end);
       // Double click on a handle: back to the window's own size.
       edge.addEventListener("dblclick", function () {
-        win.style.width = ""; win.style.height = ""; win.style.removeProperty("--win-h"); win.classList.remove("has-h");
+        win.style.width = ""; win.style.height = ""; win.style.removeProperty("--win-h"); win.classList.remove("has-h"); before = null;
         fit();
         place(win.offsetLeft, win.offsetTop);
       });
