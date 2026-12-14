@@ -110,7 +110,7 @@
 
 <link rel="preload" href="assets/vendor/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/vendor/fonts/jetbrains-mono-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/css/styles.css?v=67">
+<link rel="stylesheet" href="assets/css/styles.css?v=68">
 </head>
 <body>
 <a class="skip-link" href="#main" data-i18n="skip_link">Skip to content</a>
@@ -233,16 +233,42 @@
     <span class="win-btns"><button type="button" class="tb game-sound" id="bsSound" aria-pressed="false" data-i18n-aria="bs_sound" aria-label="Sound"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 9.5v5h3.5L12 18V6L7.5 9.5z"/><path class="game-sound-on" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11"/><path class="game-sound-off" d="M16 9.5l5 5M21 9.5l-5 5"/></svg></button><button type="button" class="tb win-min" data-i18n-aria="desk_min" aria-label="Minimize"><i class="tb-min"></i></button><button type="button" class="tb win-max" data-i18n-aria="desk_max" aria-label="Maximize" aria-pressed="false"><i class="tb-max"></i></button><button type="button" class="tb win-close" data-i18n-aria="desk_close" aria-label="Close"><i class="tb-close"></i></button></span>
   </div>
   <div class="win-body">
-    <p class="game-help" data-i18n="bs_help">Aim and shoot: two equal bubbles that touch merge into double; three or more, into four times. Reach 2048.</p>
-    <canvas class="bs-board" id="bsBoard" width="340" height="404" tabindex="0" role="application" data-i18n-aria="bs_board" aria-label="bs48.sh board"></canvas>
-    <div class="game-hud">
-      <span><b id="bsScore">0</b> <span data-i18n="game_score">points</span></span>
-      <span><b id="bsBest">0</b> <span data-i18n="game_best">best</span></span>
-      <button type="button" class="btn btn-ghost game-new" id="bsNew" data-i18n="game_new">New board</button>
+    <div class="bs-stats">
+      <div><span data-i18n="game_score">points</span><b id="bsScore">0</b></div>
+      <div><span data-i18n="game_best">best</span><b id="bsBest">0</b></div>
+      <button type="button" class="btn btn-ghost" id="bsNew" data-i18n-aria="game_new" aria-label="New board">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11a9 9 0 1 1 2.5 7.5M3 4v7h7"/></svg>
+        <span data-i18n="game_new">New board</span>
+      </button>
     </div>
-    <p class="game-status" id="bsStatus" role="status" aria-live="polite"></p>
-    <details class="game-scores" id="bsScores"><summary data-i18n="bs_scores">Best games</summary><ol id="bsScoreList"></ol></details>
-    <p class="game-keys" data-i18n="bs_keys">Mouse or finger: aim and release · ← →: aim · Space: shoot · 5 shots without a merge lower the ceiling</p>
+    <fieldset id="bsDifficulty" aria-describedby="bsRules">
+      <legend class="visually-hidden" data-i18n="bs_difficulty">Difficulty</legend>
+      <label><input type="radio" name="bsLevel" value="easy"><span data-i18n="bs_easy">Easy</span></label>
+      <label><input type="radio" name="bsLevel" value="normal" checked><span data-i18n="bs_normal">Normal</span></label>
+      <label><input type="radio" name="bsLevel" value="hard"><span data-i18n="bs_hard">Hard</span></label>
+    </fieldset>
+    <div class="bs-notice">
+      <p id="bsStatus" role="status" aria-live="polite"></p>
+      <p id="bsRules">
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 3h16M12 7v14m-6-6 6 6 6-6"/></svg><span id="bsCeiling"></span></span>
+        <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6q0 7 8 11 8-4 8-11V5zM9 12l2 2 4-5"/></svg><span id="bsRescue"></span></span>
+      </p>
+    </div>
+    <canvas class="bs-board" id="bsBoard" width="340" height="404" tabindex="0" role="application" data-i18n-aria="bs_board" aria-label="bs48.sh board"></canvas>
+    <div class="bs-info">
+      <div class="bs-links">
+        <button type="button" aria-expanded="false" aria-controls="bsHelp">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3c-1 .4-1 1-1 2m0 3h.01"/></svg>
+          <span data-i18n="bs_how">How to play</span>
+        </button>
+        <button type="button" aria-expanded="false" aria-controls="bsScores">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v7a5 5 0 0 1-10 0zM7 5H3q0 7 4 7m10-7h4q0 7-4 7m-5 3v6m-4 0h8"/></svg>
+          <span data-i18n="bs_scores">Best games</span>
+        </button>
+      </div>
+      <div id="bsHelp" hidden><p data-i18n="bs_help"></p><p data-i18n="bs_keys"></p></div>
+      <div class="game-scores" id="bsScores" hidden><ol id="bsScoreList"></ol></div>
+    </div>
   </div>
   <span class="win-edge win-edge-l" data-edge="l" aria-hidden="true"></span><span class="win-edge win-edge-r" data-edge="r" aria-hidden="true"></span>
 </div>
@@ -563,12 +589,12 @@
   </div>
 </div>
 
-<script src="assets/js/content.js?v=55" defer></script>
+<script src="assets/js/content.js?v=57" defer></script>
 <script src="assets/vendor/gsap-3.15.1.min.js" defer></script>
 <script src="assets/js/app.js?v=34" defer></script>
 <script src="assets/js/desktop.js?v=23" defer></script>
 <script src="assets/js/shell.js?v=8" defer></script>
 <script src="assets/js/pipeline.js?v=3" defer></script>
-<script src="assets/js/bs48.js?v=4" defer></script>
+<script src="assets/js/bs48.js?v=6" defer></script>
 </body>
 </html>

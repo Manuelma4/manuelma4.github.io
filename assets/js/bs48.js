@@ -1,8 +1,8 @@
 /* bs48.sh: Bubble Shooter 2048 in its own desktop window (window handling: desktop.js).
    A browser version of the Processing game BS48: a cannon shoots numbered bubbles into
    a staggered board; bubbles of the same number that touch merge into a higher power of
-   two, chains included, and whatever is left hanging falls. Shots that merge nothing
-   bring the ceiling down one row. The shot is traced before it flies, so the guide on
+   two, chains included. Difficulty sets the rescue threshold, the number of misses
+   before the ceiling drops and the odds of drawing an exposed value. The guide on
    screen and the place where the bubble lands are always the same. */
 (function () {
   "use strict";
@@ -14,12 +14,25 @@
 
   var COLS = 8, R = 20, D = 40, RH = R * Math.sqrt(3), LIMIT = 9, ROWS = LIMIT + 1;
   var W = COLS * D + R, H = Math.round(R + LIMIT * RH + 72), CX = W / 2, CY = H - 30;
-  var STEP = 3, TOUCH = D * 0.86, SPEED = 1150, MISSES = 5, TOP = 11;
+  var STEP = 3, TOUCH = D * 0.86, SPEED = 1150, TOP = 11;
+  var levels = {
+    easy:   { misses: 7, rescue: 32,  assist: 0.85 },
+    normal: { misses: 5, rescue: 64,  assist: 0.70 },
+    hard:   { misses: 4, rescue: 128, assist: 0.55 }
+  };
+  var selector = $("bsDifficulty"), level = "normal";
+  try {
+    var savedLevel = localStorage.getItem("bs48Difficulty");
+    if (Object.prototype.hasOwnProperty.call(levels, savedLevel)) level = savedLevel;
+  } catch (e) { /* private mode */ }
+  var rules = levels[level];
+  function selectLevel() { selector.querySelector('input[value="' + level + '"]').checked = true; }
+  selectLevel();
   var MIN_A = 0.16, MAX_A = Math.PI - 0.16;
   var FILL = ["", "#e9e3d2", "#f3c969", "#f0935b", "#e2625d", "#c64f90", "#8b5fd1", "#4f7ce0", "#34a5c8", "#30b790", "#86c24c", "#f6f5f1"];
   var INK = ["", "#1c282c", "#1c282c", "#1c282c", "#fff", "#fff", "#fff", "#fff", "#10262e", "#0f2a22", "#182a0c", "#1c282c"];
 
-  var grid = [], shift = 0, score = 0, best = 0, misses = 0, over = false, reached = false, started = false;
+  var grid = [], shift = 0, score = 0, misses = 0, over = false, reached = false, started = false;
   var cur = 1, next = 1, aim = Math.PI / 2, ball = null, busy = false, fx = [], pops = {}, raf = 0, prev = 0, guide = null, last = null;
   var colors = { bg: "#11181c", line: "#33424a", ink: "#e6ecee", muted: "#7f8f96", primary: "#5cc4b8" };
   var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -29,7 +42,10 @@
     var ui = window.SITE && window.SITE.ui, lang = document.documentElement.lang;
     return (ui && ((ui[lang] && ui[lang][key]) || (ui.en && ui.en[key]))) || key;
   }
-  try { best = +localStorage.getItem("bs48Best") || 0; } catch (e) { /* private mode */ }
+  function showRules() {
+    $("bsCeiling").textContent = tr("bs_ceiling").replace("{misses}", rules.misses);
+    $("bsRescue").textContent = tr("bs_rescue").replace("{rescue}", rules.rescue);
+  }
 
   /* ---- Sound: off until asked for. A few short tones made on the spot, no audio files;
      the audio context is only created by the first sound, which follows a click or a key. */
@@ -55,27 +71,37 @@
   }
   window.bsSound = setSound;
 
-  /* ---- Best games: the five highest scores, with their date, kept in this browser. */
-  var scores = [], peak = 0, logged = false;
-  try {
-    var kept = JSON.parse(localStorage.getItem("bs48Scores"));
-    if (Array.isArray(kept)) scores = kept.filter(function (s) { return s && isFinite(s.s) && s.s > 0; }).slice(0, 5);
-  } catch (e) { /* private mode, or not JSON */ }
-  if (!scores.length && best > 0) scores = [{ s: best, d: "", t: 0 }]; // the record from before the table
+  /* ---- Separate records per level. Normal keeps the original browser keys. */
+  var records = {}, peak = 0, logged = false;
+  function recordKey(key) { return level === "normal" ? key : key + "." + level; }
+  function loadRecords() {
+    if (records[level]) return records[level];
+    var entry = { best: 0, scores: [] };
+    try {
+      entry.best = +localStorage.getItem(recordKey("bs48Best")) || 0;
+      var kept = JSON.parse(localStorage.getItem(recordKey("bs48Scores")));
+      if (Array.isArray(kept)) entry.scores = kept.filter(function (s) { return s && isFinite(s.s) && s.s > 0; }).slice(0, 5);
+    } catch (e) { /* private mode, or not JSON */ }
+    if (!entry.scores.length && entry.best > 0) entry.scores.push({ s: entry.best, d: "", t: 0 });
+    records[level] = entry;
+    return entry;
+  }
+  var record = loadRecords();
   function logGame() {
     if (logged || score <= 0) return;
     logged = true;
     var d = new Date(), iso = d.getFullYear() + "-" + ("0" + (d.getMonth() + 1)).slice(-2) + "-" + ("0" + d.getDate()).slice(-2);
-    scores.push({ s: score, d: iso, t: peak ? Math.pow(2, peak) : 0 });
-    scores.sort(function (a, b) { return b.s - a.s; }); scores = scores.slice(0, 5);
-    try { localStorage.setItem("bs48Scores", JSON.stringify(scores)); } catch (e) { /* private mode */ }
+    record.scores.push({ s: score, d: iso, t: peak ? Math.pow(2, peak) : 0 });
+    record.scores.sort(function (a, b) { return b.s - a.s; });
+    record.scores = record.scores.slice(0, 5);
+    try { localStorage.setItem(recordKey("bs48Scores"), JSON.stringify(record.scores)); } catch (e) { /* private mode */ }
     showScores();
   }
   function showScores() {
     var list = $("bsScoreList"); if (!list) return;
     list.textContent = "";
-    if (!scores.length) { var none = document.createElement("li"); none.className = "is-none"; none.textContent = tr("bs_noscores"); list.appendChild(none); return; }
-    scores.forEach(function (s) {
+    if (!record.scores.length) { var none = document.createElement("li"); none.className = "is-none"; none.textContent = tr("bs_noscores"); list.appendChild(none); return; }
+    record.scores.forEach(function (s) {
       var li = document.createElement("li"), b = document.createElement("b"), when = "";
       b.textContent = s.s;
       if (/^\d{4}-\d{2}-\d{2}$/.test(s.d || "")) {
@@ -133,13 +159,21 @@
   }
 
   /* ---- Rules */
-  function top() { var m = 0; for (var i = 0; i < grid.length; i++) if (grid[i] > m) m = grid[i]; return m; }
-  // The numbers in play grow with the board: up to three steps under its highest bubble.
-  function pool() { var cap = Math.max(3, Math.min(TOP - 3, top() - 3)), p = []; for (var n = 1; n <= cap; n++) p.push(n); return p; }
+  // Keep the supply within four levels of play. A peak of 256 unlocks 8 through 64.
+  function pool() {
+    var cap = Math.max(3, Math.min(TOP - 2, peak - 2)), p = [];
+    for (var n = Math.max(1, cap - 3); n <= cap; n++) p.push(n);
+    return p;
+  }
   function pick() {
     var p = pool(), cap = p[p.length - 1], seen = [];
-    for (var i = 0; i < grid.length; i++) if (grid[i] && grid[i] <= cap && seen.indexOf(grid[i]) < 0) seen.push(grid[i]);
-    var from = seen.length ? seen : p;
+    // Older, smaller values remain playable while exposed on the lower edge.
+    for (var c = 0; c < COLS; c++) {
+      var i = (ROWS - 1) * COLS + c;
+      while (i >= 0 && !grid[i]) i -= COLS;
+      if (i >= 0 && grid[i] <= cap && seen.indexOf(grid[i]) < 0) seen.push(grid[i]);
+    }
+    var from = seen.length && Math.random() < rules.assist ? seen : p;
     return from[Math.floor(Math.random() * from.length)];
   }
   function addRow() {
@@ -149,16 +183,41 @@
     for (i = 0; i < COLS; i++) grid[i] = p[Math.floor(Math.random() * p.length)];
     var moved = {}; Object.keys(pops).forEach(function (k) { moved[+k + COLS] = pops[k]; }); pops = moved;
   }
-  function cluster(i) {
-    var n = grid[i], seen = [i], todo = [i];
-    while (todo.length) neigh(todo.pop()).forEach(function (m) { if (grid[m] === n && seen.indexOf(m) < 0) { seen.push(m); todo.push(m); } });
+  // Breadth first from the impact, even for a preview where i is still empty.
+  function cluster(i, n) {
+    var seen = [i];
+    for (var j = 0; j < seen.length; j++) neigh(seen[j]).forEach(function (m) {
+      if (grid[m] === n && seen.indexOf(m) < 0) seen.push(m);
+    });
+    // Only a power of two can become a single bubble. Leave the surplus in place.
+    seen.length = Math.pow(2, Math.floor(Math.log2(seen.length)));
     return seen;
+  }
+  function losesOnMiss(cell) {
+    if (cell >= LIMIT * COLS) return true;
+    return misses + 1 >= rules.misses && (cell >= (LIMIT - 1) * COLS || grid.slice((LIMIT - 1) * COLS).some(Boolean));
+  }
+  function supported() {
+    var held = [], todo = [];
+    for (var i = 0; i < COLS; i++) if (grid[i]) { held[i] = true; todo.push(i); }
+    while (todo.length) neigh(todo.pop()).forEach(function (m) {
+      if (grid[m] && !held[m]) { held[m] = true; todo.push(m); }
+    });
+    return held;
   }
   function later(fn, ms) { if (calm || !ms) fn(); else window.setTimeout(fn, ms); }
 
   var game = 0; // a new board cancels the merges still queued for the old one
-  function newGame() {
+  function newGame(nextLevel) {
     logGame(); // a board left half way still counts
+    if (nextLevel && nextLevel !== level) {
+      level = nextLevel;
+      rules = levels[level];
+      record = loadRecords();
+      try { localStorage.setItem("bs48Difficulty", level); } catch (e) { /* private mode */ }
+    }
+    selectLevel(); selector.disabled = false;
+    showRules(); showScores();
     game++; peak = 0; logged = false;
     grid = []; for (var i = 0; i < ROWS * COLS; i++) grid.push(0);
     shift = 0; score = 0; misses = 0; over = false; reached = false; started = true; ball = null; busy = false; fx = []; pops = {}; last = null;
@@ -168,34 +227,40 @@
   }
   function fire() {
     if (!started || over || busy || ball) return;
-    var t = trace(aim);
+    var t = guide || trace(aim);
     if (t.cell < 0) return;
     ball = { pts: t.pts, seg: 0, x: CX, y: CY, n: cur, cell: t.cell };
     last = { x: t.x, y: t.y, cell: t.cell, dist: t.dist, cx: px(t.cell), cy: py(t.cell) };
-    busy = true; guide = null;
+    busy = true; guide = null; selector.disabled = true;
     beep(300, 0.09, 520, "triangle", 0.05);
     if (calm) { ball = null; land(t.cell, cur); } else kick();
   }
   function land(i, n) {
-    grid[i] = n; pops[i] = performance.now();
+    grid[i] = n; if (!calm) pops[i] = performance.now();
     settle(i, false);
   }
-  // One step of the chain: the group of equal bubbles around `i` becomes one bubble, one
-  // or two powers of two higher when three or more join (2 + 2 = 4, 2 + 2 + 2 = 8), placed where it can go on merging (next to its new equal) or, failing
-  // that, as high as possible.
+  // Keep the result attached. Prefer a chain, then a spot that holds up a branch.
   function settle(i, merged) {
-    var n = grid[i], group = cluster(i);
+    var n = grid[i], group = cluster(i, n);
     if (group.length < 2) { finish(merged); return; }
-    var up = n + Math.min(2, group.length - 1), target = i, bestRank = -1;
+    var up = n + Math.log2(group.length);
+    group.forEach(function (k) { grid[k] = 0; delete pops[k]; });
+    var held = supported(), target = i, bestRank = -1;
     group.forEach(function (k) {
-      var rank = ROWS - ((k / COLS) | 0) + (k === i ? 0.5 : 0);
-      neigh(k).forEach(function (m) { if (grid[m] === up && group.indexOf(m) < 0) rank += 100; });
+      var around = neigh(k);
+      if (k >= LIMIT * COLS || (k >= COLS && !around.some(function (m) { return held[m]; }))) return;
+      var rank = ROWS - ((k / COLS) | 0);
+      around.forEach(function (m) {
+        if (grid[m] === up) rank += 100;
+        if (grid[m] && !held[m]) rank += 10;
+      });
       if (rank > bestRank) { bestRank = rank; target = k; }
     });
     var tx = px(target), ty = py(target), now = performance.now();
-    group.forEach(function (k) { if (k !== target) fx.push({ kind: "join", x: px(k), y: py(k), tx: tx, ty: ty, n: n, t0: now, dur: 120 }); grid[k] = 0; });
-    grid[target] = up; pops[target] = now + 110;
+    grid[target] = up;
     if (!calm) {
+      group.forEach(function (k) { fx.push({ kind: "join", x: px(k), y: py(k), tx: tx, ty: ty, n: n, t0: now, dur: 120 }); });
+      pops[target] = now + 110;
       fx.push({ kind: "ring", x: tx, y: ty, n: up, a: Math.random() * 6.28, t0: now + 100, dur: 430 });
       fx.push({ kind: "plus", x: tx, y: ty, v: Math.pow(2, up), t0: now + 60, dur: 760 });
     }
@@ -208,23 +273,37 @@
     later(function () { if (mine === game) settle(target, true); }, 170);
   }
   function finish(merged) {
-    // Whatever no longer hangs from the ceiling falls.
-    var held = [], todo = [], i, now = performance.now();
-    for (i = 0; i < COLS; i++) if (grid[i]) { held.push(i); todo.push(i); }
-    while (todo.length) neigh(todo.pop()).forEach(function (m) { if (grid[m] && held.indexOf(m) < 0) { held.push(m); todo.push(m); } });
-    var fell = false;
-    for (i = 0; i < grid.length; i++) if (grid[i] && held.indexOf(i) < 0) {
+    var held = supported(), i, now = performance.now(), fell = false;
+    // Work top down so a rescued bubble always has a free path to a support.
+    for (i = 0; i < grid.length; i++) if (grid[i] && !held[i]) {
+      if (Math.pow(2, grid[i]) >= rules.rescue) {
+        var to = i;
+        while (to >= COLS && !grid[to - COLS]) to -= COLS;
+        var saved = grid[i];
+        grid[i] = 0; grid[to] = saved;
+        if (!calm) {
+          fx.push({ kind: "rise", x: px(i), y: py(i), tx: px(to), ty: py(to), n: saved, t0: now, dur: 240 });
+          pops[to] = now + 240;
+        }
+        continue;
+      }
       fell = true;
-      fx.push({ kind: "fall", x: px(i), y: py(i), vx: (Math.random() - 0.5) * 36, n: grid[i], t0: now, dur: 560 });
+      if (!calm) fx.push({ kind: "fall", x: px(i), y: py(i), vx: (Math.random() - 0.5) * 36, n: grid[i], t0: now, dur: 560 });
       score += Math.pow(2, grid[i]); grid[i] = 0;
     }
     if (fell) beep(190, 0.22, 90, "sine", 0.07);
-    if (!merged && ++misses >= MISSES) { misses = 0; addRow(); }
-    if (!top()) { addRow(); addRow(); addRow(); }
-    for (i = LIMIT * COLS; i < ROWS * COLS; i++) if (grid[i]) over = true;
-    if (score > best) { best = score; try { localStorage.setItem("bs48Best", String(best)); } catch (e) { /* private mode */ } }
+    // Check before shifting: a shot already over the line must not scroll off the grid.
+    over = grid.slice(LIMIT * COLS).some(Boolean);
+    if (!over && !merged && ++misses >= rules.misses) {
+      misses = 0; addRow();
+      over = grid.slice(LIMIT * COLS).some(Boolean);
+    }
+    if (score > record.best) {
+      record.best = score;
+      try { localStorage.setItem(recordKey("bs48Best"), String(score)); } catch (e) { /* private mode */ }
+    }
     if (over) { beep(330, 0.5, 110, "triangle", 0.07); logGame(); }
-    cur = next; next = pick(); busy = false;
+    cur = next; next = pick(); busy = false; selector.disabled = false;
     hud(); retrace(); kick();
   }
 
@@ -265,12 +344,17 @@
     var k = cv.width / W, i, g;
     ctx.setTransform(k, 0, 0, k, 0, 0);
     ctx.fillStyle = colors.bg; ctx.fillRect(0, 0, W, H);
-    g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, "rgba(255,255,255,.05)"); g.addColorStop(1, "rgba(0,0,0,.06)");
+    g = ctx.createRadialGradient(CX, CY, 0, CX, CY, H); g.addColorStop(0, "rgba(44,162,152,.13)"); g.addColorStop(1, "rgba(44,162,152,0)");
     ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    ctx.fillStyle = colors.muted; ctx.globalAlpha = 0.19;
+    for (i = 0; i < LIMIT * COLS; i++) if (!grid[i]) {
+      ctx.beginPath(); ctx.arc(px(i), py(i), 1.4, 0, 6.2832); ctx.fill();
+    }
+    ctx.globalAlpha = 1;
     // The line the board must not cross: it warms up when the bubbles come near.
     var ly = R + (LIMIT - 0.5) * RH, near = false;
     for (i = (LIMIT - 2) * COLS; i < grid.length; i++) if (grid[i]) near = true;
-    g = ctx.createLinearGradient(0, ly, 0, H); g.addColorStop(0, "rgba(201,88,77," + (near ? 0.2 : 0.07) + ")"); g.addColorStop(1, "rgba(201,88,77," + (near ? 0.3 : 0.15) + ")");
+    g = ctx.createLinearGradient(0, ly, 0, H); g.addColorStop(0, "rgba(201,88,77," + (near ? 0.2 : 0.05) + ")"); g.addColorStop(1, "rgba(201,88,77,0)");
     ctx.fillStyle = g; ctx.fillRect(0, ly, W, H - ly);
     ctx.setLineDash([6, 5]); ctx.strokeStyle = near ? "#e0685c" : "#c9584d"; ctx.lineWidth = near ? 2 : 1.5; ctx.beginPath(); ctx.moveTo(0, ly); ctx.lineTo(W, ly); ctx.stroke(); ctx.setLineDash([]);
     // Guide: beads along the flight, fading, and a ghost of the bubble where it will stay.
@@ -281,29 +365,37 @@
         var a = guide.pts[n - 1], b = guide.pts[n], dx = b[0] - a[0], dy = b[1] - a[1], len = Math.sqrt(dx * dx + dy * dy), at = carry;
         for (; at < len; at += gap) {
           var far = (total + at) / 420;
-          ctx.globalAlpha = Math.max(0.22, 0.85 - far * 0.6);
+          ctx.globalAlpha = Math.max(0.45, 0.9 - far * 0.5);
           ctx.beginPath(); ctx.arc(a[0] + dx * at / len, a[1] + dy * at / len, 2.3, 0, 6.2832); ctx.fill();
-          ctx.strokeStyle = "rgba(0,0,0,.25)"; ctx.lineWidth = 0.6; ctx.stroke();
+          ctx.strokeStyle = colors.ink; ctx.lineWidth = 0.9; ctx.stroke();
         }
         carry = at - len; total += len;
       }
       ctx.globalAlpha = 1;
       if (guide.cell >= 0) {
-        bubble(px(guide.cell), py(guide.cell), cur, 1, 0.3);
-        ctx.beginPath(); ctx.arc(px(guide.cell), py(guide.cell), R - 1.5, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
+        bubble(px(guide.cell), py(guide.cell), cur, 1, 0.52);
+        ctx.beginPath(); ctx.arc(px(guide.cell), py(guide.cell), R - 1.5, 0, 6.2832);
+        ctx.strokeStyle = guide.danger ? "#e0685c" : colors.primary; ctx.lineWidth = 2; ctx.setLineDash([4, 4]); ctx.stroke(); ctx.setLineDash([]);
       }
     }
     for (i = 0; i < grid.length; i++) if (grid[i]) shadow(px(i), py(i), 1);
     for (i = 0; i < grid.length; i++) if (grid[i]) {
       var age = pops[i] === undefined ? 1 : (now - pops[i]) / 180, s = 1;
-      if (age < 0) s = 0.6; else if (age < 1 && !calm) s = 1 + 0.18 * Math.sin(age * Math.PI); else delete pops[i];
+      if (age < 0) continue;
+      if (age < 1 && !calm) s = 1 + 0.18 * Math.sin(age * Math.PI); else delete pops[i];
       bubble(px(i), py(i), grid[i], s);
+      if (guide && guide.group.indexOf(i) >= 0) {
+        ctx.beginPath(); ctx.arc(px(i), py(i), R - 2, 0, 6.2832);
+        ctx.strokeStyle = colors.bg; ctx.lineWidth = 4; ctx.stroke();
+        ctx.strokeStyle = colors.primary; ctx.lineWidth = 2; ctx.stroke();
+      }
     }
     fx.forEach(function (f) {
       var p = (now - f.t0) / f.dur;
       if (p < 0) { if (f.kind === "ring" || f.kind === "plus") return; p = 0; } // only these start late
       p = Math.min(1, p);
-      if (f.kind === "join") bubble(f.x + (f.tx - f.x) * p, f.y + (f.ty - f.y) * p, f.n, 1 - 0.4 * p, 1 - 0.5 * p);
+      if (f.kind === "rise") bubble(f.tx + (f.x - f.tx) * (1 - p) * (1 - p), f.ty + (f.y - f.ty) * (1 - p) * (1 - p), f.n);
+      else if (f.kind === "join") bubble(f.x + (f.tx - f.x) * p, f.y + (f.ty - f.y) * p, f.n, 1 - 0.4 * p, 1 - 0.5 * p);
       else if (f.kind === "fall") bubble(f.x + f.vx * p, f.y - 26 * p + 300 * p * p, f.n, 1 - 0.15 * p, 1 - p * p);
       else if (f.kind === "ring") {
         var e = 1 - (1 - p) * (1 - p);
@@ -330,12 +422,15 @@
     ctx.beginPath(); ctx.arc(CX, CY, R + 7, 0, 6.2832); ctx.fillStyle = colors.line; ctx.fill();
     ctx.beginPath(); ctx.arc(CX, CY, R + 7, 0, 6.2832); ctx.strokeStyle = colors.primary; ctx.globalAlpha = 0.55; ctx.lineWidth = 1.5; ctx.stroke(); ctx.globalAlpha = 1;
     if (!ball && !over) bubble(CX, CY, cur, 1);
-    ctx.beginPath(); ctx.arc(CX + 70, CY + 8, R * 0.62 + 4, 0, 6.2832); ctx.strokeStyle = colors.line; ctx.lineWidth = 1.2; ctx.setLineDash([3, 4]); ctx.stroke(); ctx.setLineDash([]);
-    bubble(CX + 70, CY + 8, next, 0.62, 0.95);
+    ctx.fillStyle = colors.ink; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+    ctx.font = "700 10.5" + FONT;
+    ctx.fillText(tr("bs_next").toUpperCase(), W - 55, CY - 21);
+    ctx.fillText(tr("bs_margin").toUpperCase(), 55, CY - 21);
+    bubble(W - 55, CY + 6, next, 0.82);
     // Shots left before the ceiling comes down.
-    for (i = 0; i < MISSES; i++) {
-      ctx.beginPath(); ctx.arc(16 + i * 13, CY + 8, 4, 0, 6.2832);
-      if (i < MISSES - misses) { ctx.fillStyle = colors.primary; ctx.fill(); } else { ctx.strokeStyle = colors.muted; ctx.lineWidth = 1.2; ctx.stroke(); }
+    for (i = 0; i < rules.misses; i++) {
+      ctx.beginPath(); ctx.arc(55 + (i - (rules.misses - 1) / 2) * 13, CY + 6, 4.2, 0, 6.2832);
+      if (i < rules.misses - misses) { ctx.fillStyle = misses === rules.misses - 1 ? "#e0685c" : colors.primary; ctx.fill(); } else { ctx.strokeStyle = colors.muted; ctx.lineWidth = 1.2; ctx.stroke(); }
     }
     if (ball) { shadow(ball.x, ball.y, 1); bubble(ball.x, ball.y, ball.n, 1); }
     if (over) {
@@ -367,7 +462,13 @@
     if (!win.hidden && (ball || fx.length || Object.keys(pops).length)) raf = window.requestAnimationFrame(tick); else prev = 0;
   }
   function kick() { if (!raf && !win.hidden) raf = window.requestAnimationFrame(tick); }
-  function retrace() { guide = started && !over ? trace(aim) : null; }
+  function retrace() {
+    if (!started || over || busy) { guide = null; return; }
+    guide = trace(aim);
+    guide.group = guide.cell < 0 ? [] : cluster(guide.cell, cur);
+    guide.danger = guide.group.length === 1 && losesOnMiss(guide.cell);
+    status();
+  }
   function fit() {
     var w = cv.clientWidth; if (!w) return;
     var dpr = Math.min(3, window.devicePixelRatio || 1), px = Math.round(w * dpr);
@@ -377,10 +478,19 @@
     colors = { bg: v("--surface-2", colors.bg), line: v("--border-strong", colors.line), ink: v("--ink", colors.ink), muted: v("--muted", colors.muted), primary: v("--primary", colors.primary) };
     kick();
   }
+  function status() {
+    var won = reached && !over && !(guide && guide.danger);
+    var label = over ? tr("bs_lost") : won ? tr("bs_won") : guide && guide.danger ? tr("bs_danger") : "";
+    var message = $("bsStatus");
+    if (message.textContent !== label) {
+      message.textContent = label;
+      message.classList.toggle("is-won", won);
+    }
+  }
   function hud() {
     $("bsScore").textContent = score;
-    $("bsBest").textContent = best;
-    $("bsStatus").textContent = over ? tr("bs_lost") : reached ? tr("bs_won") : "";
+    $("bsBest").textContent = record.best;
+    status();
   }
 
   /* ---- Input: the pointer aims, releasing it shoots; arrows and space on the keyboard. */
@@ -404,7 +514,7 @@
     e.preventDefault(); retrace(); kick();
   });
 
-  window.deskWindow(win, dockBtn, function () { fit(); if (!started) newGame(); showScores(); cv.focus({ preventScroll: true }); kick(); });
+  window.deskWindow(win, dockBtn, function () { fit(); if (!started) newGame(); cv.focus({ preventScroll: true }); kick(); });
   var soundBtn = $("bsSound");
   if (soundBtn) soundBtn.addEventListener("click", function () {
     setSound(!soundOn);
@@ -412,7 +522,27 @@
     beep(440, 0.12, 660, "triangle", 0.06);
   });
   setSound(soundOn);
-  if (window.MutationObserver) new MutationObserver(showScores).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  if (window.MutationObserver) new MutationObserver(function () { showRules(); showScores(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  selector.addEventListener("change", function (e) {
+    var choice = e.target.value;
+    if (choice === level) return;
+    if (busy || (last && !over && !window.confirm(tr("bs_change").replace("{level}", tr("bs_" + choice))))) {
+      selectLevel();
+      return;
+    }
+    newGame(choice);
+  });
+  var panels = win.querySelectorAll(".bs-links button");
+  panels.forEach(function (button) {
+    button.addEventListener("click", function () {
+      panels.forEach(function (item) {
+        var open = item === button && item.getAttribute("aria-expanded") !== "true";
+        item.setAttribute("aria-expanded", String(open));
+        $(item.getAttribute("aria-controls")).hidden = !open;
+      });
+      button.closest(".bs-info").scrollIntoView({ block: "nearest" });
+    });
+  });
   $("bsNew").addEventListener("click", function () { newGame(); cv.focus({ preventScroll: true }); });
   if (window.ResizeObserver) new ResizeObserver(fit).observe(cv); else window.addEventListener("resize", fit);
   if (window.MutationObserver) new MutationObserver(function () { fit(); if (started) hud(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "data-theme"] });
