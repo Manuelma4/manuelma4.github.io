@@ -159,28 +159,31 @@
   }
 
   /* ---- Rules */
-  // Keep the supply within four levels of play. A peak of 256 unlocks 8 through 64.
-  function pool() {
-    var cap = Math.max(3, Math.min(TOP - 2, peak - 2)), p = [];
-    for (var n = Math.max(1, cap - 3); n <= cap; n++) p.push(n);
-    return p;
-  }
+  // Exponents for 2, 2, 4, 4, 8, 8, 16, 32. Only a merge can create 64 or more.
+  var supply = [1, 1, 2, 2, 3, 3, 4, 5], shots = [];
+  function drawFrom(bag) { return bag.splice(Math.floor(Math.random() * bag.length), 1)[0]; }
   function pick() {
-    var p = pool(), cap = p[p.length - 1], seen = [];
-    // Older, smaller values remain playable while exposed on the lower edge.
+    if (!shots.length) shots = supply.slice();
+    // Assistance can change the order, never the contents of the next eight shots.
+    if (Math.random() >= rules.assist) return drawFrom(shots);
+    var seen = [];
     for (var c = 0; c < COLS; c++) {
       var i = (ROWS - 1) * COLS + c;
       while (i >= 0 && !grid[i]) i -= COLS;
-      if (i >= 0 && grid[i] <= cap && seen.indexOf(grid[i]) < 0) seen.push(grid[i]);
+      if (i >= 0 && shots.indexOf(grid[i]) >= 0 && seen.indexOf(grid[i]) < 0) seen.push(grid[i]);
     }
-    var from = seen.length && Math.random() < rules.assist ? seen : p;
-    return from[Math.floor(Math.random() * from.length)];
+    if (seen.length) {
+      var value = drawFrom(seen);
+      shots.splice(shots.indexOf(value), 1);
+      return value;
+    }
+    return drawFrom(shots);
   }
   function addRow() {
-    var p = pool(), i;
+    var row = supply.slice(), i;
     shift ^= 1;
     for (i = ROWS * COLS - 1; i >= COLS; i--) grid[i] = grid[i - COLS];
-    for (i = 0; i < COLS; i++) grid[i] = p[Math.floor(Math.random() * p.length)];
+    for (i = 0; i < COLS; i++) grid[i] = drawFrom(row);
     var moved = {}; Object.keys(pops).forEach(function (k) { moved[+k + COLS] = pops[k]; }); pops = moved;
   }
   // Breadth first from the impact, even for a preview where i is still empty.
@@ -222,6 +225,7 @@
     grid = []; for (var i = 0; i < ROWS * COLS; i++) grid.push(0);
     shift = 0; score = 0; misses = 0; over = false; reached = false; started = true; ball = null; busy = false; fx = []; pops = {}; last = null;
     for (i = 0; i < 4 * COLS; i++) grid[i] = 1 + Math.floor(Math.random() * 3);
+    shots = [];
     cur = pick(); next = pick();
     hud(); retrace(); kick();
   }
@@ -264,6 +268,8 @@
       fx.push({ kind: "ring", x: tx, y: ty, n: up, a: Math.random() * 6.28, t0: now + 100, dur: 430 });
       fx.push({ kind: "plus", x: tx, y: ty, v: Math.pow(2, up), t0: now + 60, dur: 760 });
     }
+    // Extra links buy room to build high values from small shots.
+    if (merged) misses = Math.max(0, misses - (up >= 7 ? 2 : 1));
     score += Math.pow(2, up);
     if (up > peak) peak = up;
     beep(220 * Math.pow(2, up / 6), 0.16, 0, "sine", 0.08, 0.06);

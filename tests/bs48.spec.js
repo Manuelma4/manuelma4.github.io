@@ -9,25 +9,30 @@ test.beforeEach(async ({ page }) => {
 
 // Deal a known opening through the normal reset button. Only the random draws
 // are scripted. Every shot travels through the same trace and rules as a click.
-async function play(page, board, shots, draws = []) {
-  return page.locator("#bsBoard").evaluate((cv, { board, shots, draws }) => {
+async function play(page, board, shots) {
+  return page.locator("#bsBoard").evaluate((cv, { board, shots }) => {
     const random = Math.random;
     const draw = value => (Math.log2(value) - 0.5) / 3;
     const deck = board.map(draw);
-    for (const [value] of shots) deck.push(0.99, draw(value)); // choose from the full pool
-    deck.push(...draws);
+    const bag = [2, 2, 4, 4, 8, 8, 16, 32];
+    for (const [value] of shots) {
+      const index = bag.indexOf(value);
+      if (index < 0) throw Error("Shot unavailable in this batch");
+      deck.push(0.99, (index + 0.5) / bag.length); // bypass assistance and pick from the remaining shots
+      bag.splice(index, 1);
+    }
     Math.random = () => deck.length ? deck.shift() : 0.5;
     try {
       document.getElementById("bsNew").click();
       return shots.map(([value, angle = Math.PI / 2]) => {
         if (2 ** cv.snapshot().cur !== value) throw Error("Unexpected shot");
         cv.fireAt(angle);
-        const { grid, score, over, misses, next, shift } = cv.snapshot();
-        return { grid: grid.map(n => n ? 2 ** n : 0), score, over, misses, shift, next: 2 ** next,
+        const { grid, score, over, misses, cur, next, shift } = cv.snapshot();
+        return { grid: grid.map(n => n ? 2 ** n : 0), score, over, misses, shift, cur: 2 ** cur, next: 2 ** next,
           status: document.getElementById("bsStatus").textContent };
       });
     } finally { Math.random = random; }
-  }, { board, shots, draws });
+  }, { board, shots });
 }
 
 test("bs48: exact sums for two, three, four and five equal bubbles", async ({ page }) => {
@@ -58,19 +63,40 @@ test("bs48: cutting two rows lifts the 64 without awarding fall points", async (
   expect(cut.score).toBe(64 + 32);
 });
 
-test("bs48: a 256 unlocks shots of 64 while exposed 2s remain playable", async ({ page }) => {
+test("bs48: a 256 never raises the values of shots or incoming rows", async ({ page }) => {
   const board = Array(32).fill(8);
   board[0] = 2;
-  // Reserve an 8, then draw from the new pool or from the exposed edge.
-  const [unlocked] = await play(page, board, [[8]], [0.99, 0.99, 0.99, 0.99]);
-  const [edge] = await play(page, board, [[8]], [0.99, 0.99, 0, 0]);
-  expect(unlocked.grid.filter(Boolean)).toEqual([2, 256]);
-  expect(unlocked.next).toBe(64);
-  expect(edge.next).toBe(2);
+  const shots = [[8], [4], [2], [4], [2], [16]];
+  const turns = await play(page, board, shots);
+  expect(turns[0].grid.filter(Boolean)).toEqual([2, 256]);
+  const last = turns.at(-1);
+  expect(last.shift).toBe(1);
+  const supply = [2, 2, 4, 4, 8, 8, 16, 32];
+  expect(last.grid.slice(0, 8).sort((a, b) => a - b)).toEqual(supply);
+  expect([...shots.flat(), last.cur, last.next].sort((a, b) => a - b)).toEqual(supply);
+});
+
+test("bs48: a chain restores a miss but a single merge does not", async ({ page }) => {
+  const board = Array(32).fill(2);
+  board[27] = 4;
+  const single = await play(page, board, [[16, 1.05], [4]]);
+  expect(single[1]).toMatchObject({ score: 8, misses: 1 });
+  board[28] = 8;
+  const chain = await play(page, board, [[16, 1.05], [4]]);
+  expect(chain[1]).toMatchObject({ score: 24, misses: 0 });
+});
+
+test("bs48: a chain reaching 128 restores two dots", async ({ page }) => {
+  const board = Array(32).fill(2).fill(4, 9, 24).fill(8, 24, 31);
+  const turns = await play(page, board, [[16, 1.05], [32, 1.05], [8, 1.8], [4, 1.2]]);
+  expect(turns[2].misses).toBe(2);
+  expect(turns[2].grid).toContain(64);
+  expect(turns[3].grid).toContain(128);
+  expect(turns[3].misses).toBe(0);
 });
 
 test("bs48: the guide warns before a fifth miss pushes a bubble across the line", async ({ page }) => {
-  const turns = await play(page, Array(32).fill(2), [[8], [4], [8], [4], [8]]);
+  const turns = await play(page, Array(32).fill(2), [[8], [4], [8], [4], [16]]);
   expect(turns[2].status).toBe("");
   expect(turns[3]).toMatchObject({ over: false, misses: 4, status: "Ese tiro termina la partida." });
   expect(turns[4].over).toBe(true);
@@ -79,9 +105,9 @@ test("bs48: the guide warns before a fifth miss pushes a bubble across the line"
 for (const [level, limit, rescue] of [["easy", 7, 32], ["normal", 5, 64], ["hard", 4, 128]]) {
   test(`bs48: ${level} shows the rules and drops the ceiling on miss ${limit}`, async ({ page }) => {
     await page.check(`#bsDifficulty input[value="${level}"]`);
-    await expect(page.locator("#bsRules")).toContainText(`cada ${limit} fallos`);
+    await expect(page.locator("#bsRules")).toContainText(`Margen de ${limit} fallos`);
     await expect(page.locator("#bsRules")).toContainText(`desde ${rescue}`);
-    const shots = [[8], [4], [8], [4], [8, 2.1], [4, 2.1], [8, 2.1]];
+    const shots = [[8], [4], [8], [4], [16, 2.1], [32, 2.1], [2, 2.1]];
     const turns = await play(page, Array(32).fill(2), shots.slice(0, limit));
     expect(turns.at(-2)).toMatchObject({ shift: 0, misses: limit - 1 });
     expect(turns.at(-1)).toMatchObject({ shift: 1, misses: 0, over: false });
